@@ -1,4 +1,29 @@
 {
   "users": {},
-  "worksheets": []
+  "worksheets": [
+    {
+      "id": "ws_1795358531427",
+      "userEmail": "nextsem.academy@gmail.com",
+      "title": "Class 07 • 7th Curiosity • gecu101.pdf",
+      "className": "Class 07",
+      "subjectName": "7th Curiosity",
+      "chapterName": "gecu101.pdf",
+      "fileId": "1m2lY6FhPRxqgbhNaQXQp8MI9OPkr0Whl",
+      "pageOrder": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "overlaysByPage": {},
+      "extraBlankPages": [
+        7
+      ],
+      "totalPages": 7,
+      "lastModified": "2026-11-22T14:42:11.439Z"
+    }
+  ]
 }

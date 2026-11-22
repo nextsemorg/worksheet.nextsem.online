@@ -39,6 +39,115 @@ import driveHierarchy from "@/data/driveFull12ClassesBooks.json";
 import driveLiveStructure from "@/data/driveLiveStructure.json";
 import PdfCanvasViewer from "./PdfCanvasViewer";
 
+// Helper function to format raw Google Drive subject/book folder names into clean, student-friendly titles
+export function formatStudentFriendlyBookName(raw: string): string {
+  if (!raw) return "";
+
+  // Common raw patterns from drive
+  // e.g. "Class_1_English_Mridang_NEW_NCERT" -> "English - Mridang"
+  // e.g. "Class_1_Hindi_Sarangi_NEW_NCERT" -> "Hindi - Sarangi"
+  // e.g. "Class_1_Joyful-Mathematics (English)_NEW_NCERT" -> "Maths - Joyful (Eng)"
+  // e.g. "Class_1_Joyful-Mathematics (Hindi)_NEW_NCERT" -> "Maths - Joyful (Hindi)"
+  // e.g. "Class_1_Exam_Papers_NEW_NCERT" -> "Exam Papers"
+  // e.g. "7th Curiosity" -> "Science (Curiosity)"
+  // e.g. "7th_Ganita Prakash Part I" -> "Maths - Ganita Prakash (Pt. 1)"
+  // e.g. "Ganit prakash 7th Part II" -> "Maths - Ganita Prakash (Pt. 2)"
+  // e.g. "7th_Malhar_hindi_NEW_NCERT" -> "Hindi - Malhar"
+  // e.g. "11th phy p1" -> "Physics (Part 1)"
+  // e.g. "12th Physics Part-I" -> "Physics (Part 1)"
+  // e.g. "11th Chem p1" -> "Chemistry (Part 1)"
+
+  let name = raw.trim();
+
+  // Handle specific known book titles
+  if (/mridang/i.test(name)) return "English (Mridang)";
+  if (/sarangi/i.test(name)) return "Hindi (Sarangi)";
+  if (/joyful.*english/i.test(name)) return "Maths - Joyful (Eng)";
+  if (/joyful.*hindi/i.test(name)) return "Maths - Joyful (Hindi)";
+  if (/exam.*paper/i.test(name)) return "Exam Sample Papers";
+  if (/curiosity/i.test(name)) return "Science (Curiosity)";
+  if (/ganit.*prakash.*(part\s*i\b|part-1|p1|pt1)/i.test(name)) return "Maths - Ganita Prakash (Pt. 1)";
+  if (/ganit.*prakash.*(part\s*ii\b|part-2|p2|pt2)/i.test(name)) return "Maths - Ganita Prakash (Pt. 2)";
+  if (/ganit.*prakash/i.test(name)) return "Maths (Ganita Prakash)";
+  if (/malhar/i.test(name)) return "Hindi (Malhar)";
+  if (/marigold/i.test(name)) return "English (Marigold)";
+  if (/rimjhim/i.test(name)) return "Hindi (Rimjhim)";
+  if (/honeycomb/i.test(name)) return "English (Honeycomb)";
+  if (/an\s*alien\s*hand/i.test(name)) return "English (An Alien Hand)";
+  if (/vasant/i.test(name)) return "Hindi (Vasant)";
+  if (/durva/i.test(name)) return "Hindi (Durva)";
+  if (/our\s*pasts/i.test(name)) return "History (Our Pasts)";
+  if (/social\s*and\s*political/i.test(name)) return "Civics (Social & Pol. Life)";
+  if (/our\s*environment/i.test(name)) return "Geography (Our Environment)";
+  if (/beehive/i.test(name)) return "English (Beehive)";
+  if (/moments/i.test(name)) return "English (Moments)";
+  if (/first\s*flight/i.test(name)) return "English (First Flight)";
+  if (/footprints/i.test(name)) return "English (Footprints)";
+  if (/horns?bill/i.test(name)) return "English (Hornbill)";
+  if (/snapshots/i.test(name)) return "English (Snapshots)";
+  if (/flamingo/i.test(name)) return "English (Flamingo)";
+  if (/vistas/i.test(name)) return "English (Vistas)";
+  if (/physics.*(part\s*i\b|part-1|p1|pt1)/i.test(name) || /phy.*p1/i.test(name)) return "Physics (Part 1)";
+  if (/physics.*(part\s*ii\b|part-2|p2|pt2)/i.test(name) || /phy.*p2/i.test(name)) return "Physics (Part 2)";
+  if (/chem.*(part\s*i\b|part-1|p1|pt1)/i.test(name)) return "Chemistry (Part 1)";
+  if (/chem.*(part\s*ii\b|part-2|p2|pt2)/i.test(name)) return "Chemistry (Part 2)";
+  if (/math.*(part\s*i\b|part-1|p1|pt1)/i.test(name)) return "Mathematics (Part 1)";
+  if (/math.*(part\s*ii\b|part-2|p2|pt2)/i.test(name)) return "Mathematics (Part 2)";
+
+  // Generic cleaner: remove Class_XX_, NEW_NCERT, leading/trailing underscores and redundant words
+  name = name
+    .replace(/^Class_\d+_/i, "")
+    .replace(/_NEW_NCERT$/i, "")
+    .replace(/NEW_NCERT/i, "")
+    .replace(/^\d+(st|nd|rd|th)[_\s]*/i, "")
+    .replace(/_/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return name || raw;
+}
+
+// Helper function to format raw PDF chapter filenames into clean student-friendly chapter names
+export function formatStudentFriendlyChapterName(fileName: string, index: number): string {
+  if (!fileName) return `Chapter ${index + 1}`;
+  const cleanName = fileName.replace(/\.pdf$/i, "").trim();
+
+  // Preliminary pages / contents / prelims
+  if (/ps$/i.test(cleanName) || /prelim/i.test(cleanName) || /content/i.test(cleanName)) {
+    return "Prelims & Contents";
+  }
+  // Cover page / front / back
+  if (/cc$/i.test(cleanName) || /cover/i.test(cleanName)) {
+    return "Cover Page";
+  }
+  // Answers / solutions
+  if (/an$/i.test(cleanName) || /answer/i.test(cleanName)) {
+    return "Answers & Hints";
+  }
+
+  // NCERT code pattern like: gecu101 -> Chapter 1 (gecu101)
+  // or aemr102 -> Chapter 2 (aemr102)
+  // or ch01 / ch1 -> Chapter 1
+  const ncertCodeMatch = cleanName.match(/^([a-z]{4})(\d{2,3})$/i);
+  if (ncertCodeMatch) {
+    const num = parseInt(ncertCodeMatch[2], 10) % 100;
+    return `Chapter ${num} (${cleanName}.pdf)`;
+  }
+
+  const chNumMatch = cleanName.match(/(?:chapter|ch|unit)[_\-\s]*(\d+)/i);
+  if (chNumMatch) {
+    return `Chapter ${chNumMatch[1]} (${cleanName}.pdf)`;
+  }
+
+  const trailingNumMatch = cleanName.match(/(\d+)$/);
+  if (trailingNumMatch) {
+    const num = parseInt(trailingNumMatch[1], 10) % 100;
+    return `Chapter ${num || trailingNumMatch[1]} (${cleanName}.pdf)`;
+  }
+
+  return `${cleanName}.pdf`;
+}
+
 export interface PdfFieldOverlay {
   id: string;
   type: "blank" | "mcq_choice" | "whiteout";
@@ -405,11 +514,12 @@ export default function NcertDirectPdfWorksheetEditor() {
               <select
                 value={selectedSubject}
                 onChange={(e) => handleSubjectChange(e.target.value)}
-                className="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer truncate"
+                className="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer truncate max-w-[200px]"
+                title={formatStudentFriendlyBookName(selectedSubject)}
               >
                 {availableSubjects.map((sub) => (
                   <option key={sub} value={sub} className="bg-[#1d121c] text-white">
-                    {sub}
+                    {formatStudentFriendlyBookName(sub)}
                   </option>
                 ))}
               </select>
@@ -425,11 +535,12 @@ export default function NcertDirectPdfWorksheetEditor() {
                   setCurrentPage(1);
                   setExtraBlankPages([]);
                 }}
-                className="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer truncate"
+                className="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer truncate max-w-[230px]"
+                title={availableChapters[selectedChapterIndex]?.name ? formatStudentFriendlyChapterName(availableChapters[selectedChapterIndex].name, selectedChapterIndex) : undefined}
               >
                 {availableChapters.map((ch: any, idx: number) => (
                   <option key={ch.id || ch.name || idx} value={idx} className="bg-[#1d121c] text-white">
-                    {ch.name || `Chapter ${idx + 1}`}
+                    {formatStudentFriendlyChapterName(ch.name || "", idx)}
                   </option>
                 ))}
               </select>
