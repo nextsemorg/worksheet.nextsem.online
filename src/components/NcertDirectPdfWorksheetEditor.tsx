@@ -529,26 +529,28 @@ export default function NcertDirectPdfWorksheetEditor() {
     }
   };
 
-  // Handle Image Upload
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  // Handle Image Upload (Converts directly to base64 Data URL so it is instant, client-side, never freezes and works everywhere including Vercel Serverless)
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setIsUploadingImage(true);
     try {
-      const formData = new FormData();
-      formData.append("file", file);
-      const res = await fetch("/api/upload-asset", {
-        method: "POST",
-        body: formData,
-      });
-      const data = await res.json();
-      if (data.url) {
-        insertImageOverlay(data.url, file.name);
-        setShowImageModal(false);
-      }
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const dataUrl = event.target?.result as string;
+        if (dataUrl) {
+          insertImageOverlay(dataUrl, file.name);
+          setShowImageModal(false);
+        }
+        setIsUploadingImage(false);
+      };
+      reader.onerror = () => {
+        console.error("FileReader failed");
+        setIsUploadingImage(false);
+      };
+      reader.readAsDataURL(file);
     } catch (e) {
       console.error("Upload failed:", e);
-    } finally {
       setIsUploadingImage(false);
     }
   };
