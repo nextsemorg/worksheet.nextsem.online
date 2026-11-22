@@ -153,15 +153,19 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    // 5. Save the new workbook PDF locally with "_workbook" suffix
+    // 5. Save the new workbook PDF locally with clean [original]_workbook.pdf name (no fileId prefix in filename)
     const modifiedPdfBytes = await pdfDoc.save();
-    const baseName = safeOriginal.replace(/\.pdf$/i, "");
-    const workbookFileName = `${baseName}_workbook.pdf`;
-    const workbookLocalPath = path.join(cacheDir, `${fileId}_${workbookFileName}`);
+    const cleanBaseName = (originalName || "chapter.pdf").replace(/\.pdf$/i, "").replace(/^[a-zA-Z0-9_-]{20,}_/, "");
+    const workbookFileName = `${cleanBaseName}_workbook.pdf`;
+    
+    // Save to upload folder with exact target name
+    const uploadDir = path.join(process.cwd(), "public", "pdf", "uploads");
+    if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
+    const workbookLocalPath = path.join(uploadDir, workbookFileName);
 
     fs.writeFileSync(workbookLocalPath, modifiedPdfBytes);
 
-    // 6. Upload the new _workbook file back to Google Drive in the exact same parent folder
+    // 6. Upload the new clean _workbook file back to Google Drive in the exact same parent folder
     let driveUploadOutput = "";
     if (folderId) {
       try {

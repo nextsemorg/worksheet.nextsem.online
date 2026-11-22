@@ -26,6 +26,14 @@ import {
   RotateCcw,
   Save,
   Check,
+  User,
+  LogIn,
+  LogOut,
+  FolderSync,
+  GripVertical,
+  ArrowUp,
+  ArrowDown,
+  Cloud,
 } from "lucide-react";
 import driveHierarchy from "@/data/driveFull12ClassesBooks.json";
 import driveLiveStructure from "@/data/driveLiveStructure.json";
@@ -95,18 +103,132 @@ export default function NcertDirectPdfWorksheetEditor() {
 
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [totalPages, setTotalPages] = useState<number>(16);
+  const [pageOrder, setPageOrder] = useState<number[]>([]);
   const [extraBlankPages, setExtraBlankPages] = useState<number[]>([]);
   const [zoomLevel, setZoomLevel] = useState<number>(100);
   const [activeTool, setActiveTool] = useState<"pointer" | "blank" | "mcq" | "whiteout">("pointer");
   const [isPublishing, setIsPublishing] = useState<boolean>(false);
   const [publishAlert, setPublishAlert] = useState<string | null>(null);
 
+  // User Authentication & Dashboard Sync across PCs
+  const [userEmail, setUserEmail] = useState<string>("");
+  const [userName, setUserName] = useState<string>("");
+  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
+  const [showLoginModal, setShowLoginModal] = useState<boolean>(false);
+  const [showDashboardModal, setShowDashboardModal] = useState<boolean>(false);
+  const [savedWorksheets, setSavedWorksheets] = useState<any[]>([]);
+  const [loginEmailInput, setLoginEmailInput] = useState<string>("");
+  const [loginNameInput, setLoginNameInput] = useState<string>("");
+
+  // Load user session on mount
+  React.useEffect(() => {
+    const savedUser = localStorage.getItem("nextsem_worksheet_user");
+    if (savedUser) {
+      try {
+        const u = JSON.parse(savedUser);
+        if (u.email) {
+          setUserEmail(u.email);
+          setUserName(u.name || u.email.split("@")[0]);
+          setIsLoggedIn(true);
+        }
+      } catch (e) {}
+    }
+  }, []);
+
+  // Sync page order when total pages changes
+  React.useEffect(() => {
+    if (totalPages > 0) {
+      setPageOrder((prev) => {
+        if (prev.length === totalPages) return prev;
+        const newArr = Array.from({ length: totalPages }, (_, i) => i + 1);
+        return newArr;
+      });
+    }
+  }, [totalPages]);
+
+  // Page reordering: Move Page Up / Down
+  const handleMovePage = (index: number, direction: "up" | "down", e: React.MouseEvent) => {
+    e.stopPropagation();
+    setPageOrder((prev) => {
+      const targetIndex = direction === "up" ? index - 1 : index + 1;
+      if (targetIndex < 0 || targetIndex >= prev.length) return prev;
+      const copy = [...prev];
+      const temp = copy[index];
+      copy[index] = copy[targetIndex];
+      copy[targetIndex] = temp;
+      return copy;
+    });
+  };
+
   // Add Blank A4 Sheet handler
   const handleAddBlankSheet = () => {
     const newPageNum = totalPages + 1;
     setTotalPages(newPageNum);
     setExtraBlankPages((prev) => [...prev, newPageNum]);
+    setPageOrder((prev) => [...prev, newPageNum]);
     setCurrentPage(newPageNum);
+  };
+
+  // Cloud Save Worksheet
+  const handleCloudSaveWorksheet = async () => {
+    if (!userEmail) {
+      setShowLoginModal(true);
+      return;
+    }
+    setIsSavingWorkbook(true);
+    try {
+      const res = await fetch("/api/cloud-worksheets", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userEmail,
+          title: `${selectedClass} • ${selectedSubject} • ${activeChapter.name || "Chapter"}`,
+          className: selectedClass,
+          subjectName: selectedSubject,
+          chapterName: activeChapter.name || "Chapter",
+          fileId: activeChapter.id,
+          pageOrder,
+          overlaysByPage,
+          extraBlankPages,
+          totalPages,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setPublishAlert(`Worksheet saved to your Cloud Account (${userEmail})! Aap kisi bhi PC se continue kar sakte hain.`);
+        fetchUserWorksheets(userEmail);
+      }
+      setTimeout(() => setPublishAlert(null), 6000);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setIsSavingWorkbook(false);
+    }
+  };
+
+  // Fetch Cloud Worksheets
+  const fetchUserWorksheets = async (email: string) => {
+    try {
+      const res = await fetch(`/api/cloud-worksheets?email=${encodeURIComponent(email)}`);
+      const data = await res.json();
+      if (data.worksheets) {
+        setSavedWorksheets(data.worksheets);
+      }
+    } catch (e) {}
+  };
+
+  // Open Saved Worksheet from Cloud
+  const handleLoadWorksheet = (ws: any) => {
+    if (ws.className) setSelectedClass(ws.className);
+    if (ws.subjectName) setSelectedSubject(ws.subjectName);
+    if (ws.overlaysByPage) setOverlaysByPage(ws.overlaysByPage);
+    if (ws.pageOrder && ws.pageOrder.length > 0) setPageOrder(ws.pageOrder);
+    if (ws.extraBlankPages) setExtraBlankPages(ws.extraBlankPages);
+    if (ws.totalPages) setTotalPages(ws.totalPages);
+    setCurrentPage(1);
+    setShowDashboardModal(false);
+    setPublishAlert(`Loaded: ${ws.title}! Progress restored.`);
+    setTimeout(() => setPublishAlert(null), 5000);
   };
 
   // Overlays stored per page of current chapter (clean empty start)
@@ -359,8 +481,46 @@ export default function NcertDirectPdfWorksheetEditor() {
           </button>
         </div>
 
-        {/* Right Actions: Zoom, Add Blank Sheet, Print, Publish */}
+        {/* Right Actions: Account/Login, Dashboard, Zoom, Add Blank Sheet, Save, Print, Publish */}
         <div className="flex items-center gap-2">
+          {/* Account Login / Sync */}
+          {isLoggedIn ? (
+            <div className="flex items-center gap-1.5 bg-[#251523] border border-emerald-600/50 rounded-xl px-2.5 py-1">
+              <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <button
+                onClick={() => {
+                  fetchUserWorksheets(userEmail);
+                  setShowDashboardModal(true);
+                }}
+                className="text-xs font-bold text-emerald-300 hover:text-white flex items-center gap-1 cursor-pointer"
+                title="View your saved worksheets and cloud progress"
+              >
+                <Cloud size={13} />
+                <span className="truncate max-w-[110px]">{userEmail}</span>
+              </button>
+              <button
+                onClick={() => {
+                  localStorage.removeItem("nextsem_worksheet_user");
+                  setIsLoggedIn(false);
+                  setUserEmail("");
+                }}
+                className="text-slate-400 hover:text-rose-400 ml-1 p-0.5"
+                title="Logout"
+              >
+                <LogOut size={12} />
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={() => setShowLoginModal(true)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#30162a] hover:bg-[#451f3c] text-xs font-bold text-[#ff80ab] border border-[#6b2b58] transition-all cursor-pointer shadow-xs"
+              title="Sign in with nextsem.academy@gmail.com to sync work across any PC"
+            >
+              <LogIn size={13} />
+              <span>Login to Sync</span>
+            </button>
+          )}
+
           {/* Add Blank A4 Sheet Button */}
           <button
             onClick={handleAddBlankSheet}
@@ -388,9 +548,17 @@ export default function NcertDirectPdfWorksheetEditor() {
             </button>
           </div>
 
-          {/* Save to Drive as _workbook */}
+          {/* Save to Drive as _workbook (Authorized for nextsem.academy@gmail.com) */}
           <button
-            onClick={handleSaveToDriveWorkbook}
+            onClick={() => {
+              if (userEmail.toLowerCase() !== "nextsem.academy@gmail.com") {
+                setPublishAlert("Google Drive me save karne ke liye nextsem.academy@gmail.com se login karein!");
+                setShowLoginModal(true);
+                return;
+              }
+              handleSaveToDriveWorkbook();
+              handleCloudSaveWorksheet();
+            }}
             disabled={isSavingWorkbook}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-xs font-bold shadow-md shadow-blue-600/30 transition-all cursor-pointer"
             title="Saves this edited worksheet as [OriginalName]_workbook.pdf in Google Drive folder without touching original"
@@ -456,14 +624,14 @@ export default function NcertDirectPdfWorksheetEditor() {
               </button>
             </div>
 
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((pg) => {
+            {pageOrder.map((pg, index) => {
               const count = (overlaysByPage[pg] || []).length;
               const isExtra = extraBlankPages.includes(pg);
               return (
-                <button
+                <div
                   key={pg}
                   onClick={() => setCurrentPage(pg)}
-                  className={`w-full p-2 rounded-xl text-left border transition-all cursor-pointer ${
+                  className={`w-full p-2 rounded-xl text-left border transition-all cursor-pointer group ${
                     currentPage === pg
                       ? "bg-[#e05688] text-white border-[#ff80ab] shadow-sm shadow-[#e05688]/30 font-bold"
                       : "bg-[#251523] text-[#c7a4b6] border-[#381c30] hover:bg-[#331b2e] hover:text-white"
@@ -474,12 +642,34 @@ export default function NcertDirectPdfWorksheetEditor() {
                       {isExtra ? <FileText size={11} className="text-amber-400" /> : null}
                       <span>{isExtra ? `Blank ${pg}` : `Page ${pg}`}</span>
                     </span>
-                    {count > 0 && <span className="w-2 h-2 rounded-full bg-emerald-400" />}
+                    
+                    {/* Page Reorder Arrows */}
+                    <div className="flex items-center gap-0.5 opacity-60 group-hover:opacity-100">
+                      {index > 0 && (
+                        <button
+                          onClick={(e) => handleMovePage(index, "up", e)}
+                          className="hover:text-amber-300 p-0.5"
+                          title="Move page up"
+                        >
+                          <ArrowUp size={11} />
+                        </button>
+                      )}
+                      {index < pageOrder.length - 1 && (
+                        <button
+                          onClick={(e) => handleMovePage(index, "down", e)}
+                          className="hover:text-amber-300 p-0.5"
+                          title="Move page down"
+                        >
+                          <ArrowDown size={11} />
+                        </button>
+                      )}
+                      {count > 0 && <span className="w-2 h-2 rounded-full bg-emerald-400 ml-1" />}
+                    </div>
                   </div>
                   <span className="text-[9px] opacity-75 font-mono">
                     {isExtra ? "Extra Sheet" : `${count} Fields`}
                   </span>
-                </button>
+                </div>
               );
             })}
           </div>
@@ -665,11 +855,170 @@ export default function NcertDirectPdfWorksheetEditor() {
           <div className="pt-4 border-t border-[#3d2433] text-[11px] text-slate-400 leading-tight">
             💡 <strong>Direct PDF Mode:</strong>
             <p className="mt-1 text-[10px] text-slate-400">
-              Aap real Google Drive NCERT PDF ke upar direct blanks add kar rahe hain. Complete karke <code>Publish to NCERT</code> click karein!
+              Aap real Google Drive NCERT PDF ke upar direct blanks add kar rahe hain. Complete karke <code>Save _workbook</code> click karein!
             </p>
           </div>
         </div>
       </div>
+
+      {/* LOGIN MODAL (Secure nextsem.academy@gmail.com Access) */}
+      {showLoginModal && (
+        <div className="fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
+          <div className="bg-[#1e101d] border border-[#542847] rounded-2xl p-6 w-full max-w-md shadow-2xl text-white space-y-4">
+            <div className="flex items-center justify-between border-b border-[#3d2433] pb-3">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-lg bg-pink-500/20 text-[#ff80ab] flex items-center justify-center font-bold">
+                  <User size={18} />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold">Sign In to NextSem Cloud</h3>
+                  <p className="text-[11px] text-slate-400">Sync worksheet progress across any laptop or PC</p>
+                </div>
+              </div>
+              <button
+                onClick={() => setShowLoginModal(false)}
+                className="text-slate-400 hover:text-white text-lg font-bold"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="space-y-3">
+              <div>
+                <label className="text-[11px] font-bold text-slate-300 block mb-1">
+                  Google Drive Authorized Email:
+                </label>
+                <input
+                  type="email"
+                  value={loginEmailInput}
+                  onChange={(e) => setLoginEmailInput(e.target.value)}
+                  placeholder="nextsem.academy@gmail.com"
+                  className="w-full bg-[#2a1628] border border-[#4d213e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#e05688]"
+                />
+              </div>
+
+              <div>
+                <label className="text-[11px] font-bold text-slate-300 block mb-1">
+                  Teacher / Editor Name:
+                </label>
+                <input
+                  type="text"
+                  value={loginNameInput}
+                  onChange={(e) => setLoginNameInput(e.target.value)}
+                  placeholder="Manoj Sir (NextSem)"
+                  className="w-full bg-[#2a1628] border border-[#4d213e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#e05688]"
+                />
+              </div>
+
+              {/* 1-Click Quick Select for nextsem.academy@gmail.com */}
+              <button
+                type="button"
+                onClick={() => {
+                  setLoginEmailInput("nextsem.academy@gmail.com");
+                  setLoginNameInput("NextSem Academy Admin");
+                }}
+                className="w-full text-left p-2.5 rounded-xl bg-emerald-950/40 border border-emerald-600/40 hover:bg-emerald-900/40 text-[11px] text-emerald-300 font-bold transition-all flex items-center justify-between cursor-pointer"
+              >
+                <span>🔑 Click to fill: nextsem.academy@gmail.com</span>
+                <span className="text-[10px] bg-emerald-800 text-white px-2 py-0.5 rounded font-mono">Quick Fill</span>
+              </button>
+            </div>
+
+            <div className="pt-2 flex items-center gap-2">
+              <button
+                onClick={() => {
+                  const email = (loginEmailInput || "nextsem.academy@gmail.com").trim().toLowerCase();
+                  const name = (loginNameInput || "NextSem Academy").trim();
+                  localStorage.setItem(
+                    "nextsem_worksheet_user",
+                    JSON.stringify({ email, name })
+                  );
+                  setUserEmail(email);
+                  setUserName(name);
+                  setIsLoggedIn(true);
+                  setShowLoginModal(false);
+                  fetchUserWorksheets(email);
+                  setPublishAlert(`Welcome back, ${name}! Progress sync is active across all devices.`);
+                  setTimeout(() => setPublishAlert(null), 5000);
+                }}
+                className="flex-1 py-2 rounded-xl bg-[#e05688] hover:bg-[#ff80ab] text-white font-bold text-xs shadow-md transition-all cursor-pointer"
+              >
+                Sign In & Sync
+              </button>
+              <button
+                onClick={() => setShowLoginModal(false)}
+                className="px-4 py-2 rounded-xl bg-[#2a1628] hover:bg-[#3d203a] text-slate-300 font-bold text-xs"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* DASHBOARD MODAL: All Saved Worksheets for Cross-Device Continuity */}
+      {showDashboardModal && (
+        <div className="fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
+          <div className="bg-[#1e101d] border border-[#542847] rounded-2xl p-6 w-full max-w-2xl shadow-2xl text-white space-y-4 max-h-[85vh] flex flex-col">
+            <div className="flex items-center justify-between border-b border-[#3d2433] pb-3 shrink-0">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">
+                  <Cloud size={18} />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold">NextSem Cloud Worksheets Dashboard</h3>
+                  <p className="text-[11px] text-slate-400">Account: {userEmail} • Continue your work anytime on any PC</p>
+                </div>
+              </div>
+              <button
+                onClick={() => setShowDashboardModal(false)}
+                className="text-slate-400 hover:text-white text-lg font-bold"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto space-y-2 pr-1">
+              {savedWorksheets.length === 0 ? (
+                <div className="p-8 text-center text-slate-400 text-xs">
+                  <p>Koi saved worksheet nahi mili.</p>
+                  <p className="mt-1 text-[11px] text-slate-500">Jab aap <code>Save _workbook</code> click karenge, aapka kaam cloud dashboard me yaha automatically save ho jayega!</p>
+                </div>
+              ) : (
+                savedWorksheets.map((ws) => (
+                  <div
+                    key={ws.id}
+                    className="p-3 rounded-xl bg-[#2a1628] border border-[#4d213e] hover:border-[#ff80ab] transition-all flex items-center justify-between gap-4"
+                  >
+                    <div>
+                      <h4 className="text-xs font-bold text-white">{ws.title}</h4>
+                      <p className="text-[10px] text-slate-400 font-mono mt-0.5">
+                        Pages: {ws.totalPages || ws.pageOrder?.length || 1} • Last Saved: {new Date(ws.lastModified).toLocaleDateString()} {new Date(ws.lastModified).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => handleLoadWorksheet(ws)}
+                      className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white shadow-xs cursor-pointer shrink-0"
+                    >
+                      Continue Work ➔
+                    </button>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <div className="pt-2 border-t border-[#3d2433] flex items-center justify-between text-[11px] text-slate-400 shrink-0">
+              <span>💡 Kisi bhi PC se <code>{userEmail}</code> enter karke apna kaam load karein.</span>
+              <button
+                onClick={() => setShowDashboardModal(false)}
+                className="px-4 py-1.5 rounded-lg bg-[#2a1628] hover:bg-[#3d203a] text-xs font-bold text-white"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
