@@ -174,13 +174,12 @@ export default function PdfCanvasViewer({
         )}
 
         {loadError ? (
-          <div className="w-full min-h-[1130px] flex flex-col items-center justify-center p-6 text-center text-slate-500">
-            <p className="text-sm font-bold text-rose-500 mb-2">Could not render page canvas</p>
-            <p className="text-xs max-w-sm mb-4">{loadError}</p>
+          <div className="w-full min-h-[1130px] flex flex-col items-center justify-start bg-white">
             <iframe
-              src={pdfUrl}
+              key={`fallback_p_${currentPage}`}
+              src={`${pdfUrl}#page=${currentPage}&toolbar=0&navpanes=0`}
               className="w-full h-[1130px] border-none"
-              title="Fallback PDF Viewer"
+              title="NCERT Textbook Page Viewer"
             />
           </div>
         ) : (

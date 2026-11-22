@@ -1,10 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { exec } from "child_process";
 import fs from "fs";
 import path from "path";
-import util from "util";
-
-const execPromise = util.promisify(exec);
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -15,22 +11,13 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Missing Google Drive file id" }, { status: 400 });
   }
 
-  // Safe cache location inside public/pdf/cached/
+  // 1. Check local pre-cached copy if available
   const cacheDir = path.join(process.cwd(), "public", "pdf", "cached");
-  if (!fs.existsSync(cacheDir)) {
-    fs.mkdirSync(cacheDir, { recursive: true });
-  }
-
   const safeName = fileName.replace(/[^a-zA-Z0-9._-]/g, "_");
   const cachedFilePath = path.join(cacheDir, `${fileId}_${safeName}`);
 
-  try {
-    // If not cached, download once via gdrive CLI
-    if (!fs.existsSync(cachedFilePath)) {
-      await execPromise(`gdrive readonly download ${fileId} --out "${cachedFilePath}"`);
-    }
-
-    if (fs.existsSync(cachedFilePath)) {
+  if (fs.existsSync(cachedFilePath)) {
+    try {
       const fileBuffer = fs.readFileSync(cachedFilePath);
       return new NextResponse(fileBuffer, {
         status: 200,
@@ -40,13 +27,37 @@ export async function GET(request: NextRequest) {
           "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
         },
       });
-    }
-
-    // Fallback: redirect to Google Drive preview
-    return NextResponse.redirect(`https://drive.google.com/file/d/${fileId}/preview`);
-  } catch (err: any) {
-    console.error("PDF Proxy Download Error:", err);
-    // Graceful fallback to drive preview
-    return NextResponse.redirect(`https://drive.google.com/file/d/${fileId}/preview`);
+    } catch (e) {}
   }
+
+  // 2. Direct HTTP Stream from Google Drive (Works in all environments including Vercel Serverless without gdrive CLI)
+  try {
+    const driveDownloadUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
+    const driveRes = await fetch(driveDownloadUrl, {
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+      },
+    });
+
+    if (driveRes.ok) {
+      const contentType = driveRes.headers.get("content-type") || "";
+      if (contentType.includes("pdf")) {
+        const arrayBuffer = await driveRes.arrayBuffer();
+        return new NextResponse(arrayBuffer, {
+          status: 200,
+          headers: {
+            "Content-Type": "application/pdf",
+            "Content-Disposition": `inline; filename="${safeName}"`,
+            "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        });
+      }
+    }
+  } catch (e) {
+    console.error("Direct fetch failed:", e);
+  }
+
+  // 3. Fallback: Direct Google Drive preview
+  return NextResponse.redirect(`https://drive.google.com/file/d/${fileId}/preview`);
 }
