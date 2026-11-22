@@ -7,10 +7,12 @@ import {
   Sparkles,
   ClipboardList,
   ChevronRight,
+  ChevronLeft,
+  Menu,
   ExternalLink,
   Target
 } from "lucide-react";
-import NcertSplitInteractiveStudio from "@/components/NcertSplitInteractiveStudio";
+import NcertDirectPdfWorksheetEditor from "@/components/NcertDirectPdfWorksheetEditor";
 import UniversalWorkbookStudio from "@/components/UniversalWorkbookStudio";
 import AttendanceRegisterStudio from "@/components/AttendanceRegisterStudio";
 
@@ -18,7 +20,7 @@ type ViewMode = "ncert-split" | "universal" | "attendance";
 
 export default function HomeTabsClient() {
   const [activeView, setActiveView] = useState<ViewMode>("ncert-split");
-  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(true);
 
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-[#130d14] text-slate-100 font-sans">
@@ -29,11 +31,11 @@ export default function HomeTabsClient() {
         } bg-[#0c192c] text-slate-300 flex flex-col justify-between shrink-0 transition-all duration-300 z-50 print:hidden select-none border-r border-[#1a2d4b]`}
       >
         <div className="flex flex-col">
-          {/* Logo */}
-          <div className="h-14 flex items-center justify-between px-4 border-b border-[#162744]">
+          {/* Logo & Collapse Toggle */}
+          <div className="h-14 flex items-center justify-between px-3 border-b border-[#162744]">
             <button
               onClick={() => setActiveView("ncert-split")}
-              className="flex items-center gap-2.5 text-left focus:outline-none cursor-pointer"
+              className="flex items-center gap-2.5 text-left focus:outline-none cursor-pointer overflow-hidden"
             >
               <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center shrink-0">
                 <Image
@@ -57,6 +59,15 @@ export default function HomeTabsClient() {
                   </span>
                 </div>
               )}
+            </button>
+
+            {/* Hide/Collapse Sidebar Button */}
+            <button
+              onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#13243d] transition-colors cursor-pointer shrink-0"
+              title={sidebarCollapsed ? "Expand Sidebar" : "Hide Sidebar"}
+            >
+              {sidebarCollapsed ? <ChevronRight size={17} /> : <ChevronLeft size={17} />}
             </button>
           </div>
 
@@ -145,7 +156,7 @@ export default function HomeTabsClient() {
       {/* Main Studio Viewport */}
       <main className="flex-1 flex flex-col h-full overflow-hidden">
         {activeView === "ncert-split" ? (
-          <NcertSplitInteractiveStudio />
+          <NcertDirectPdfWorksheetEditor />
         ) : activeView === "universal" ? (
           <UniversalWorkbookStudio />
         ) : (

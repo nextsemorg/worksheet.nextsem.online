@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useMemo } from "react";
 import Image from "next/image";
 import {
   BookOpen,
@@ -25,9 +25,13 @@ import {
   FileText,
   Sliders,
   CheckSquare,
-  Type
+  Type,
+  Search,
+  Filter,
+  Layers,
+  Database
 } from "lucide-react";
-import driveMapData from "@/data/drivePdfMap.json";
+import googleDrivePdfs from "@/data/googleDrivePdfList.json";
 
 export interface InteractiveQuestion {
   id: string;
@@ -41,55 +45,42 @@ export interface InteractiveQuestion {
   isSubmitted?: boolean;
 }
 
-export interface ChapterWorksheetState {
-  classLevel: string;
-  bookTitle: string;
-  chapterTitle: string;
-  pdfFileKey: string;
-  currentPage: number;
-  totalPages: number;
-  questionsByPage: Record<number, InteractiveQuestion[]>;
-}
-
 export default function NcertSplitInteractiveStudio() {
-  // Available NCERT Books from drivePdfMap
-  const bookList = [
-    {
-      classLevel: "Class 7",
-      bookTitle: "Ganita Prakash Part-II (Maths)",
-      chapterTitle: "Ch-1: Geometric Twins (Congruence)",
-      pdfKey: "local",
-      pdfUrl: "/pdf/gegp201.pdf",
-      totalPages: 23
-    },
-    {
-      classLevel: "Class 9",
-      bookTitle: "Science (NCERT)",
-      chapterTitle: "Law of Conservation of Mass",
-      pdfKey: "science_9",
-      pdfUrl: "https://ncert.nextsem.online/Class_9_Science_Law_of_Conservation_of_Mass_Worksheet.pdf",
-      totalPages: 10
-    },
-    {
-      classLevel: "Class 3",
-      bookTitle: "Mathematics (NCERT)",
-      chapterTitle: "Complete Assessment & Test Paper",
-      pdfKey: "maths_3",
-      pdfUrl: "https://ncert.nextsem.online/assets/Class_3_Maths_Test_Paper.pdf",
-      totalPages: 12
-    }
-  ];
+  // Pre-categorize Drive PDFs or fallback
+  const [selectedDrivePdfIndex, setSelectedDrivePdfIndex] = useState<number>(0);
+  const [searchFilter, setSearchFilter] = useState<string>("");
+  const [classFilter, setClassFilter] = useState<string>("All");
 
-  const [selectedBookIndex, setSelectedBookIndex] = useState<number>(0);
-  const currentBook = bookList[selectedBookIndex];
+  const filteredPdfs = useMemo(() => {
+    return googleDrivePdfs.filter((p) => {
+      const matchSearch =
+        !searchFilter ||
+        p.name.toLowerCase().includes(searchFilter.toLowerCase()) ||
+        p.key.toLowerCase().includes(searchFilter.toLowerCase());
+      
+      const matchClass =
+        classFilter === "All" ||
+        p.name.toLowerCase().includes(classFilter.toLowerCase()) ||
+        p.key.toLowerCase().includes(classFilter.toLowerCase());
+
+      return matchSearch && matchClass;
+    });
+  }, [searchFilter, classFilter]);
+
+  const activePdf = filteredPdfs[selectedDrivePdfIndex] || googleDrivePdfs[0];
+
+  // Default fallback local PDF if viewing local Ganita Prakash
+  const isDefaultLocal = activePdf.key === "local_ganita_prakash" || activePdf.name.includes("gegp");
+  const pdfEmbedUrl = isDefaultLocal
+    ? "/pdf/gegp201.pdf"
+    : `https://drive.google.com/file/d/${activePdf.driveId}/preview`;
 
   const [currentPage, setCurrentPage] = useState<number>(2);
-  const [totalPages, setTotalPages] = useState<number>(currentBook.totalPages);
   const [showPdf, setShowPdf] = useState<boolean>(true);
   const [isPublishing, setIsPublishing] = useState<boolean>(false);
   const [publishedAlert, setPublishedAlert] = useState<string | null>(null);
 
-  // Dynamic interactive questions map
+  // Dynamic questions per page
   const [questionsByPage, setQuestionsByPage] = useState<Record<number, InteractiveQuestion[]>>({
     2: [
       {
@@ -128,12 +119,9 @@ export default function NcertSplitInteractiveStudio() {
     ]
   });
 
-  const [activeQuestionId, setActiveQuestionId] = useState<string | null>(null);
   const [newQuestionType, setNewQuestionType] = useState<"mcq" | "short_answer">("mcq");
-
   const currentQuestions = questionsByPage[currentPage] || [];
 
-  // Question interaction handlers
   const handleSelectAnswer = (qId: string, answer: string) => {
     setQuestionsByPage((prev) => ({
       ...prev,
@@ -143,7 +131,6 @@ export default function NcertSplitInteractiveStudio() {
     }));
   };
 
-  // Add question to current page
   const handleAddQuestion = () => {
     const newQ: InteractiveQuestion = {
       id: `q_${Date.now()}`,
@@ -158,7 +145,6 @@ export default function NcertSplitInteractiveStudio() {
       ...prev,
       [currentPage]: [...(prev[currentPage] || []), newQ]
     }));
-    setActiveQuestionId(newQ.id);
   };
 
   const handleDeleteQuestion = (qId: string) => {
@@ -168,7 +154,6 @@ export default function NcertSplitInteractiveStudio() {
     }));
   };
 
-  // Score
   const pageScore = currentQuestions.reduce((acc, q) => {
     if (q.isSubmitted && q.userAnswer?.trim().toLowerCase() === q.correctAnswer.trim().toLowerCase()) {
       return acc + q.points;
@@ -178,54 +163,69 @@ export default function NcertSplitInteractiveStudio() {
 
   const totalPagePoints = currentQuestions.reduce((acc, q) => acc + q.points, 0);
 
-  // Deploy to ncert.nextsem.online handler
   const handlePublishToNcert = () => {
     setIsPublishing(true);
     setTimeout(() => {
       setIsPublishing(false);
-      setPublishedAlert(`Published! Worksheet linked to https://ncert.nextsem.online under ${currentBook.classLevel} - ${currentBook.chapterTitle}`);
+      setPublishedAlert(`Published! Interactive Worksheet linked to https://ncert.nextsem.online under "${activePdf.name}" (Page ${currentPage})`);
       setTimeout(() => setPublishedAlert(null), 6000);
     }, 1200);
   };
 
   return (
     <div className="flex flex-col h-full w-full bg-[#130d14] text-[#f7eef3] font-sans select-none overflow-hidden">
-      {/* Top Bar - Clean & Informative */}
+      {/* Top Application Bar with Full Drive Library Dropdown */}
       <div className="h-14 bg-[#1d121c] border-b border-[#3d2433] px-4 flex items-center justify-between shrink-0 z-30 shadow-md print:hidden">
-        {/* Book & Chapter Dropdown */}
+        {/* Drive Selector */}
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#e05688] to-[#913054] flex items-center justify-center font-black text-white text-base shadow-md shadow-[#e05688]/30">
-            📖
+            📚
           </div>
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
               <span className="text-[10px] font-black uppercase tracking-wider text-[#ff80ab] bg-[#3a1525] border border-[#e05688]/40 px-2 py-0.2 rounded-full">
-                {currentBook.classLevel}
+                Google Drive Books ({googleDrivePdfs.length})
               </span>
-              <span className="text-xs text-[#d1b3c2] font-semibold">{currentBook.bookTitle}</span>
+              <span className="text-xs text-[#d1b3c2] font-semibold truncate max-w-[260px]">
+                {activePdf.name}
+              </span>
             </div>
-            <h1 className="text-xs font-black text-white tracking-tight flex items-center gap-2">
-              <span>{currentBook.chapterTitle}</span>
-            </h1>
           </div>
 
-          {/* Quick Select another Book */}
-          <select
-            value={selectedBookIndex}
-            onChange={(e) => {
-              const idx = parseInt(e.target.value);
-              setSelectedBookIndex(idx);
-              setCurrentPage(1);
-              setTotalPages(bookList[idx].totalPages);
-            }}
-            className="ml-3 bg-[#2a1727] text-xs font-semibold text-[#f7eef3] border border-[#522543] rounded-lg px-2.5 py-1 focus:outline-none focus:border-[#e05688]"
-          >
-            {bookList.map((b, i) => (
-              <option key={i} value={i} className="bg-[#1d121c] text-white">
-                {b.classLevel} - {b.bookTitle}
-              </option>
-            ))}
-          </select>
+          {/* Quick Search & Select from Drive Books */}
+          <div className="flex items-center gap-2 ml-2">
+            <div className="relative">
+              <select
+                value={selectedDrivePdfIndex}
+                onChange={(e) => {
+                  setSelectedDrivePdfIndex(parseInt(e.target.value));
+                  setCurrentPage(1);
+                }}
+                className="bg-[#2a1727] text-xs font-semibold text-[#f7eef3] border border-[#522543] rounded-lg pl-3 pr-8 py-1.5 focus:outline-none focus:border-[#e05688] max-w-xs truncate cursor-pointer"
+              >
+                {filteredPdfs.slice(0, 150).map((pdf, idx) => (
+                  <option key={pdf.driveId || idx} value={idx} className="bg-[#1d121c] text-white">
+                    {pdf.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Quick Filter Input */}
+            <div className="relative hidden md:block">
+              <Search size={13} className="absolute left-2.5 top-2 text-slate-400" />
+              <input
+                type="text"
+                placeholder="Filter 634+ drive books..."
+                value={searchFilter}
+                onChange={(e) => {
+                  setSearchFilter(e.target.value);
+                  setSelectedDrivePdfIndex(0);
+                }}
+                className="bg-[#241323] text-xs text-white placeholder-slate-500 pl-7 pr-3 py-1 rounded-lg border border-[#4d213e] focus:outline-none focus:border-[#e05688] w-48"
+              />
+            </div>
+          </div>
         </div>
 
         {/* Action Buttons */}
@@ -246,7 +246,7 @@ export default function NcertSplitInteractiveStudio() {
             <span>Print Page #{currentPage}</span>
           </button>
 
-          {/* Publish Directly to ncert.nextsem.online */}
+          {/* 1-Click Publish to ncert.nextsem.online */}
           <button
             onClick={handlePublishToNcert}
             disabled={isPublishing}
@@ -279,23 +279,23 @@ export default function NcertSplitInteractiveStudio() {
 
       {/* Main Split Stage */}
       <div className="flex-1 flex overflow-hidden">
-        {/* LEFT COLUMN: Real Official NCERT Textbook PDF */}
+        {/* LEFT COLUMN: Real Official Google Drive / NCERT Textbook PDF */}
         {showPdf && (
           <div className="w-1/2 h-full bg-[#1a0f19] border-r border-[#3d2433] flex flex-col shrink-0">
-            {/* PDF Control Header */}
+            {/* PDF Header with Drive Direct Link */}
             <div className="h-10 bg-[#221321] border-b border-[#3d2433] px-4 flex items-center justify-between text-xs font-medium text-[#c7a4b6]">
-              <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="font-bold text-white">Official NCERT Textbook PDF</span>
-                <span className="text-[11px] text-[#ff80ab]">(Page {currentPage} of {totalPages})</span>
+              <span className="flex items-center gap-1.5 truncate max-w-[340px]">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                <span className="font-bold text-white truncate">{activePdf.name}</span>
+                <span className="text-[11px] text-[#ff80ab] shrink-0">(Page {currentPage})</span>
               </span>
               <a
-                href={currentBook.pdfUrl}
+                href={activePdf.previewUrl || pdfEmbedUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="hover:text-white flex items-center gap-1 text-[11px]"
+                className="hover:text-white flex items-center gap-1 text-[11px] shrink-0"
               >
-                <span>Fullscreen</span>
+                <span>Drive Preview</span>
                 <ExternalLink size={12} />
               </a>
             </div>
@@ -303,9 +303,13 @@ export default function NcertSplitInteractiveStudio() {
             {/* Live PDF Embed */}
             <div className="flex-1 w-full h-full bg-white relative">
               <iframe
-                src={`${currentBook.pdfUrl}#page=${currentPage}&toolbar=1&navpanes=0`}
+                src={
+                  isDefaultLocal
+                    ? `${pdfEmbedUrl}#page=${currentPage}&toolbar=1&navpanes=0`
+                    : activePdf.previewUrl
+                }
                 className="w-full h-full border-none"
-                title="NCERT Textbook PDF"
+                title="Google Drive NCERT Textbook PDF"
               />
             </div>
           </div>
@@ -316,9 +320,9 @@ export default function NcertSplitInteractiveStudio() {
           {/* Quick Page Switcher Bar */}
           <div className="h-12 bg-[#20121e] border-b border-[#3d2433] px-5 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-[#c7a4b6]">Quick Page Switcher:</span>
+              <span className="text-xs font-bold text-[#c7a4b6]">Page:</span>
               <div className="flex items-center gap-1.5 overflow-x-auto py-1">
-                {Array.from({ length: Math.min(10, totalPages) }, (_, i) => i + 1).map((pg) => (
+                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((pg) => (
                   <button
                     key={pg}
                     onClick={() => setCurrentPage(pg)}
@@ -352,26 +356,15 @@ export default function NcertSplitInteractiveStudio() {
                 <span className="text-xs font-mono font-bold text-[#ff80ab] uppercase tracking-wider">
                   Worksheet • Textbook Page #{currentPage}
                 </span>
-                <span className="text-xs text-slate-400">Class 7 Elementary Mathematics</span>
+                <span className="text-xs text-slate-400 truncate max-w-xs">
+                  {activePdf.name}
+                </span>
               </div>
               <h2 className="text-xl font-black text-white tracking-tight">
                 {currentPage === 2
                   ? "Conditions for Exact Replica: Arms, Included Angle & Congruence"
                   : `Chapter Practice & Interactivities (Page ${currentPage})`}
               </h2>
-            </div>
-
-            {/* Core Concepts Extracted from this exact Page */}
-            <div className="bg-[#241422]/60 border border-[#442339] rounded-2xl p-5 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#ff80ab] uppercase tracking-wider">
-                <Sparkles size={15} />
-                <span>Core Concepts from Page #{currentPage}:</span>
-              </div>
-              <ul className="text-xs text-[#d1b3c2] space-y-2 leading-relaxed list-disc list-inside">
-                <li>Two figures are congruent if they are exact replicas with identical shape and dimensions.</li>
-                <li>Fixing ∠ABC = 80° alongside arms AB = 4 cm and BC = 8 cm produces a unique identical replica.</li>
-                <li>Rotation and reflection/flip invariance in geometric congruence testing.</li>
-              </ul>
             </div>
 
             {/* Questions List for Current Page */}
@@ -403,7 +396,6 @@ export default function NcertSplitInteractiveStudio() {
 
               {currentQuestions.map((q, idx) => {
                 const isCorrect = q.isSubmitted && q.userAnswer?.trim().toLowerCase() === q.correctAnswer.trim().toLowerCase();
-                const isWrong = q.isSubmitted && !isCorrect;
 
                 return (
                   <div
@@ -497,7 +489,7 @@ export default function NcertSplitInteractiveStudio() {
                       <div className="pt-2 text-xs flex items-center justify-between">
                         {isCorrect ? (
                           <span className="text-emerald-400 font-bold flex items-center gap-1">
-                            <span>✓ Excellent! Correct Answer (+{q.points} pt)</span>
+                            <span>✓ Correct Answer (+{q.points} pt)</span>
                           </span>
                         ) : (
                           <span className="text-rose-400 font-bold flex items-center gap-1">

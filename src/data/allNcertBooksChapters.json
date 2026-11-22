@@ -1,0 +1,298 @@
+[
+  {
+    "classLevel": "Class 1",
+    "subject": "English (Mridang / मृदंग)",
+    "chapterNumber": 1,
+    "chapterTitle": "Two Little Hands (Unit 1: My Family and Me)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/aemr101.pdf"
+  },
+  {
+    "classLevel": "Class 1",
+    "subject": "Mathematics (Joyful-Mathematics / आनंदमय गणित)",
+    "chapterNumber": 1,
+    "chapterTitle": "Finding the Furry Cat! (Pre-number Concepts)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/aejm101.pdf"
+  },
+  {
+    "classLevel": "Class 1",
+    "subject": "Hindi (Sarangi / सारंगी)",
+    "chapterNumber": 1,
+    "chapterTitle": "मीना का परिवार (इकाई 1: परिवार)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/ahsr101.pdf"
+  },
+  {
+    "classLevel": "Class 2",
+    "subject": "Mathematics (Joyful-Mathematics / आनंदमय गणित)",
+    "chapterNumber": 1,
+    "chapterTitle": "A Day at the Beach (Counting in Groups)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/bejm101.pdf"
+  },
+  {
+    "classLevel": "Class 2",
+    "subject": "English (Mridang / मृदंग)",
+    "chapterNumber": 1,
+    "chapterTitle": "My Bicycle (Unit 1: Fun with Friends)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/bemr101.pdf"
+  },
+  {
+    "classLevel": "Class 2",
+    "subject": "Hindi (Sarangi / सारंगी)",
+    "chapterNumber": 1,
+    "chapterTitle": "नीमा की दादी (इकाई 1: परिवार)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/bhsr101.pdf"
+  },
+  {
+    "classLevel": "Class 3",
+    "subject": "English (Santoor / सन्तूर)",
+    "chapterNumber": 1,
+    "chapterTitle": "Colours",
+    "driveId": null,
+    "officialPdfUrl": "/pdf/Class 03/3rd Santoor/cesa101.pdf"
+  },
+  {
+    "classLevel": "Class 3",
+    "subject": "Hindi (Veena / वीणा)",
+    "chapterNumber": 1,
+    "chapterTitle": "सीखो (कविता)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/chve101.pdf"
+  },
+  {
+    "classLevel": "Class 3",
+    "subject": "Environmental Studies (Our Wondrous World / हमारा अद्भुत संसार)",
+    "chapterNumber": 1,
+    "chapterTitle": "Family and Friends (परिवार और मित्र)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/ceev101.pdf"
+  },
+  {
+    "classLevel": "Class 4",
+    "subject": "Mathematics (Maths Mela / गणित मेला)",
+    "chapterNumber": 1,
+    "chapterTitle": "Shapes Around Us (हमारे आस-पास की आकृतियाँ)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/demm101.pdf"
+  },
+  {
+    "classLevel": "Class 4",
+    "subject": "English (Santoor)",
+    "chapterNumber": 1,
+    "chapterTitle": "Together We Can",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/desa101.pdf"
+  },
+  {
+    "classLevel": "Class 4",
+    "subject": "Hindi (Veena / वीणा)",
+    "chapterNumber": 1,
+    "chapterTitle": "चिड़िया का गीत (कविता)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/dhve101.pdf"
+  },
+  {
+    "classLevel": "Class 4",
+    "subject": "Environmental Studies (Our Wondrous World / हमारा अद्भुत संसार)",
+    "chapterNumber": 1,
+    "chapterTitle": "Our Community (हमारा समुदाय)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/deev101.pdf"
+  },
+  {
+    "classLevel": "Class 5",
+    "subject": "Mathematics (Math Mela / गणित मेला)",
+    "chapterNumber": 1,
+    "chapterTitle": "We the Travellers—I (हम यात्री—भाग 1)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/eemm101.pdf"
+  },
+  {
+    "classLevel": "Class 5",
+    "subject": "Environmental Studies (Looking Around / आस-पास)",
+    "chapterNumber": 1,
+    "chapterTitle": "Super Senses (कैसे पहचाना चींटी ने दोस्त को?)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/ehap101.pdf"
+  },
+  {
+    "classLevel": "Class 6",
+    "subject": "Mathematics (गणित प्रकाश - Ganita Prakash)",
+    "chapterNumber": 1,
+    "chapterTitle": "Patterns in Mathematics",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/fegp101.pdf"
+  },
+  {
+    "classLevel": "Class 6",
+    "subject": "Science (जिज्ञासा / Curiosity - Jigyasa)",
+    "chapterNumber": 1,
+    "chapterTitle": "The Wonderful World of Science",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/fhcu101.pdf"
+  },
+  {
+    "classLevel": "Class 6",
+    "subject": "Social Science (Exploring Society: India and Beyond)",
+    "chapterNumber": 1,
+    "chapterTitle": "Locating Places on the Earth",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/fees101.pdf"
+  },
+  {
+    "classLevel": "Class 6",
+    "subject": "English (पूर्वी - Poorvi)",
+    "chapterNumber": 1,
+    "chapterTitle": "Unit 1 • Ch 1: A Bottle of Dew",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/fepr101.pdf"
+  },
+  {
+    "classLevel": "Class 6",
+    "subject": "Hindi (मल्हार - Malhar)",
+    "chapterNumber": 1,
+    "chapterTitle": "मातृभूमि (कविता)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/fhml101.pdf"
+  },
+  {
+    "classLevel": "Class 7",
+    "subject": "Hindi (मल्हार - Malhar)",
+    "chapterNumber": 1,
+    "chapterTitle": "माँ, कह एक कहानी (Maithili Sharan Gupt)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/ghml101.pdf"
+  },
+  {
+    "classLevel": "Class 7",
+    "subject": "English (पूर्वी - Poorvi)",
+    "chapterNumber": 1,
+    "chapterTitle": "Unit 1: Learning Together (The Day the River Spoke • Try Again • Three Days to See)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/gepr101.pdf"
+  },
+  {
+    "classLevel": "Class 7",
+    "subject": "Mathematics (गणित प्रकाश - Ganita Prakash)",
+    "chapterNumber": 1,
+    "chapterTitle": "Integers & Number Systems (पूर्णांक)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/gegp101.pdf"
+  },
+  {
+    "classLevel": "Class 7",
+    "subject": "Social Science (Exploring Society: India and Beyond)",
+    "chapterNumber": 1,
+    "chapterTitle": "Geographical Diversity of India (भारत की भौगोलिक विविधता)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/gees101.pdf"
+  },
+  {
+    "classLevel": "Class 7",
+    "subject": "Sanskrit (दीपकम - Deepakam)",
+    "chapterNumber": 1,
+    "chapterTitle": "प्रथमो भागः: सुभाषितानि (Subhashitani)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/gsde101.pdf"
+  },
+  {
+    "classLevel": "Class 7",
+    "subject": "Science (Curiosity / जिज्ञासा)",
+    "chapterNumber": 1,
+    "chapterTitle": "Nutrition in Plants (पादपों में पोषण)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/gecu101.pdf"
+  },
+  {
+    "classLevel": "Class 7",
+    "subject": "Arts (कृति - Kriti)",
+    "chapterNumber": 1,
+    "chapterTitle": "Unit 1: Exploring Visual Arts & Indian Folk Forms",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/gekr101.pdf"
+  },
+  {
+    "classLevel": "Class 7",
+    "subject": "Physical Education and Well Being (खेल यात्रा - Khel Yatra)",
+    "chapterNumber": 1,
+    "chapterTitle": "Chapter 1: Physical Fitness, Yoga & Indigenous Games (शारीरिक तंदुरुस्ती एवं योग)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/geky101.pdf"
+  },
+  {
+    "classLevel": "Class 7",
+    "subject": "Vocational Education (कौशल बोध - Kaushal Bodh)",
+    "chapterNumber": 1,
+    "chapterTitle": "Chapter 1: Introduction to World of Skills & Practical Trades (कौशल की दुनिया)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/gekb101.pdf"
+  },
+  {
+    "classLevel": "Class 8",
+    "subject": "Social Science (Exploring Society: India and Beyond)",
+    "chapterNumber": 1,
+    "chapterTitle": "Exploring Society: Foundations of History, Living Resources & Society (समाज का अन्वेषण)",
+    "driveId": "1CnGQZwM0BW9FacI0WnbWfq0VffMcnts4",
+    "officialPdfUrl": null
+  },
+  {
+    "classLevel": "Class 9",
+    "subject": "Mathematics (Ganita Manjari)",
+    "chapterNumber": 1,
+    "chapterTitle": "Number Systems",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/iemh101.pdf"
+  },
+  {
+    "classLevel": "Class 9",
+    "subject": "Mathematics (Ganita Manjari Part II - 2026)",
+    "chapterNumber": 9,
+    "chapterTitle": "Propositions and their Converses (प्रतिज्ञप्ति और उनके विलोम)",
+    "driveId": null,
+    "officialPdfUrl": "/pdf/Class 09/Ganita manjaro part 2/iemh2dd/iemh201.pdf"
+  },
+  {
+    "classLevel": "Class 9",
+    "subject": "Science (Exploration)",
+    "chapterNumber": 1,
+    "chapterTitle": "Matter in Our Surroundings",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/iesc101.pdf"
+  },
+  {
+    "classLevel": "Class 9",
+    "subject": "English (Kaveri)",
+    "chapterNumber": 1,
+    "chapterTitle": "The Fun They Had (Beehive)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/iebe101.pdf"
+  },
+  {
+    "classLevel": "Class 9",
+    "subject": "Hindi (गंगा / Ganga)",
+    "chapterNumber": 1,
+    "chapterTitle": "दो बैलों की कथा (प्रेमचंद)",
+    "driveId": null,
+    "officialPdfUrl": "/pdf/Class 09/Ganga-9th/ihga101.pdf"
+  },
+  {
+    "classLevel": "Class 9",
+    "subject": "Social Science (Understanding Society)",
+    "chapterNumber": 1,
+    "chapterTitle": "The French Revolution (History)",
+    "driveId": null,
+    "officialPdfUrl": "https://ncert.nic.in/textbook/pdf/iess101.pdf"
+  },
+  {
+    "classLevel": "Class 9",
+    "subject": "Hindi Grammar (हिंदी व्याकरण)",
+    "chapterNumber": 1,
+    "chapterTitle": "शब्द निर्माण — उपसर्ग एवं प्रत्यय (Prefix & Suffix)",
+    "driveId": null,
+    "officialPdfUrl": "/pdf/Class 09/Ganga-9th/ihga101.pdf"
+  }
+]
