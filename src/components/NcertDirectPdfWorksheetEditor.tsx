@@ -34,6 +34,17 @@ import {
   ArrowUp,
   ArrowDown,
   Cloud,
+  ImageIcon,
+  Search,
+  Upload,
+  Link,
+  Wrench,
+  X,
+  AlignLeft,
+  Divide,
+  Calculator,
+  CheckCircle,
+  HelpCircle as QuestionIcon,
 } from "lucide-react";
 import driveHierarchy from "@/data/driveFull12ClassesBooks.json";
 import driveLiveStructure from "@/data/driveLiveStructure.json";
@@ -150,7 +161,18 @@ export function formatStudentFriendlyChapterName(fileName: string, index: number
 
 export interface PdfFieldOverlay {
   id: string;
-  type: "blank" | "mcq_choice" | "whiteout";
+  type:
+    | "blank"
+    | "mcq_choice"
+    | "whiteout"
+    | "true_false"
+    | "matching"
+    | "open_answer"
+    | "dropdown"
+    | "fraction"
+    | "algebra"
+    | "image"
+    | "text_box";
   x: number; // percentage from left
   y: number; // percentage from top
   width: number; // percentage width
@@ -159,6 +181,10 @@ export interface PdfFieldOverlay {
   points: number;
   correctAnswer?: string;
   studentAnswer?: string;
+  options?: string[]; // For dropdown or multiple choices
+  imageUrl?: string; // For image overlay
+  textValue?: string; // For custom rich text block
+  mathLatex?: string; // For math formula
 }
 
 export default function NcertDirectPdfWorksheetEditor() {
@@ -215,7 +241,27 @@ export default function NcertDirectPdfWorksheetEditor() {
   const [pageOrder, setPageOrder] = useState<number[]>([]);
   const [extraBlankPages, setExtraBlankPages] = useState<number[]>([]);
   const [zoomLevel, setZoomLevel] = useState<number>(100);
-  const [activeTool, setActiveTool] = useState<"pointer" | "blank" | "mcq" | "whiteout">("pointer");
+  const [activeTool, setActiveTool] = useState<
+    | "pointer"
+    | "blank"
+    | "mcq"
+    | "whiteout"
+    | "true_false"
+    | "matching"
+    | "open_answer"
+    | "dropdown"
+    | "fraction"
+    | "algebra"
+    | "image"
+    | "text_box"
+  >("pointer");
+  const [showToolbox, setShowToolbox] = useState<boolean>(false);
+  const [toolboxTab, setToolboxTab] = useState<"overlays" | "math" | "content">("overlays");
+  const [showImageModal, setShowImageModal] = useState<boolean>(false);
+  const [imageSearchQuery, setImageSearchQuery] = useState<string>("");
+  const [imageSearchResults, setImageSearchResults] = useState<any[]>([]);
+  const [isSearchingImages, setIsSearchingImages] = useState<boolean>(false);
+  const [isUploadingImage, setIsUploadingImage] = useState<boolean>(false);
   const [isPublishing, setIsPublishing] = useState<boolean>(false);
   const [publishAlert, setPublishAlert] = useState<string | null>(null);
 
@@ -425,6 +471,64 @@ export default function NcertDirectPdfWorksheetEditor() {
     }
   };
 
+  // Handle Image Search
+  const handleSearchImages = async () => {
+    if (!imageSearchQuery.trim()) return;
+    setIsSearchingImages(true);
+    try {
+      const res = await fetch(`/api/search-images?q=${encodeURIComponent(imageSearchQuery)}`);
+      const data = await res.json();
+      setImageSearchResults(data.results || []);
+    } catch (e) {
+      console.error("Search failed:", e);
+    } finally {
+      setIsSearchingImages(false);
+    }
+  };
+
+  // Handle Image Upload
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setIsUploadingImage(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      const res = await fetch("/api/upload-asset", {
+        method: "POST",
+        body: formData,
+      });
+      const data = await res.json();
+      if (data.url) {
+        insertImageOverlay(data.url, file.name);
+        setShowImageModal(false);
+      }
+    } catch (e) {
+      console.error("Upload failed:", e);
+    } finally {
+      setIsUploadingImage(false);
+    }
+  };
+
+  const insertImageOverlay = (url: string, name?: string) => {
+    const newOverlay: PdfFieldOverlay = {
+      id: `ov_${Date.now()}`,
+      type: "image",
+      x: 30,
+      y: 30,
+      width: 25,
+      height: 20,
+      label: name || "Diagram / Image",
+      points: 0,
+      imageUrl: url,
+    };
+    setOverlaysByPage((prev) => ({
+      ...prev,
+      [currentPage]: [...(prev[currentPage] || []), newOverlay],
+    }));
+    setSelectedOverlayId(newOverlay.id);
+  };
+
   // Click on PDF to add interactive input box or MCQ choice
   const handleCanvasClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (activeTool === "pointer") {
@@ -436,21 +540,96 @@ export default function NcertDirectPdfWorksheetEditor() {
     const clickX = ((e.clientX - rect.left) / rect.width) * 100;
     const clickY = ((e.clientY - rect.top) / rect.height) * 100;
 
+    let defaultWidth = 14;
+    let defaultHeight = 4;
+    let defaultLabel = "Field";
+    let defaultPoints = 1;
+    let options: string[] | undefined = undefined;
+    let defaultCorrect = "";
+
+    switch (activeTool) {
+      case "blank":
+        defaultWidth = 15;
+        defaultHeight = 4;
+        defaultLabel = "Fill-in-Blank";
+        defaultPoints = 2;
+        break;
+      case "mcq":
+        defaultWidth = 16;
+        defaultHeight = 4;
+        defaultLabel = "MCQ Choice";
+        defaultPoints = 2;
+        break;
+      case "true_false":
+        defaultWidth = 18;
+        defaultHeight = 4.5;
+        defaultLabel = "True / False";
+        defaultPoints = 1;
+        options = ["True", "False"];
+        defaultCorrect = "True";
+        break;
+      case "matching":
+        defaultWidth = 20;
+        defaultHeight = 5;
+        defaultLabel = "Match Pair";
+        defaultPoints = 2;
+        break;
+      case "open_answer":
+        defaultWidth = 35;
+        defaultHeight = 12;
+        defaultLabel = "Open Answer Area";
+        defaultPoints = 3;
+        break;
+      case "dropdown":
+        defaultWidth = 18;
+        defaultHeight = 4.5;
+        defaultLabel = "Dropdown Select";
+        defaultPoints = 2;
+        options = ["Option A", "Option B", "Option C"];
+        defaultCorrect = "Option A";
+        break;
+      case "fraction":
+        defaultWidth = 10;
+        defaultHeight = 7;
+        defaultLabel = "Fraction Box";
+        defaultPoints = 2;
+        break;
+      case "algebra":
+        defaultWidth = 20;
+        defaultHeight = 5;
+        defaultLabel = "Formula / Math";
+        defaultPoints = 2;
+        break;
+      case "text_box":
+        defaultWidth = 25;
+        defaultHeight = 6;
+        defaultLabel = "Text Note";
+        defaultPoints = 0;
+        break;
+      case "whiteout":
+        defaultWidth = 18;
+        defaultHeight = 5;
+        defaultLabel = "Whiteout Cover";
+        defaultPoints = 0;
+        break;
+    }
+
     const newOverlay: PdfFieldOverlay = {
       id: `ov_${Date.now()}`,
-      type: activeTool === "blank" ? "blank" : activeTool === "mcq" ? "mcq_choice" : "whiteout",
+      type: activeTool as any,
       x: Math.max(2, Math.min(85, clickX - 5)),
       y: Math.max(2, Math.min(92, clickY - 2)),
-      width: activeTool === "blank" ? 14 : activeTool === "mcq" ? 16 : 18,
-      height: activeTool === "whiteout" ? 5 : 3.5,
-      label: activeTool === "blank" ? "Fill-in-Blank" : activeTool === "mcq" ? "MCQ Choice" : "Cover",
-      points: 2,
-      correctAnswer: ""
+      width: defaultWidth,
+      height: defaultHeight,
+      label: defaultLabel,
+      points: defaultPoints,
+      correctAnswer: defaultCorrect,
+      options,
     };
 
     setOverlaysByPage((prev) => ({
       ...prev,
-      [currentPage]: [...(prev[currentPage] || []), newOverlay]
+      [currentPage]: [...(prev[currentPage] || []), newOverlay],
     }));
     setSelectedOverlayId(newOverlay.id);
   };
@@ -590,11 +769,11 @@ export default function NcertDirectPdfWorksheetEditor() {
 
         {/* Row 2: Editor Tools & Action Buttons (Uncluttered, Spacious Layout) */}
         <div className="flex items-center justify-between gap-4 pt-1 border-t border-[#291424]">
-          {/* Tools: Select, Blank Box, MCQ, White-out */}
+          {/* Tools: Select, Blank Box, MCQ, White-out, + Add Image & Advanced Toolbox */}
           <div className="flex items-center gap-1 bg-[#20101d] border border-[#3d1d33] rounded-xl p-1 shadow-xs">
             <button
               onClick={() => setActiveTool("pointer")}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 activeTool === "pointer" ? "bg-[#e05688] text-white shadow-xs" : "text-[#d1b3c2] hover:bg-[#33182b]"
               }`}
               title="Selection Pointer"
@@ -605,7 +784,7 @@ export default function NcertDirectPdfWorksheetEditor() {
 
             <button
               onClick={() => setActiveTool("blank")}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 activeTool === "blank" ? "bg-[#e05688] text-white shadow-xs" : "text-[#d1b3c2] hover:bg-[#33182b]"
               }`}
               title="Place interactive Fill-in-the-Blank answer box"
@@ -616,7 +795,7 @@ export default function NcertDirectPdfWorksheetEditor() {
 
             <button
               onClick={() => setActiveTool("mcq")}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 activeTool === "mcq" ? "bg-[#e05688] text-white shadow-xs" : "text-[#d1b3c2] hover:bg-[#33182b]"
               }`}
               title="Place Multiple Choice checkmark point"
@@ -627,13 +806,37 @@ export default function NcertDirectPdfWorksheetEditor() {
 
             <button
               onClick={() => setActiveTool("whiteout")}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 activeTool === "whiteout" ? "bg-[#e05688] text-white shadow-xs" : "text-[#d1b3c2] hover:bg-[#33182b]"
               }`}
               title="Cover textbook text or diagrams with White-out"
             >
               <Square size={13} />
               <span>White-out</span>
+            </button>
+
+            {/* + Add Image button (Upload or Google/Web Search) */}
+            <button
+              onClick={() => setShowImageModal(true)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer bg-purple-900/40 hover:bg-purple-800/60 text-purple-200 border border-purple-700/50"
+              title="Add Image to PDF by uploading or searching Google/Web"
+            >
+              <ImageIcon size={13} />
+              <span>+ Add Image</span>
+            </button>
+
+            {/* Toolbox Trigger (Math, True/False, Match, Dropdown, Text) */}
+            <button
+              onClick={() => setShowToolbox((v) => !v)}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border ${
+                showToolbox
+                  ? "bg-amber-600 text-white border-amber-500 shadow-xs"
+                  : "bg-[#271424] text-amber-300 border-amber-600/40 hover:bg-[#381a33]"
+              }`}
+              title="Open Advanced Interactive Question & Content Toolbox"
+            >
+              <Wrench size={13} />
+              <span>🛠️ Toolbox {activeTool !== "pointer" && activeTool !== "blank" && activeTool !== "mcq" && activeTool !== "whiteout" ? `(${activeTool})` : ""}</span>
             </button>
           </div>
 
@@ -887,6 +1090,133 @@ export default function NcertDirectPdfWorksheetEditor() {
                       </div>
                     )}
 
+                    {ov.type === "true_false" && (
+                      <div className="w-full h-full bg-white/95 rounded border border-blue-500 px-2 py-0.5 flex items-center justify-between shadow-xs">
+                        <div className="flex items-center gap-2 text-[10px] font-bold">
+                          <label className="flex items-center gap-1 cursor-pointer">
+                            <input
+                              type="radio"
+                              name={`tf_${ov.id}`}
+                              checked={ov.studentAnswer === "True"}
+                              onChange={() => handleUpdateOverlay(ov.id, { studentAnswer: "True" })}
+                            />
+                            <span>True</span>
+                          </label>
+                          <label className="flex items-center gap-1 cursor-pointer">
+                            <input
+                              type="radio"
+                              name={`tf_${ov.id}`}
+                              checked={ov.studentAnswer === "False"}
+                              onChange={() => handleUpdateOverlay(ov.id, { studentAnswer: "False" })}
+                            />
+                            <span>False</span>
+                          </label>
+                        </div>
+                        {ov.correctAnswer && (
+                          <span className="text-[8px] bg-blue-600 text-white px-1 rounded font-bold">
+                            Ans: {ov.correctAnswer}
+                          </span>
+                        )}
+                      </div>
+                    )}
+
+                    {ov.type === "dropdown" && (
+                      <div className="w-full h-full bg-white rounded border border-indigo-400 px-1 py-0.5 flex items-center shadow-xs">
+                        <select
+                          value={ov.studentAnswer || ""}
+                          onChange={(e) => handleUpdateOverlay(ov.id, { studentAnswer: e.target.value })}
+                          className="w-full bg-transparent text-[10px] font-semibold text-slate-800 outline-none cursor-pointer"
+                        >
+                          <option value="">-- Choose Option --</option>
+                          {(ov.options || ["Option A", "Option B", "Option C"]).map((opt, i) => (
+                            <option key={i} value={opt}>
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+
+                    {ov.type === "open_answer" && (
+                      <div className="w-full h-full bg-white/95 rounded border border-amber-500 p-1 flex flex-col shadow-xs">
+                        <div className="text-[9px] font-bold text-amber-800 border-b border-amber-200 pb-0.5 flex justify-between">
+                          <span>📝 {ov.label || "Student Response Area"}</span>
+                          {ov.points > 0 && <span className="text-emerald-700">{ov.points} Pts</span>}
+                        </div>
+                        <textarea
+                          placeholder="Type multi-line answer or solution here..."
+                          value={ov.studentAnswer || ""}
+                          onChange={(e) => handleUpdateOverlay(ov.id, { studentAnswer: e.target.value })}
+                          className="w-full flex-1 bg-transparent text-[10px] text-slate-700 resize-none outline-none mt-1 font-sans"
+                        />
+                      </div>
+                    )}
+
+                    {ov.type === "matching" && (
+                      <div className="w-full h-full bg-indigo-50/95 border-2 border-dashed border-indigo-400 rounded px-2 py-1 flex items-center justify-between text-[10px] font-bold text-indigo-900">
+                        <span>⇄ {ov.label || "Match Connection Point"}</span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-indigo-600" />
+                      </div>
+                    )}
+
+                    {ov.type === "fraction" && (
+                      <div className="w-full h-full bg-white/95 rounded border border-purple-500 p-1 flex flex-col items-center justify-center font-mono">
+                        <input
+                          type="text"
+                          placeholder="Num"
+                          value={ov.studentAnswer?.split("/")[0] || ""}
+                          onChange={(e) => {
+                            const den = ov.studentAnswer?.split("/")[1] || "";
+                            handleUpdateOverlay(ov.id, { studentAnswer: `${e.target.value}/${den}` });
+                          }}
+                          className="w-8 text-center text-[10px] border-b border-slate-600 outline-none"
+                        />
+                        <input
+                          type="text"
+                          placeholder="Den"
+                          value={ov.studentAnswer?.split("/")[1] || ""}
+                          onChange={(e) => {
+                            const num = ov.studentAnswer?.split("/")[0] || "";
+                            handleUpdateOverlay(ov.id, { studentAnswer: `${num}/${e.target.value}` });
+                          }}
+                          className="w-8 text-center text-[10px] outline-none"
+                        />
+                      </div>
+                    )}
+
+                    {ov.type === "algebra" && (
+                      <div className="w-full h-full bg-white/95 rounded border border-teal-500 px-2 py-1 flex items-center justify-between font-mono text-[11px] text-teal-900 shadow-xs">
+                        <span>∑ {ov.mathLatex || "x² + y = z"}</span>
+                        {ov.correctAnswer && <span className="text-[9px] bg-teal-600 text-white px-1 rounded font-bold">={ov.correctAnswer}</span>}
+                      </div>
+                    )}
+
+                    {ov.type === "image" && (
+                      <div className="w-full h-full rounded border border-purple-400 overflow-hidden relative shadow-md bg-white">
+                        {ov.imageUrl ? (
+                          <img
+                            src={ov.imageUrl}
+                            alt={ov.label}
+                            className="w-full h-full object-contain pointer-events-none"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex flex-col items-center justify-center text-[10px] text-slate-400">
+                            <ImageIcon size={18} />
+                            <span>No image</span>
+                          </div>
+                        )}
+                        <span className="absolute bottom-0 right-0 bg-black/60 text-white text-[8px] px-1 py-0.5 rounded-tl">
+                          {ov.label}
+                        </span>
+                      </div>
+                    )}
+
+                    {ov.type === "text_box" && (
+                      <div className="w-full h-full bg-amber-50/95 border border-amber-300 rounded p-1 text-[10px] text-amber-950 font-sans shadow-xs">
+                        {ov.textValue || "Click to add custom note or instruction..."}
+                      </div>
+                    )}
+
                     {ov.type === "whiteout" && (
                       <div className="w-full h-full bg-white flex items-center justify-center text-[10px] text-slate-400">
                         [Covered Text]
@@ -924,16 +1254,101 @@ export default function NcertDirectPdfWorksheetEditor() {
                   />
                 </div>
 
-                <div>
-                  <label className="text-[10px] font-bold text-[#c7a4b6] uppercase">Expected Correct Answer</label>
-                  <input
-                    type="text"
-                    placeholder="e.g. 8 or True"
-                    value={selectedOverlay.correctAnswer || ""}
-                    onChange={(e) => handleUpdateOverlay(selectedOverlay.id, { correctAnswer: e.target.value })}
-                    className="w-full mt-1 bg-[#251523] border border-[#47223c] rounded-lg px-2.5 py-1.5 text-xs text-emerald-300 font-mono focus:outline-none focus:border-[#e05688]"
-                  />
-                </div>
+                {/* Specific controls according to Overlay Type */}
+                {selectedOverlay.type === "image" ? (
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-[#c7a4b6] uppercase">Image Source URL</label>
+                    <input
+                      type="text"
+                      value={selectedOverlay.imageUrl || ""}
+                      onChange={(e) => handleUpdateOverlay(selectedOverlay.id, { imageUrl: e.target.value })}
+                      placeholder="https://..."
+                      className="w-full bg-[#251523] border border-[#47223c] rounded-lg px-2 py-1 text-xs text-white"
+                    />
+                    <button
+                      onClick={() => setShowImageModal(true)}
+                      className="w-full py-1.5 rounded bg-purple-900/60 hover:bg-purple-800 text-purple-200 text-xs font-bold flex items-center justify-center gap-1 cursor-pointer"
+                    >
+                      <ImageIcon size={12} />
+                      <span>Replace / Search Image</span>
+                    </button>
+                  </div>
+                ) : selectedOverlay.type === "dropdown" ? (
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-[#c7a4b6] uppercase">Dropdown Options (Comma separated)</label>
+                    <input
+                      type="text"
+                      value={(selectedOverlay.options || []).join(", ")}
+                      onChange={(e) =>
+                        handleUpdateOverlay(selectedOverlay.id, {
+                          options: e.target.value.split(",").map((s) => s.trim()).filter(Boolean),
+                        })
+                      }
+                      className="w-full bg-[#251523] border border-[#47223c] rounded-lg px-2 py-1 text-xs text-white"
+                    />
+                    <label className="text-[10px] font-bold text-[#c7a4b6] uppercase block">Correct Option</label>
+                    <input
+                      type="text"
+                      value={selectedOverlay.correctAnswer || ""}
+                      onChange={(e) => handleUpdateOverlay(selectedOverlay.id, { correctAnswer: e.target.value })}
+                      className="w-full bg-[#251523] border border-[#47223c] rounded-lg px-2 py-1 text-xs text-emerald-300 font-mono"
+                    />
+                  </div>
+                ) : selectedOverlay.type === "true_false" ? (
+                  <div className="space-y-1">
+                    <label className="text-[10px] font-bold text-[#c7a4b6] uppercase">Correct Choice</label>
+                    <div className="flex gap-2">
+                      <button
+                        onClick={() => handleUpdateOverlay(selectedOverlay.id, { correctAnswer: "True" })}
+                        className={`flex-1 py-1 rounded text-xs font-bold ${
+                          selectedOverlay.correctAnswer === "True" ? "bg-emerald-600 text-white" : "bg-[#251523] text-slate-300"
+                        }`}
+                      >
+                        True
+                      </button>
+                      <button
+                        onClick={() => handleUpdateOverlay(selectedOverlay.id, { correctAnswer: "False" })}
+                        className={`flex-1 py-1 rounded text-xs font-bold ${
+                          selectedOverlay.correctAnswer === "False" ? "bg-rose-600 text-white" : "bg-[#251523] text-slate-300"
+                        }`}
+                      >
+                        False
+                      </button>
+                    </div>
+                  </div>
+                ) : selectedOverlay.type === "text_box" ? (
+                  <div>
+                    <label className="text-[10px] font-bold text-[#c7a4b6] uppercase">Note / Instruction Text</label>
+                    <textarea
+                      value={selectedOverlay.textValue || ""}
+                      onChange={(e) => handleUpdateOverlay(selectedOverlay.id, { textValue: e.target.value })}
+                      rows={3}
+                      className="w-full mt-1 bg-[#251523] border border-[#47223c] rounded-lg px-2 py-1 text-xs text-white"
+                    />
+                  </div>
+                ) : selectedOverlay.type === "algebra" ? (
+                  <div>
+                    <label className="text-[10px] font-bold text-[#c7a4b6] uppercase">Formula / Math Latex</label>
+                    <input
+                      type="text"
+                      value={selectedOverlay.mathLatex || ""}
+                      onChange={(e) => handleUpdateOverlay(selectedOverlay.id, { mathLatex: e.target.value })}
+                      placeholder="e.g. 2x + 5 = 15"
+                      className="w-full mt-1 bg-[#251523] border border-[#47223c] rounded-lg px-2 py-1 text-xs text-teal-300 font-mono"
+                    />
+                  </div>
+                ) : selectedOverlay.type !== "whiteout" ? (
+                  <div>
+                    <label className="text-[10px] font-bold text-[#c7a4b6] uppercase">Expected Correct Answer</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. 8 or True or Oxygen"
+                      value={selectedOverlay.correctAnswer || ""}
+                      onChange={(e) => handleUpdateOverlay(selectedOverlay.id, { correctAnswer: e.target.value })}
+                      className="w-full mt-1 bg-[#251523] border border-[#47223c] rounded-lg px-2.5 py-1.5 text-xs text-emerald-300 font-mono focus:outline-none focus:border-[#e05688]"
+                    />
+                  </div>
+                ) : null}
 
                 <div className="grid grid-cols-2 gap-2">
                   <div>
@@ -949,9 +1364,34 @@ export default function NcertDirectPdfWorksheetEditor() {
                   </div>
                   <div>
                     <label className="text-[10px] font-bold text-[#c7a4b6] uppercase">Type</label>
-                    <div className="w-full mt-1 bg-[#251523] border border-[#47223c] rounded-lg px-2.5 py-1.5 text-[11px] text-[#ff80ab] capitalize">
-                      {selectedOverlay.type}
+                    <div className="w-full mt-1 bg-[#251523] border border-[#47223c] rounded-lg px-2.5 py-1.5 text-[11px] text-[#ff80ab] capitalize truncate">
+                      {selectedOverlay.type.replace("_", " ")}
                     </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 pt-1 border-t border-[#381c30]">
+                  <div>
+                    <label className="text-[9px] font-bold text-slate-400 uppercase">Width (%)</label>
+                    <input
+                      type="number"
+                      value={Math.round(selectedOverlay.width)}
+                      onChange={(e) =>
+                        handleUpdateOverlay(selectedOverlay.id, { width: parseInt(e.target.value) || 10 })
+                      }
+                      className="w-full mt-0.5 bg-[#251523] border border-[#47223c] rounded px-2 py-1 text-xs text-white font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[9px] font-bold text-slate-400 uppercase">Height (%)</label>
+                    <input
+                      type="number"
+                      value={Math.round(selectedOverlay.height)}
+                      onChange={(e) =>
+                        handleUpdateOverlay(selectedOverlay.id, { height: parseInt(e.target.value) || 4 })
+                      }
+                      className="w-full mt-0.5 bg-[#251523] border border-[#47223c] rounded px-2 py-1 text-xs text-white font-mono"
+                    />
                   </div>
                 </div>
 
@@ -1130,6 +1570,342 @@ export default function NcertDirectPdfWorksheetEditor() {
               <span>💡 Kisi bhi PC se <code>{userEmail}</code> enter karke apna kaam load karein.</span>
               <button
                 onClick={() => setShowDashboardModal(false)}
+                className="px-4 py-1.5 rounded-lg bg-[#2a1628] hover:bg-[#3d203a] text-xs font-bold text-white"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TOOLBOX FLOATING MODAL (Overlays, Math, Content Tools) */}
+      {showToolbox && (
+        <div className="fixed top-28 left-40 z-50 bg-[#1e101d] border-2 border-amber-600/70 rounded-2xl shadow-2xl w-80 overflow-hidden text-white animate-in fade-in zoom-in-95">
+          <div className="bg-[#2a1428] px-4 py-2.5 flex items-center justify-between border-b border-[#47223c]">
+            <div className="flex items-center gap-1.5">
+              <Wrench size={16} className="text-amber-400" />
+              <span className="text-xs font-black tracking-wide">Toolbox</span>
+            </div>
+            <button
+              onClick={() => setShowToolbox(false)}
+              className="text-slate-400 hover:text-white p-1 rounded hover:bg-white/10"
+            >
+              <X size={14} />
+            </button>
+          </div>
+
+          <div className="p-3 space-y-3">
+            <p className="text-[11px] text-slate-400">
+              Click a tool to select, then click anywhere on the NCERT PDF to place it.
+            </p>
+
+            {/* Toolbox Category Tabs */}
+            <div className="flex rounded-lg bg-[#140b13] p-1 border border-[#3d1d33]">
+              <button
+                onClick={() => setToolboxTab("overlays")}
+                className={`flex-1 py-1 text-[11px] font-bold rounded-md transition-all ${
+                  toolboxTab === "overlays" ? "bg-amber-600 text-white" : "text-slate-400 hover:text-white"
+                }`}
+              >
+                Overlays
+              </button>
+              <button
+                onClick={() => setToolboxTab("math")}
+                className={`flex-1 py-1 text-[11px] font-bold rounded-md transition-all ${
+                  toolboxTab === "math" ? "bg-emerald-600 text-white" : "text-slate-400 hover:text-white"
+                }`}
+              >
+                Math
+              </button>
+              <button
+                onClick={() => setToolboxTab("content")}
+                className={`flex-1 py-1 text-[11px] font-bold rounded-md transition-all ${
+                  toolboxTab === "content" ? "bg-purple-600 text-white" : "text-slate-400 hover:text-white"
+                }`}
+              >
+                Content
+              </button>
+            </div>
+
+            {/* Tab 1: Overlays */}
+            {toolboxTab === "overlays" && (
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  onClick={() => {
+                    setActiveTool("mcq");
+                    setShowToolbox(false);
+                  }}
+                  className={`p-2.5 rounded-xl border flex items-center gap-2 text-left transition-all ${
+                    activeTool === "mcq" ? "bg-emerald-600 text-white border-emerald-400" : "bg-[#251523] border-[#47223c] hover:bg-[#33182b]"
+                  }`}
+                >
+                  <CheckSquare size={16} className="text-emerald-400" />
+                  <div>
+                    <div className="text-xs font-bold">Multiple Choice</div>
+                    <div className="text-[9px] text-slate-400">Single Choice</div>
+                  </div>
+                </button>
+
+                <button
+                  onClick={() => {
+                    setActiveTool("true_false");
+                    setShowToolbox(false);
+                  }}
+                  className={`p-2.5 rounded-xl border flex items-center gap-2 text-left transition-all ${
+                    activeTool === "true_false" ? "bg-blue-600 text-white border-blue-400" : "bg-[#251523] border-[#47223c] hover:bg-[#33182b]"
+                  }`}
+                >
+                  <CheckCircle size={16} className="text-blue-400" />
+                  <div>
+                    <div className="text-xs font-bold">True / False</div>
+                    <div className="text-[9px] text-slate-400">Binary Options</div>
+                  </div>
+                </button>
+
+                <button
+                  onClick={() => {
+                    setActiveTool("blank");
+                    setShowToolbox(false);
+                  }}
+                  className={`p-2.5 rounded-xl border flex items-center gap-2 text-left transition-all ${
+                    activeTool === "blank" ? "bg-pink-600 text-white border-pink-400" : "bg-[#251523] border-[#47223c] hover:bg-[#33182b]"
+                  }`}
+                >
+                  <Type size={16} className="text-pink-400" />
+                  <div>
+                    <div className="text-xs font-bold">Short Answer</div>
+                    <div className="text-[9px] text-slate-400">Fill In Blank</div>
+                  </div>
+                </button>
+
+                <button
+                  onClick={() => {
+                    setActiveTool("open_answer");
+                    setShowToolbox(false);
+                  }}
+                  className={`p-2.5 rounded-xl border flex items-center gap-2 text-left transition-all ${
+                    activeTool === "open_answer" ? "bg-amber-600 text-white border-amber-400" : "bg-[#251523] border-[#47223c] hover:bg-[#33182b]"
+                  }`}
+                >
+                  <AlignLeft size={16} className="text-amber-400" />
+                  <div>
+                    <div className="text-xs font-bold">Open Answer</div>
+                    <div className="text-[9px] text-slate-400">Multi-line Area</div>
+                  </div>
+                </button>
+
+                <button
+                  onClick={() => {
+                    setActiveTool("dropdown");
+                    setShowToolbox(false);
+                  }}
+                  className={`p-2.5 rounded-xl border flex items-center gap-2 text-left transition-all ${
+                    activeTool === "dropdown" ? "bg-indigo-600 text-white border-indigo-400" : "bg-[#251523] border-[#47223c] hover:bg-[#33182b]"
+                  }`}
+                >
+                  <Sliders size={16} className="text-indigo-400" />
+                  <div>
+                    <div className="text-xs font-bold">Dropdown</div>
+                    <div className="text-[9px] text-slate-400">Select Menu</div>
+                  </div>
+                </button>
+
+                <button
+                  onClick={() => {
+                    setActiveTool("matching");
+                    setShowToolbox(false);
+                  }}
+                  className={`p-2.5 rounded-xl border flex items-center gap-2 text-left transition-all ${
+                    activeTool === "matching" ? "bg-purple-600 text-white border-purple-400" : "bg-[#251523] border-[#47223c] hover:bg-[#33182b]"
+                  }`}
+                >
+                  <Link size={16} className="text-purple-400" />
+                  <div>
+                    <div className="text-xs font-bold">Matching</div>
+                    <div className="text-[9px] text-slate-400">Connect Pairs</div>
+                  </div>
+                </button>
+              </div>
+            )}
+
+            {/* Tab 2: Math Tools */}
+            {toolboxTab === "math" && (
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  onClick={() => {
+                    setActiveTool("fraction");
+                    setShowToolbox(false);
+                  }}
+                  className={`p-2.5 rounded-xl border flex items-center gap-2 text-left transition-all ${
+                    activeTool === "fraction" ? "bg-purple-600 text-white border-purple-400" : "bg-[#251523] border-[#47223c] hover:bg-[#33182b]"
+                  }`}
+                >
+                  <Divide size={16} className="text-purple-400" />
+                  <div>
+                    <div className="text-xs font-bold">Fraction</div>
+                    <div className="text-[9px] text-slate-400">Num / Den</div>
+                  </div>
+                </button>
+
+                <button
+                  onClick={() => {
+                    setActiveTool("algebra");
+                    setShowToolbox(false);
+                  }}
+                  className={`p-2.5 rounded-xl border flex items-center gap-2 text-left transition-all ${
+                    activeTool === "algebra" ? "bg-teal-600 text-white border-teal-400" : "bg-[#251523] border-[#47223c] hover:bg-[#33182b]"
+                  }`}
+                >
+                  <Calculator size={16} className="text-teal-400" />
+                  <div>
+                    <div className="text-xs font-bold">Formula / Algebra</div>
+                    <div className="text-[9px] text-slate-400">Equations</div>
+                  </div>
+                </button>
+              </div>
+            )}
+
+            {/* Tab 3: Content Tools */}
+            {toolboxTab === "content" && (
+              <div className="space-y-2">
+                <button
+                  onClick={() => {
+                    setActiveTool("text_box");
+                    setShowToolbox(false);
+                  }}
+                  className="w-full p-2.5 rounded-xl border bg-[#251523] border-[#47223c] hover:bg-[#33182b] flex items-center gap-2.5 text-left"
+                >
+                  <AlignLeft size={16} className="text-amber-400" />
+                  <div>
+                    <div className="text-xs font-bold">Text Note / Instruction</div>
+                    <div className="text-[9px] text-slate-400">Place custom note block on PDF</div>
+                  </div>
+                </button>
+
+                <button
+                  onClick={() => {
+                    setShowToolbox(false);
+                    setShowImageModal(true);
+                  }}
+                  className="w-full p-2.5 rounded-xl border bg-[#251523] border-[#47223c] hover:bg-[#33182b] flex items-center gap-2.5 text-left"
+                >
+                  <ImageIcon size={16} className="text-purple-400" />
+                  <div>
+                    <div className="text-xs font-bold">Add Image / Diagram</div>
+                    <div className="text-[9px] text-slate-400">Upload PC file or Google Web Search</div>
+                  </div>
+                </button>
+
+                <button
+                  onClick={() => {
+                    setActiveTool("whiteout");
+                    setShowToolbox(false);
+                  }}
+                  className="w-full p-2.5 rounded-xl border bg-[#251523] border-[#47223c] hover:bg-[#33182b] flex items-center gap-2.5 text-left"
+                >
+                  <Square size={16} className="text-white" />
+                  <div>
+                    <div className="text-xs font-bold">Whiteout Block</div>
+                    <div className="text-[9px] text-slate-400">Hide/erase unwanted book text</div>
+                  </div>
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* IMAGE UPLOAD & GOOGLE/WEB SEARCH MODAL */}
+      {showImageModal && (
+        <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
+          <div className="bg-[#1e101d] border border-[#542847] rounded-2xl p-6 w-full max-w-lg shadow-2xl text-white space-y-4 max-h-[85vh] flex flex-col">
+            <div className="flex items-center justify-between border-b border-[#3d2433] pb-3 shrink-0">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold">
+                  <ImageIcon size={18} />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold">Add Image to Worksheet</h3>
+                  <p className="text-[11px] text-slate-400">Upload your own file or search web/educational graphics</p>
+                </div>
+              </div>
+              <button
+                onClick={() => setShowImageModal(false)}
+                className="text-slate-400 hover:text-white text-lg font-bold"
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Option 1: Upload from Computer */}
+            <div className="p-4 rounded-xl bg-[#281426] border border-[#4d213e] space-y-2">
+              <span className="text-xs font-bold text-white flex items-center gap-1.5">
+                <Upload size={14} className="text-purple-400" />
+                <span>Option 1: Upload from Computer</span>
+              </span>
+              <p className="text-[11px] text-slate-400">PNG, JPG, SVG, WebP diagram or question picture</p>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleFileUpload}
+                disabled={isUploadingImage}
+                className="block w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-purple-600 file:text-white hover:file:bg-purple-500 cursor-pointer"
+              />
+              {isUploadingImage && <p className="text-[10px] text-purple-300">Uploading...</p>}
+            </div>
+
+            {/* Option 2: Search Web / Google Graphics */}
+            <div className="flex-1 flex flex-col min-h-0 space-y-2">
+              <span className="text-xs font-bold text-white flex items-center gap-1.5">
+                <Search size={14} className="text-purple-400" />
+                <span>Option 2: Search Educational Images</span>
+              </span>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  placeholder="e.g. photosynthesis diagram, butterfly, triangle..."
+                  value={imageSearchQuery}
+                  onChange={(e) => setImageSearchQuery(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && handleSearchImages()}
+                  className="flex-1 bg-[#251523] border border-[#47223c] rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-purple-500"
+                />
+                <button
+                  onClick={handleSearchImages}
+                  disabled={isSearchingImages}
+                  className="px-4 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-xs font-bold text-white disabled:opacity-50"
+                >
+                  {isSearchingImages ? "Searching..." : "Search"}
+                </button>
+              </div>
+
+              {/* Results Grid */}
+              <div className="flex-1 overflow-y-auto grid grid-cols-3 gap-2 pr-1 max-h-48">
+                {imageSearchResults.map((img, i) => (
+                  <div
+                    key={i}
+                    onClick={() => {
+                      insertImageOverlay(img.url, img.title);
+                      setShowImageModal(false);
+                    }}
+                    className="relative group rounded-lg overflow-hidden border border-[#4d213e] hover:border-purple-400 cursor-pointer aspect-square bg-black/40"
+                  >
+                    <img
+                      src={img.thumbUrl || img.url}
+                      alt={img.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-all"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-black/80 p-1 text-[9px] text-white truncate">
+                      {img.title}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-2 border-t border-[#3d2433] flex justify-end">
+              <button
+                onClick={() => setShowImageModal(false)}
                 className="px-4 py-1.5 rounded-lg bg-[#2a1628] hover:bg-[#3d203a] text-xs font-bold text-white"
               >
                 Close
