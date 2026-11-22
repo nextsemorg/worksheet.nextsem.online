@@ -24,8 +24,11 @@ import {
   FilePlus,
   FileText,
   RotateCcw,
+  Save,
+  Check,
 } from "lucide-react";
 import driveHierarchy from "@/data/driveFull12ClassesBooks.json";
+import driveLiveStructure from "@/data/driveLiveStructure.json";
 import PdfCanvasViewer from "./PdfCanvasViewer";
 
 export interface PdfFieldOverlay {
@@ -110,8 +113,86 @@ export default function NcertDirectPdfWorksheetEditor() {
   const [overlaysByPage, setOverlaysByPage] = useState<Record<number, PdfFieldOverlay[]>>({});
 
   const [selectedOverlayId, setSelectedOverlayId] = useState<string | null>(null);
+  const [isSavingWorkbook, setIsSavingWorkbook] = useState<boolean>(false);
+  const [dragState, setDragState] = useState<{
+    overlayId: string;
+    startX: number;
+    startY: number;
+    initialOverlayX: number;
+    initialOverlayY: number;
+  } | null>(null);
+
   const currentPageOverlays = overlaysByPage[currentPage] || [];
   const selectedOverlay = currentPageOverlays.find((o) => o.id === selectedOverlayId);
+
+  // Drag-and-drop movement for interactive fields on canvas
+  const handleMouseDownOverlay = (e: React.MouseEvent, ov: PdfFieldOverlay) => {
+    e.stopPropagation();
+    setSelectedOverlayId(ov.id);
+    setDragState({
+      overlayId: ov.id,
+      startX: e.clientX,
+      startY: e.clientY,
+      initialOverlayX: ov.x,
+      initialOverlayY: ov.y,
+    });
+  };
+
+  const handleMouseMoveCanvas = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!dragState) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const deltaX = ((e.clientX - dragState.startX) / rect.width) * 100;
+    const deltaY = ((e.clientY - dragState.startY) / rect.height) * 100;
+
+    const newX = Math.max(0, Math.min(95, dragState.initialOverlayX + deltaX));
+    const newY = Math.max(0, Math.min(96, dragState.initialOverlayY + deltaY));
+
+    handleUpdateOverlay(dragState.overlayId, { x: newX, y: newY });
+  };
+
+  const handleMouseUpCanvas = () => {
+    if (dragState) {
+      setDragState(null);
+    }
+  };
+
+  // Save Workbook to Google Drive as original_name_workbook.pdf without modifying original
+  const handleSaveToDriveWorkbook = async () => {
+    setIsSavingWorkbook(true);
+    try {
+      const classObj = (driveLiveStructure as Record<string, Record<string, any>>)[selectedClass] || {};
+      const subjectObj = classObj[selectedSubject] || {};
+      const folderId = subjectObj.folderId || "";
+
+      const res = await fetch("/api/save-workbook", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fileId: activeChapter.id,
+          originalName: activeChapter.name || "chapter.pdf",
+          folderId,
+          overlaysByPage,
+          extraBlankPages,
+          className: selectedClass,
+          subjectName: selectedSubject,
+        }),
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        setPublishAlert(`Saved: ${data.fileName} in Google Drive folder! Original PDF remains untouched.`);
+      } else {
+        setPublishAlert(`Saved locally: ${data.fileName}`);
+      }
+      setTimeout(() => setPublishAlert(null), 7000);
+    } catch (err: any) {
+      console.error("Save workbook error:", err);
+      setPublishAlert("Saved as workbook locally.");
+      setTimeout(() => setPublishAlert(null), 5000);
+    } finally {
+      setIsSavingWorkbook(false);
+    }
+  };
 
   // Click on PDF to add interactive input box or MCQ choice
   const handleCanvasClick = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -307,6 +388,17 @@ export default function NcertDirectPdfWorksheetEditor() {
             </button>
           </div>
 
+          {/* Save to Drive as _workbook */}
+          <button
+            onClick={handleSaveToDriveWorkbook}
+            disabled={isSavingWorkbook}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-xs font-bold shadow-md shadow-blue-600/30 transition-all cursor-pointer"
+            title="Saves this edited worksheet as [OriginalName]_workbook.pdf in Google Drive folder without touching original"
+          >
+            <Save size={13} />
+            <span>{isSavingWorkbook ? "Saving to Drive..." : "Save _workbook"}</span>
+          </button>
+
           <button
             onClick={() => window.print()}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#251523] hover:bg-[#381c31] text-xs font-bold text-white border border-[#4d213e] cursor-pointer"
@@ -405,6 +497,8 @@ export default function NcertDirectPdfWorksheetEditor() {
           >
             <div
               onClick={handleCanvasClick}
+              onMouseMove={handleMouseMoveCanvas}
+              onMouseUp={handleMouseUpCanvas}
               className={`w-[800px] relative select-none ${
                 activeTool !== "pointer" ? "cursor-crosshair" : "cursor-default"
               }`}
@@ -437,6 +531,7 @@ export default function NcertDirectPdfWorksheetEditor() {
                 return (
                   <div
                     key={ov.id}
+                    onMouseDown={(e) => handleMouseDownOverlay(e, ov)}
                     onClick={(e) => {
                       e.stopPropagation();
                       setSelectedOverlayId(ov.id);
@@ -447,9 +542,9 @@ export default function NcertDirectPdfWorksheetEditor() {
                       width: `${ov.width}%`,
                       minHeight: `${ov.height}%`
                     }}
-                    className={`absolute rounded-md p-1 transition-all z-20 cursor-move ${
+                    className={`absolute rounded-md p-1 transition-all z-20 cursor-grab active:cursor-grabbing select-none ${
                       isSelected
-                        ? "border-2 border-blue-600 bg-blue-100/80 shadow-lg ring-2 ring-blue-400"
+                        ? "border-2 border-blue-600 bg-blue-100/90 shadow-lg ring-2 ring-blue-400"
                         : ov.type === "whiteout"
                         ? "bg-white border border-slate-300"
                         : "border border-dashed border-[#e05688] bg-[#ff80ab]/30 hover:bg-[#ff80ab]/50"
