@@ -24,6 +24,7 @@ import {
   GraduationCap
 } from "lucide-react";
 import driveHierarchy from "@/data/driveFull12ClassesBooks.json";
+import PdfCanvasViewer from "./PdfCanvasViewer";
 
 export interface PdfFieldOverlay {
   id: string;
@@ -88,6 +89,7 @@ export default function NcertDirectPdfWorksheetEditor() {
   };
 
   const [currentPage, setCurrentPage] = useState<number>(1);
+  const [totalPages, setTotalPages] = useState<number>(16);
   const [zoomLevel, setZoomLevel] = useState<number>(100);
   const [activeTool, setActiveTool] = useState<"pointer" | "blank" | "mcq" | "whiteout">("blank");
   const [isPublishing, setIsPublishing] = useState<boolean>(false);
@@ -340,9 +342,9 @@ export default function NcertDirectPdfWorksheetEditor() {
         <div className="w-32 bg-[#180e18] border-r border-[#3d2433] p-2.5 flex flex-col justify-between shrink-0 overflow-y-auto print:hidden">
           <div className="space-y-1.5">
             <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider block px-1">
-              PAGES
+              PAGES ({totalPages})
             </span>
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((pg) => {
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((pg) => {
               const count = (overlaysByPage[pg] || []).length;
               return (
                 <button
@@ -381,14 +383,17 @@ export default function NcertDirectPdfWorksheetEditor() {
                 activeTool !== "pointer" ? "cursor-crosshair" : "cursor-default"
               }`}
             >
-              {/* Actual Google Drive NCERT PDF Embedded directly */}
-              <iframe
-                src={
-                  activeChapter.previewUrl ||
-                  `/pdf/gegp201.pdf#page=${currentPage}&toolbar=0&navpanes=0`
+              {/* Actual Google Drive NCERT PDF rendered page-by-page directly on canvas */}
+              <PdfCanvasViewer
+                pdfUrl={
+                  activeChapter.id
+                    ? `/api/pdf-proxy?id=${activeChapter.id}&name=${encodeURIComponent(activeChapter.name || "chapter.pdf")}`
+                    : `/pdf/gegp101.pdf`
                 }
-                className="w-full h-full min-h-[1160px] absolute inset-0 pointer-events-none"
-                title="Google Drive NCERT Textbook PDF"
+                currentPage={currentPage}
+                onPageCountLoaded={(count) => {
+                  if (count > 0) setTotalPages(count);
+                }}
               />
 
               {/* Tooltip hint when tool is armed */}
