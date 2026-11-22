@@ -377,212 +377,220 @@ export default function NcertDirectPdfWorksheetEditor() {
 
   return (
     <div className="flex flex-col h-full w-full bg-[#130d14] text-[#f7eef3] font-sans select-none overflow-hidden">
-      {/* 1. TOP TOOLBAR: Clean, well-spaced and organized */}
-      <div className="h-16 bg-[#1a0f19] border-b border-[#3d2433] px-4 flex items-center justify-between shrink-0 z-30 shadow-md print:hidden gap-3">
-        {/* Hierarchy Selectors: Class > Subject > Chapter */}
-        <div className="flex items-center gap-2 flex-wrap">
-          {/* Class */}
-          <div className="flex items-center gap-1.5 bg-[#251523] border border-[#4d213e] px-2.5 py-1.5 rounded-xl shadow-xs">
-            <span className="text-[10px] font-black text-[#ff80ab] uppercase tracking-wider">CLASS:</span>
-            <select
-              value={selectedClass}
-              onChange={(e) => handleClassChange(e.target.value)}
-              className="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer"
-            >
-              {classList.map((cl) => (
-                <option key={cl} value={cl} className="bg-[#1d121c] text-white">
-                  {cl}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Subject */}
-          <div className="flex items-center gap-1.5 bg-[#251523] border border-[#4d213e] px-2.5 py-1.5 rounded-xl shadow-xs max-w-[200px]">
-            <span className="text-[10px] font-black text-[#ff80ab] uppercase tracking-wider">SUBJECT:</span>
-            <select
-              value={selectedSubject}
-              onChange={(e) => handleSubjectChange(e.target.value)}
-              className="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer truncate"
-            >
-              {availableSubjects.map((sub) => (
-                <option key={sub} value={sub} className="bg-[#1d121c] text-white">
-                  {sub}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Chapter */}
-          <div className="flex items-center gap-1.5 bg-[#251523] border border-[#4d213e] px-2.5 py-1.5 rounded-xl shadow-xs max-w-[240px]">
-            <span className="text-[10px] font-black text-[#ff80ab] uppercase tracking-wider">CHAPTER:</span>
-            <select
-              value={selectedChapterIndex}
-              onChange={(e) => {
-                setSelectedChapterIndex(parseInt(e.target.value));
-                setCurrentPage(1);
-                setExtraBlankPages([]);
-              }}
-              className="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer truncate"
-            >
-              {availableChapters.map((ch: any, idx: number) => (
-                <option key={ch.id || ch.name || idx} value={idx} className="bg-[#1d121c] text-white">
-                  {ch.name || `Chapter ${idx + 1}`}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        {/* Center: Tools Section */}
-        <div className="flex items-center gap-1.5 bg-[#251523] border border-[#47223c] rounded-xl p-1 shadow-xs">
-          <button
-            onClick={() => setActiveTool("pointer")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeTool === "pointer" ? "bg-[#e05688] text-white shadow-xs" : "text-[#d1b3c2] hover:bg-[#381c31]"
-            }`}
-            title="Selection Pointer"
-          >
-            <MousePointer2 size={13} />
-            <span>Select</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTool("blank")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeTool === "blank" ? "bg-[#e05688] text-white shadow-xs" : "text-[#d1b3c2] hover:bg-[#381c31]"
-            }`}
-            title="Place interactive Fill-in-the-Blank answer box"
-          >
-            <Type size={13} />
-            <span>+ Blank Box</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTool("mcq")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeTool === "mcq" ? "bg-[#e05688] text-white shadow-xs" : "text-[#d1b3c2] hover:bg-[#381c31]"
-            }`}
-            title="Place Multiple Choice checkmark point"
-          >
-            <CheckSquare size={13} />
-            <span>+ MCQ Point</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTool("whiteout")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeTool === "whiteout" ? "bg-[#e05688] text-white shadow-xs" : "text-[#d1b3c2] hover:bg-[#381c31]"
-            }`}
-            title="Cover textbook text or diagrams with White-out"
-          >
-            <Square size={13} />
-            <span>White-out</span>
-          </button>
-        </div>
-
-        {/* Right Actions: Account/Login, Dashboard, Zoom, Add Blank Sheet, Save, Print, Publish */}
-        <div className="flex items-center gap-2">
-          {/* Account Login / Sync */}
-          {isLoggedIn ? (
-            <div className="flex items-center gap-1.5 bg-[#251523] border border-emerald-600/50 rounded-xl px-2.5 py-1">
-              <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <button
-                onClick={() => {
-                  fetchUserWorksheets(userEmail);
-                  setShowDashboardModal(true);
-                }}
-                className="text-xs font-bold text-emerald-300 hover:text-white flex items-center gap-1 cursor-pointer"
-                title="View your saved worksheets and cloud progress"
+      {/* 1. TOP TOOLBAR: Well-spaced, uncluttered 2-tier professional design */}
+      <div className="bg-[#140b13] border-b border-[#3d2433] px-5 py-2.5 flex flex-col gap-2 shrink-0 z-30 shadow-md print:hidden">
+        {/* Row 1: NCERT Book Selection & Cloud Sync */}
+        <div className="flex items-center justify-between gap-4">
+          {/* Cascading Hierarchy: Class > Subject > Chapter */}
+          <div className="flex items-center gap-2.5 flex-wrap">
+            {/* Class */}
+            <div className="flex items-center gap-1.5 bg-[#251523] border border-[#4d213e] px-3 py-1.5 rounded-xl shadow-xs">
+              <span className="text-[10px] font-black text-[#ff80ab] uppercase tracking-wider">CLASS:</span>
+              <select
+                value={selectedClass}
+                onChange={(e) => handleClassChange(e.target.value)}
+                className="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer"
               >
-                <Cloud size={13} />
-                <span className="truncate max-w-[110px]">{userEmail}</span>
+                {classList.map((cl) => (
+                  <option key={cl} value={cl} className="bg-[#1d121c] text-white">
+                    {cl}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Subject */}
+            <div className="flex items-center gap-1.5 bg-[#251523] border border-[#4d213e] px-3 py-1.5 rounded-xl shadow-xs max-w-[280px]">
+              <span className="text-[10px] font-black text-[#ff80ab] uppercase tracking-wider">SUBJECT:</span>
+              <select
+                value={selectedSubject}
+                onChange={(e) => handleSubjectChange(e.target.value)}
+                className="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer truncate"
+              >
+                {availableSubjects.map((sub) => (
+                  <option key={sub} value={sub} className="bg-[#1d121c] text-white">
+                    {sub}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Chapter */}
+            <div className="flex items-center gap-1.5 bg-[#251523] border border-[#4d213e] px-3 py-1.5 rounded-xl shadow-xs max-w-[320px]">
+              <span className="text-[10px] font-black text-[#ff80ab] uppercase tracking-wider">CHAPTER:</span>
+              <select
+                value={selectedChapterIndex}
+                onChange={(e) => {
+                  setSelectedChapterIndex(parseInt(e.target.value));
+                  setCurrentPage(1);
+                  setExtraBlankPages([]);
+                }}
+                className="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer truncate"
+              >
+                {availableChapters.map((ch: any, idx: number) => (
+                  <option key={ch.id || ch.name || idx} value={idx} className="bg-[#1d121c] text-white">
+                    {ch.name || `Chapter ${idx + 1}`}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* Account Login / Sync status */}
+          <div className="flex items-center gap-2">
+            {isLoggedIn ? (
+              <div className="flex items-center gap-2 bg-[#251523] border border-emerald-600/50 rounded-xl px-3 py-1.5">
+                <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <button
+                  onClick={() => {
+                    fetchUserWorksheets(userEmail);
+                    setShowDashboardModal(true);
+                  }}
+                  className="text-xs font-bold text-emerald-300 hover:text-white flex items-center gap-1.5 cursor-pointer"
+                  title="View your saved worksheets and cloud progress"
+                >
+                  <Cloud size={14} />
+                  <span className="truncate max-w-[140px]">{userEmail}</span>
+                </button>
+                <button
+                  onClick={() => {
+                    localStorage.removeItem("nextsem_worksheet_user");
+                    setIsLoggedIn(false);
+                    setUserEmail("");
+                  }}
+                  className="text-slate-400 hover:text-rose-400 ml-1 p-0.5"
+                  title="Logout"
+                >
+                  <LogOut size={13} />
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={() => setShowLoginModal(true)}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2a1324] hover:bg-[#3d1933] text-xs font-bold text-[#ff80ab] border border-[#5c244b] transition-all cursor-pointer shadow-xs"
+                title="Sign in with nextsem.academy@gmail.com to sync work across any PC"
+              >
+                <LogIn size={13} />
+                <span>Login to Sync</span>
               </button>
+            )}
+          </div>
+        </div>
+
+        {/* Row 2: Editor Tools & Action Buttons (Uncluttered, Spacious Layout) */}
+        <div className="flex items-center justify-between gap-4 pt-1 border-t border-[#291424]">
+          {/* Tools: Select, Blank Box, MCQ, White-out */}
+          <div className="flex items-center gap-1 bg-[#20101d] border border-[#3d1d33] rounded-xl p-1 shadow-xs">
+            <button
+              onClick={() => setActiveTool("pointer")}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                activeTool === "pointer" ? "bg-[#e05688] text-white shadow-xs" : "text-[#d1b3c2] hover:bg-[#33182b]"
+              }`}
+              title="Selection Pointer"
+            >
+              <MousePointer2 size={13} />
+              <span>Select</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTool("blank")}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                activeTool === "blank" ? "bg-[#e05688] text-white shadow-xs" : "text-[#d1b3c2] hover:bg-[#33182b]"
+              }`}
+              title="Place interactive Fill-in-the-Blank answer box"
+            >
+              <Type size={13} />
+              <span>+ Blank Box</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTool("mcq")}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                activeTool === "mcq" ? "bg-[#e05688] text-white shadow-xs" : "text-[#d1b3c2] hover:bg-[#33182b]"
+              }`}
+              title="Place Multiple Choice checkmark point"
+            >
+              <CheckSquare size={13} />
+              <span>+ MCQ Point</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTool("whiteout")}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                activeTool === "whiteout" ? "bg-[#e05688] text-white shadow-xs" : "text-[#d1b3c2] hover:bg-[#33182b]"
+              }`}
+              title="Cover textbook text or diagrams with White-out"
+            >
+              <Square size={13} />
+              <span>White-out</span>
+            </button>
+          </div>
+
+          {/* Right Action Tools: Add Sheet, Zoom, Save Workbook, Print, Publish */}
+          <div className="flex items-center gap-2">
+            {/* Add Blank A4 Sheet Button */}
+            <button
+              onClick={handleAddBlankSheet}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#33152a] hover:bg-[#471d3a] text-xs font-bold text-[#ff80ab] border border-[#572247] transition-all cursor-pointer shadow-xs"
+              title="Add a blank A4 sheet at the end for extra worksheet exercises"
+            >
+              <FilePlus size={14} />
+              <span>+ Add Blank A4 Sheet</span>
+            </button>
+
+            {/* Zoom Controls */}
+            <div className="flex items-center gap-1 bg-[#20101d] rounded-lg border border-[#3d1d33] px-2 py-1">
               <button
-                onClick={() => {
-                  localStorage.removeItem("nextsem_worksheet_user");
-                  setIsLoggedIn(false);
-                  setUserEmail("");
-                }}
-                className="text-slate-400 hover:text-rose-400 ml-1 p-0.5"
-                title="Logout"
+                onClick={() => setZoomLevel((z) => Math.max(70, z - 10))}
+                className="text-[#d1b3c2] hover:text-white"
               >
-                <LogOut size={12} />
+                <ZoomOut size={13} />
+              </button>
+              <span className="text-[11px] font-mono font-bold w-9 text-center">{zoomLevel}%</span>
+              <button
+                onClick={() => setZoomLevel((z) => Math.min(140, z + 10))}
+                className="text-[#d1b3c2] hover:text-white"
+              >
+                <ZoomIn size={13} />
               </button>
             </div>
-          ) : (
-            <button
-              onClick={() => setShowLoginModal(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#30162a] hover:bg-[#451f3c] text-xs font-bold text-[#ff80ab] border border-[#6b2b58] transition-all cursor-pointer shadow-xs"
-              title="Sign in with nextsem.academy@gmail.com to sync work across any PC"
-            >
-              <LogIn size={13} />
-              <span>Login to Sync</span>
-            </button>
-          )}
 
-          {/* Add Blank A4 Sheet Button */}
-          <button
-            onClick={handleAddBlankSheet}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#3d1933] hover:bg-[#522245] text-xs font-bold text-[#ff80ab] border border-[#6b2b58] transition-all cursor-pointer shadow-xs"
-            title="Add a blank A4 sheet at the end for extra worksheet exercises"
-          >
-            <FilePlus size={14} />
-            <span>+ Add Blank A4 Sheet</span>
-          </button>
-
-          {/* Zoom */}
-          <div className="flex items-center gap-1 bg-[#251523] rounded-lg border border-[#4d213e] px-2 py-1">
+            {/* Save to Drive as _workbook */}
             <button
-              onClick={() => setZoomLevel((z) => Math.max(70, z - 10))}
-              className="text-[#d1b3c2] hover:text-white"
+              onClick={() => {
+                if (userEmail.toLowerCase() !== "nextsem.academy@gmail.com") {
+                  setPublishAlert("Google Drive me save karne ke liye nextsem.academy@gmail.com se login karein!");
+                  setShowLoginModal(true);
+                  return;
+                }
+                handleSaveToDriveWorkbook();
+                handleCloudSaveWorksheet();
+              }}
+              disabled={isSavingWorkbook}
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-xs font-bold shadow-md shadow-blue-600/30 transition-all cursor-pointer"
+              title="Saves this edited worksheet as [OriginalName]_workbook.pdf in Google Drive folder without touching original"
             >
-              <ZoomOut size={13} />
+              <Save size={13} />
+              <span>{isSavingWorkbook ? "Saving to Drive..." : "Save _workbook"}</span>
             </button>
-            <span className="text-[11px] font-mono font-bold w-9 text-center">{zoomLevel}%</span>
+
             <button
-              onClick={() => setZoomLevel((z) => Math.min(140, z + 10))}
-              className="text-[#d1b3c2] hover:text-white"
+              onClick={() => window.print()}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#20101d] hover:bg-[#33182b] text-xs font-bold text-white border border-[#3d1d33] cursor-pointer"
             >
-              <ZoomIn size={13} />
+              <Printer size={13} />
+              <span>Print A4</span>
+            </button>
+
+            <button
+              onClick={handlePublishToNcert}
+              disabled={isPublishing}
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold shadow-md shadow-emerald-600/30 transition-all cursor-pointer"
+            >
+              <Send size={13} />
+              <span>{isPublishing ? "Publishing..." : "Publish to NCERT"}</span>
             </button>
           </div>
-
-          {/* Save to Drive as _workbook (Authorized for nextsem.academy@gmail.com) */}
-          <button
-            onClick={() => {
-              if (userEmail.toLowerCase() !== "nextsem.academy@gmail.com") {
-                setPublishAlert("Google Drive me save karne ke liye nextsem.academy@gmail.com se login karein!");
-                setShowLoginModal(true);
-                return;
-              }
-              handleSaveToDriveWorkbook();
-              handleCloudSaveWorksheet();
-            }}
-            disabled={isSavingWorkbook}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-xs font-bold shadow-md shadow-blue-600/30 transition-all cursor-pointer"
-            title="Saves this edited worksheet as [OriginalName]_workbook.pdf in Google Drive folder without touching original"
-          >
-            <Save size={13} />
-            <span>{isSavingWorkbook ? "Saving to Drive..." : "Save _workbook"}</span>
-          </button>
-
-          <button
-            onClick={() => window.print()}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#251523] hover:bg-[#381c31] text-xs font-bold text-white border border-[#4d213e] cursor-pointer"
-          >
-            <Printer size={13} />
-            <span>Print A4</span>
-          </button>
-
-          <button
-            onClick={handlePublishToNcert}
-            disabled={isPublishing}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold shadow-md shadow-emerald-600/30 transition-all cursor-pointer"
-          >
-            <Send size={13} />
-            <span>{isPublishing ? "Publishing..." : "Publish to NCERT"}</span>
-          </button>
         </div>
       </div>
 

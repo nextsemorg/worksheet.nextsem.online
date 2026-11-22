@@ -27,48 +27,64 @@ export default function HomeTabsClient() {
       {/* Sidebar with Direct NCERT Split studio active */}
       <aside
         className={`${
-          sidebarCollapsed ? "w-16" : "w-64"
+          sidebarCollapsed ? "w-14" : "w-64"
         } bg-[#0c192c] text-slate-300 flex flex-col justify-between shrink-0 transition-all duration-300 z-50 print:hidden select-none border-r border-[#1a2d4b]`}
       >
         <div className="flex flex-col">
           {/* Logo & Collapse Toggle */}
-          <div className="h-14 flex items-center justify-between px-3 border-b border-[#162744]">
-            <button
-              onClick={() => setActiveView("ncert-split")}
-              className="flex items-center gap-2.5 text-left focus:outline-none cursor-pointer overflow-hidden"
-            >
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center shrink-0">
-                <Image
-                  src="/logo-transparent.png"
-                  alt="NextSem Logo"
-                  width={24}
-                  height={24}
-                  className="object-contain"
-                  onError={(e) => {
-                    (e.target as HTMLElement).style.display = "none";
-                  }}
-                />
-              </div>
-              {!sidebarCollapsed && (
-                <div className="flex flex-col leading-none">
-                  <span className="font-extrabold text-base tracking-tight text-white flex items-center gap-1">
-                    NextSem<span className="text-emerald-400 font-black">.worksheet</span>
-                  </span>
-                  <span className="text-[10px] text-slate-400 font-mono tracking-wider">
-                    NCERT STUDIO
-                  </span>
+          <div className="h-14 flex items-center justify-between px-2.5 border-b border-[#162744]">
+            {sidebarCollapsed ? (
+              /* When collapsed: show ONLY clean centered logo that clicks to expand */
+              <button
+                onClick={() => setSidebarCollapsed(false)}
+                className="w-full flex items-center justify-center p-1 rounded-lg hover:bg-[#13243d] transition-colors cursor-pointer"
+                title="Click to expand sidebar"
+              >
+                <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                  <Image
+                    src="/logo-transparent.png"
+                    alt="NextSem Logo"
+                    width={22}
+                    height={22}
+                    className="object-contain"
+                  />
                 </div>
-              )}
-            </button>
+              </button>
+            ) : (
+              /* When expanded: show logo, title and collapse arrow button */
+              <>
+                <button
+                  onClick={() => setActiveView("ncert-split")}
+                  className="flex items-center gap-2.5 text-left focus:outline-none cursor-pointer overflow-hidden"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                    <Image
+                      src="/logo-transparent.png"
+                      alt="NextSem Logo"
+                      width={22}
+                      height={22}
+                      className="object-contain"
+                    />
+                  </div>
+                  <div className="flex flex-col leading-none">
+                    <span className="font-extrabold text-base tracking-tight text-white flex items-center gap-1">
+                      NextSem<span className="text-emerald-400 font-black">.worksheet</span>
+                    </span>
+                    <span className="text-[10px] text-slate-400 font-mono tracking-wider">
+                      NCERT STUDIO
+                    </span>
+                  </div>
+                </button>
 
-            {/* Hide/Collapse Sidebar Button */}
-            <button
-              onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#13243d] transition-colors cursor-pointer shrink-0"
-              title={sidebarCollapsed ? "Expand Sidebar" : "Hide Sidebar"}
-            >
-              {sidebarCollapsed ? <ChevronRight size={17} /> : <ChevronLeft size={17} />}
-            </button>
+                <button
+                  onClick={() => setSidebarCollapsed(true)}
+                  className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#13243d] transition-colors cursor-pointer shrink-0"
+                  title="Hide Sidebar"
+                >
+                  <ChevronLeft size={17} />
+                </button>
+              </>
+            )}
           </div>
 
           {/* Links */}
