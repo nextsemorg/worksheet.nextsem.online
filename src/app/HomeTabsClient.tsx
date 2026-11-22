@@ -20,13 +20,15 @@ import {
   Filter,
   CheckCircle,
   Layers,
-  ArrowRight
+  ArrowRight,
+  Target
 } from "lucide-react";
 import UniversalWorkbookStudio from "@/components/UniversalWorkbookStudio";
 import WorksheetStudio from "@/components/WorksheetStudio";
 import AttendanceRegisterStudio from "@/components/AttendanceRegisterStudio";
+import InteractiveActivityStudio from "@/components/InteractiveActivityStudio";
 
-type ViewMode = "dashboard" | "universal" | "maths-ncert" | "attendance" | "library" | "students" | "classes";
+type ViewMode = "dashboard" | "interactive-canvas" | "universal" | "maths-ncert" | "attendance" | "library" | "students" | "classes";
 
 export default function HomeTabsClient() {
   const [activeView, setActiveView] = useState<ViewMode>("dashboard");
@@ -125,6 +127,19 @@ export default function HomeTabsClient() {
             >
               <Layers size={18} className={activeView === "dashboard" ? "text-emerald-400" : ""} />
               {!sidebarCollapsed && <span>Dashboard</span>}
+            </button>
+
+            <button
+              onClick={() => setActiveView("interactive-canvas")}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
+                activeView === "interactive-canvas"
+                  ? "bg-[#183153] text-white shadow-inner font-bold border-l-4 border-emerald-400 pl-2"
+                  : "text-slate-400 hover:text-white hover:bg-[#13243d]"
+              }`}
+              title="Interactive Worksheet Editor (Classwork Canvas)"
+            >
+              <Target size={18} className="text-emerald-400" />
+              {!sidebarCollapsed && <span>Interactive Editor</span>}
             </button>
 
             <button
@@ -268,6 +283,19 @@ export default function HomeTabsClient() {
 
           {/* Quick Action Button Group */}
           <div className="flex items-center gap-2.5">
+            <button
+              onClick={() => setActiveView("interactive-canvas")}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
+                activeView === "interactive-canvas"
+                  ? "bg-[#183153] text-white shadow-inner font-bold border-l-4 border-emerald-400 pl-2"
+                  : "text-slate-400 hover:text-white hover:bg-[#13243d]"
+              }`}
+              title="Interactive Worksheet Editor (Classwork Canvas)"
+            >
+              <Target size={18} className="text-emerald-400" />
+              {!sidebarCollapsed && <span>Interactive Editor</span>}
+            </button>
+
             <button
               onClick={() => setActiveView("universal")}
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
@@ -416,6 +444,8 @@ export default function HomeTabsClient() {
                 </div>
               </div>
             </div>
+          ) : activeView === "interactive-canvas" ? (
+            <InteractiveActivityStudio />
           ) : activeView === "universal" ? (
             <UniversalWorkbookStudio />
           ) : activeView === "maths-ncert" ? (
