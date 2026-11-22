@@ -21,7 +21,9 @@ import {
   CheckSquare,
   Sliders,
   HelpCircle,
-  GraduationCap
+  FilePlus,
+  FileText,
+  RotateCcw,
 } from "lucide-react";
 import driveHierarchy from "@/data/driveFull12ClassesBooks.json";
 import PdfCanvasViewer from "./PdfCanvasViewer";
@@ -90,29 +92,24 @@ export default function NcertDirectPdfWorksheetEditor() {
 
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [totalPages, setTotalPages] = useState<number>(16);
+  const [extraBlankPages, setExtraBlankPages] = useState<number[]>([]);
   const [zoomLevel, setZoomLevel] = useState<number>(100);
-  const [activeTool, setActiveTool] = useState<"pointer" | "blank" | "mcq" | "whiteout">("blank");
+  const [activeTool, setActiveTool] = useState<"pointer" | "blank" | "mcq" | "whiteout">("pointer");
   const [isPublishing, setIsPublishing] = useState<boolean>(false);
   const [publishAlert, setPublishAlert] = useState<string | null>(null);
 
-  // Overlays stored per page of current chapter
-  const [overlaysByPage, setOverlaysByPage] = useState<Record<number, PdfFieldOverlay[]>>({
-    1: [
-      {
-        id: "ov_blank_1",
-        type: "blank",
-        x: 48.0,
-        y: 42.0,
-        width: 14,
-        height: 3.5,
-        label: "Question 1 Blank",
-        points: 2,
-        correctAnswer: "Answer"
-      }
-    ]
-  });
+  // Add Blank A4 Sheet handler
+  const handleAddBlankSheet = () => {
+    const newPageNum = totalPages + 1;
+    setTotalPages(newPageNum);
+    setExtraBlankPages((prev) => [...prev, newPageNum]);
+    setCurrentPage(newPageNum);
+  };
 
-  const [selectedOverlayId, setSelectedOverlayId] = useState<string | null>("ov_blank_1");
+  // Overlays stored per page of current chapter (clean empty start)
+  const [overlaysByPage, setOverlaysByPage] = useState<Record<number, PdfFieldOverlay[]>>({});
+
+  const [selectedOverlayId, setSelectedOverlayId] = useState<string | null>(null);
   const currentPageOverlays = overlaysByPage[currentPage] || [];
   const selectedOverlay = currentPageOverlays.find((o) => o.id === selectedOverlayId);
 
@@ -177,12 +174,12 @@ export default function NcertDirectPdfWorksheetEditor() {
 
   return (
     <div className="flex flex-col h-full w-full bg-[#130d14] text-[#f7eef3] font-sans select-none overflow-hidden">
-      {/* 1. TOP SELECTOR BAR: Class > Subject > Chapter (Pure Clean Google Drive Architecture) */}
-      <div className="h-16 bg-[#1d121c] border-b border-[#3d2433] px-4 flex items-center justify-between shrink-0 z-30 shadow-md print:hidden">
-        {/* Cascade 3 Clean Dropdowns */}
-        <div className="flex items-center gap-2.5 flex-wrap">
-          {/* Step 1: Class */}
-          <div className="flex items-center gap-1.5 bg-[#251523] border border-[#4d213e] px-2.5 py-1 rounded-xl shadow-xs">
+      {/* 1. TOP TOOLBAR: Clean, well-spaced and organized */}
+      <div className="h-16 bg-[#1a0f19] border-b border-[#3d2433] px-4 flex items-center justify-between shrink-0 z-30 shadow-md print:hidden gap-3">
+        {/* Hierarchy Selectors: Class > Subject > Chapter */}
+        <div className="flex items-center gap-2 flex-wrap">
+          {/* Class */}
+          <div className="flex items-center gap-1.5 bg-[#251523] border border-[#4d213e] px-2.5 py-1.5 rounded-xl shadow-xs">
             <span className="text-[10px] font-black text-[#ff80ab] uppercase tracking-wider">CLASS:</span>
             <select
               value={selectedClass}
@@ -197,8 +194,8 @@ export default function NcertDirectPdfWorksheetEditor() {
             </select>
           </div>
 
-          {/* Step 2: Subject */}
-          <div className="flex items-center gap-1.5 bg-[#251523] border border-[#4d213e] px-2.5 py-1 rounded-xl shadow-xs max-w-xs">
+          {/* Subject */}
+          <div className="flex items-center gap-1.5 bg-[#251523] border border-[#4d213e] px-2.5 py-1.5 rounded-xl shadow-xs max-w-[200px]">
             <span className="text-[10px] font-black text-[#ff80ab] uppercase tracking-wider">SUBJECT:</span>
             <select
               value={selectedSubject}
@@ -213,14 +210,15 @@ export default function NcertDirectPdfWorksheetEditor() {
             </select>
           </div>
 
-          {/* Step 3: Chapter */}
-          <div className="flex items-center gap-1.5 bg-[#251523] border border-[#4d213e] px-2.5 py-1 rounded-xl shadow-xs max-w-sm">
+          {/* Chapter */}
+          <div className="flex items-center gap-1.5 bg-[#251523] border border-[#4d213e] px-2.5 py-1.5 rounded-xl shadow-xs max-w-[240px]">
             <span className="text-[10px] font-black text-[#ff80ab] uppercase tracking-wider">CHAPTER:</span>
             <select
               value={selectedChapterIndex}
               onChange={(e) => {
                 setSelectedChapterIndex(parseInt(e.target.value));
                 setCurrentPage(1);
+                setExtraBlankPages([]);
               }}
               className="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer truncate"
             >
@@ -233,14 +231,14 @@ export default function NcertDirectPdfWorksheetEditor() {
           </div>
         </div>
 
-        {/* Overlay Tools */}
-        <div className="flex items-center gap-1 bg-[#251523] border border-[#47223c] rounded-xl p-1">
+        {/* Center: Tools Section */}
+        <div className="flex items-center gap-1.5 bg-[#251523] border border-[#47223c] rounded-xl p-1 shadow-xs">
           <button
             onClick={() => setActiveTool("pointer")}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               activeTool === "pointer" ? "bg-[#e05688] text-white shadow-xs" : "text-[#d1b3c2] hover:bg-[#381c31]"
             }`}
-            title="Select tool"
+            title="Selection Pointer"
           >
             <MousePointer2 size={13} />
             <span>Select</span>
@@ -248,10 +246,10 @@ export default function NcertDirectPdfWorksheetEditor() {
 
           <button
             onClick={() => setActiveTool("blank")}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               activeTool === "blank" ? "bg-[#e05688] text-white shadow-xs" : "text-[#d1b3c2] hover:bg-[#381c31]"
             }`}
-            title="Click directly on PDF to place Fill-in-Blank box"
+            title="Place interactive Fill-in-the-Blank answer box"
           >
             <Type size={13} />
             <span>+ Blank Box</span>
@@ -259,10 +257,10 @@ export default function NcertDirectPdfWorksheetEditor() {
 
           <button
             onClick={() => setActiveTool("mcq")}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               activeTool === "mcq" ? "bg-[#e05688] text-white shadow-xs" : "text-[#d1b3c2] hover:bg-[#381c31]"
             }`}
-            title="Click directly on PDF to place MCQ answer point"
+            title="Place Multiple Choice checkmark point"
           >
             <CheckSquare size={13} />
             <span>+ MCQ Point</span>
@@ -270,19 +268,30 @@ export default function NcertDirectPdfWorksheetEditor() {
 
           <button
             onClick={() => setActiveTool("whiteout")}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               activeTool === "whiteout" ? "bg-[#e05688] text-white shadow-xs" : "text-[#d1b3c2] hover:bg-[#381c31]"
             }`}
-            title="White-out printed text or illustrations"
+            title="Cover textbook text or diagrams with White-out"
           >
             <Square size={13} />
             <span>White-out</span>
           </button>
         </div>
 
-        {/* Action Controls */}
+        {/* Right Actions: Zoom, Add Blank Sheet, Print, Publish */}
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1 bg-[#2a1727] rounded-lg border border-[#522543] px-2 py-1">
+          {/* Add Blank A4 Sheet Button */}
+          <button
+            onClick={handleAddBlankSheet}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#3d1933] hover:bg-[#522245] text-xs font-bold text-[#ff80ab] border border-[#6b2b58] transition-all cursor-pointer shadow-xs"
+            title="Add a blank A4 sheet at the end for extra worksheet exercises"
+          >
+            <FilePlus size={14} />
+            <span>+ Add Blank A4 Sheet</span>
+          </button>
+
+          {/* Zoom */}
+          <div className="flex items-center gap-1 bg-[#251523] rounded-lg border border-[#4d213e] px-2 py-1">
             <button
               onClick={() => setZoomLevel((z) => Math.max(70, z - 10))}
               className="text-[#d1b3c2] hover:text-white"
@@ -300,7 +309,7 @@ export default function NcertDirectPdfWorksheetEditor() {
 
           <button
             onClick={() => window.print()}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#2d1829] hover:bg-[#3d2138] text-xs font-bold text-[#f7eef3] border border-[#522543] cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#251523] hover:bg-[#381c31] text-xs font-bold text-white border border-[#4d213e] cursor-pointer"
           >
             <Printer size={13} />
             <span>Print A4</span>
@@ -339,13 +348,25 @@ export default function NcertDirectPdfWorksheetEditor() {
       {/* 2. Main Canvas (Left Pages | Center NCERT PDF Direct Canvas | Right Properties) */}
       <div className="flex-1 flex overflow-hidden">
         {/* Left Page Selector */}
-        <div className="w-32 bg-[#180e18] border-r border-[#3d2433] p-2.5 flex flex-col justify-between shrink-0 overflow-y-auto print:hidden">
+        <div className="w-36 bg-[#180e18] border-r border-[#3d2433] p-2.5 flex flex-col justify-between shrink-0 overflow-y-auto print:hidden">
           <div className="space-y-1.5">
-            <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider block px-1">
-              PAGES ({totalPages})
-            </span>
+            <div className="flex items-center justify-between px-1 pb-1 border-b border-[#3d2433]">
+              <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider block">
+                PAGES ({totalPages})
+              </span>
+              <button
+                onClick={handleAddBlankSheet}
+                className="text-[10px] text-[#ff80ab] hover:text-white font-bold flex items-center gap-0.5 cursor-pointer"
+                title="Add blank sheet"
+              >
+                <Plus size={11} />
+                <span>Blank</span>
+              </button>
+            </div>
+
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((pg) => {
               const count = (overlaysByPage[pg] || []).length;
+              const isExtra = extraBlankPages.includes(pg);
               return (
                 <button
                   key={pg}
@@ -357,10 +378,15 @@ export default function NcertDirectPdfWorksheetEditor() {
                   }`}
                 >
                   <div className="flex items-center justify-between text-xs">
-                    <span>Page {pg}</span>
+                    <span className="flex items-center gap-1">
+                      {isExtra ? <FileText size={11} className="text-amber-400" /> : null}
+                      <span>{isExtra ? `Blank ${pg}` : `Page ${pg}`}</span>
+                    </span>
                     {count > 0 && <span className="w-2 h-2 rounded-full bg-emerald-400" />}
                   </div>
-                  <span className="text-[9px] opacity-75 font-mono">{count} Fields</span>
+                  <span className="text-[9px] opacity-75 font-mono">
+                    {isExtra ? "Extra Sheet" : `${count} Fields`}
+                  </span>
                 </button>
               );
             })}
@@ -368,18 +394,18 @@ export default function NcertDirectPdfWorksheetEditor() {
         </div>
 
         {/* Center Direct NCERT PDF Canvas Layer (Direct on PDF) */}
-        <div className="flex-1 bg-[#2b1728]/50 overflow-auto flex items-center justify-center p-6 relative">
+        <div className="flex-1 bg-[#231221] overflow-y-auto overflow-x-hidden flex justify-center py-8 px-4 relative">
           <div
             style={{
               transform: `scale(${zoomLevel / 100})`,
-              transformOrigin: "center center",
+              transformOrigin: "top center",
               transition: "transform 0.15s ease-out"
             }}
-            className="w-[820px] min-h-[1160px] bg-white rounded-lg shadow-2xl relative border border-[#4d213e] flex flex-col overflow-hidden"
+            className="w-[800px] bg-white rounded-lg shadow-2xl relative border border-slate-300 flex flex-col mb-16 shrink-0"
           >
             <div
               onClick={handleCanvasClick}
-              className={`w-full h-full min-h-[1160px] relative select-none ${
+              className={`w-[800px] relative select-none ${
                 activeTool !== "pointer" ? "cursor-crosshair" : "cursor-default"
               }`}
             >
@@ -391,8 +417,9 @@ export default function NcertDirectPdfWorksheetEditor() {
                     : `/pdf/gegp101.pdf`
                 }
                 currentPage={currentPage}
+                isBlankPage={extraBlankPages.includes(currentPage)}
                 onPageCountLoaded={(count) => {
-                  if (count > 0) setTotalPages(count);
+                  if (count > 0 && extraBlankPages.length === 0) setTotalPages(count);
                 }}
               />
 
