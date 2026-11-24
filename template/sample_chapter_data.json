@@ -1,0 +1,28 @@
+[
+  {
+    "page": 1,
+    "tbPage": 1,
+    "topic": "Sample Lesson Introduction",
+    "summary": "Core foundational ideas and historical or scientific background presented on page 1 of the textbook.",
+    "mcq": {
+      "q": "What is the primary theme introduced on page 1 of this chapter?",
+      "options": [
+        "A) Option A description",
+        "B) Core conceptual theme (Correct Answer)",
+        "C) Option C description",
+        "D) Option D description"
+      ],
+      "ans": "B) Core conceptual theme (Correct Answer)",
+      "exp": "Detailed explanation of why Option B is correct based on the textbook text."
+    },
+    "fill": {
+      "q": "The fundamental concept introduced on this page is ______________.",
+      "ans": "foundational principle",
+      "hint": "Key term highlighted in the textbook header"
+    },
+    "descriptive": {
+      "q": "Explain the significance of the topic discussed on page 1 in 2-3 sentences.",
+      "ans": "Model answer explaining why this topic is essential for students to understand."
+    }
+  }
+]

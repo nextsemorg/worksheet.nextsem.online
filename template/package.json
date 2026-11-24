@@ -1,0 +1,22 @@
+{
+  "name": "nextsem-pdf-worksheet-template",
+  "version": "1.0.0",
+  "description": "Automated Page-by-Page In-Situ Worksheet Generator for NCERT & Educational PDFs",
+  "main": "generate_interleaved_worksheet.js",
+  "scripts": {
+    "start": "node generate_interleaved_worksheet.js"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.9",
+    "pdf-parse": "^1.1.1"
+  },
+  "keywords": [
+    "ncert",
+    "worksheet",
+    "pdf-interleaving",
+    "mcq",
+    "studyguide"
+  ],
+  "author": "NextSem StudyGuide",
+  "license": "ISC"
+}
