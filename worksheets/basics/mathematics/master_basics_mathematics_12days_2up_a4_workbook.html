@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>NextSem Basics Mathematics 12-Day Master Workbook (2-Up A4 Printable)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #cbd5e1;
+    font-family: 'Nunito', 'Baloo 2', -apple-system, sans-serif;
+    color: #0f172a;
+    line-height: 1.3;
+  }
+  .sheet-a4 {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto 10mm auto;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+  }
+  @media print {
+    body { background: #ffffff; }
+    .sheet-a4 { margin: 0; box-shadow: none; }
+  }
+  .half-worksheet {
+    width: 210mm;
+    height: 145.5mm;
+    padding: 6mm 10mm 4mm 10mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    background: #ffffff;
+  }
+  .cut-divider {
+    height: 6mm;
+    width: 210mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 1.5px dashed #64748b;
+    border-bottom: 1.5px dashed #64748b;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 8pt;
+    font-weight: 800;
+    letter-spacing: 1px;
+    user-select: none;
+  }
+  .header-band {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1.5px solid #cbd5e1;
+    margin-bottom: 4px;
+  }
+  .cw-band { background: #eff6ff; border-color: #3b82f6; }
+  .hw-band { background: #f0fdf4; border-color: #10b981; }
+  .badge-day {
+    background: #1e3a8a;
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 10pt;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .hw-day { background: #065f46; }
+  .title-cluster { flex: 1; text-align: center; padding: 0 6px; }
+  .main-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 10.5pt;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.1;
+  }
+  .sub-title { font-size: 7.5pt; font-weight: 600; color: #475569; }
+  .brand-tag { font-size: 8pt; font-weight: 800; color: #1e293b; text-align: right; }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 8pt;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 5px;
+    border: 1px solid #e2e8f0;
+  }
+  .section-tag {
+    font-size: 8pt;
+    font-weight: 800;
+    color: #1e40af;
+    background: #dbeafe;
+    padding: 2px 6px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-bottom: 4px;
+  }
+  .section-tag.hw-tag { color: #065f46; background: #d1fae5; }
+  .content-box {
+    flex: 1;
+    border: 1.5px solid #0f172a;
+    border-radius: 6px;
+    padding: 5px 8px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+  }
+  .row-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3px 6px;
+    border-bottom: 1px dashed #cbd5e1;
+    font-size: 9pt;
+  }
+  .row-item:last-child { border-bottom: none; }
+  .item-left { display: flex; align-items: center; gap: 8px; font-weight: 800; }
+  .num-badge {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 9pt;
+    font-weight: 900;
+    min-width: 28px;
+    text-align: center;
+  }
+  .item-icons { font-size: 10pt; letter-spacing: 1px; }
+  .item-right {
+    font-family: monospace;
+    font-size: 9.5pt;
+    font-weight: 700;
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .ans-box {
+    border: 1.5px solid #0f172a;
+    background: #f8fafc;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-weight: 800;
+    font-size: 8.5pt;
+    color: #1e3a8a;
+  }
+  .footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: #64748b;
+    padding-top: 3px;
+    border-top: 1px solid #e2e8f0;
+  }
+  .page-indicator {
+    font-weight: 900;
+    color: #0f172a;
+    background: #e2e8f0;
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="sheet-a4">
+    <!-- TOP HALF: Day 01 -->
+    <div class="half-worksheet">
+      <div>
+        <div class="header-band cw-band">
+          <span class="badge-day">Day 01</span>
+          <div class="title-cluster">
+            <div class="main-title">Numbers 1 to 5 (संख्या 1 से 5)</div>
+            <div class="sub-title">Counting & Tracing Fundamentals • NCERT Foundational Stage</div>
+          </div>
+          <div class="brand-tag">NEXTSEM • BASICS<br><small style="color:#2563eb;">FOUNDATION STAGE</small></div>
+        </div>
+        <div class="meta-row">
+          <span><strong>Student:</strong> _______________________</span>
+          <span><strong>Roll No:</strong> ______</span>
+          <span><strong>Date:</strong> ____________</span>
+        </div>
+        <div class="section-tag">CLASSWORK • PART A • Trace the numbers and count the friendly objects:</div>
+      </div>
+
+      <div class="content-box">
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">1</span>
+              <span>One</span>
+              <span class="item-icons">☀️</span>
+            </div>
+            <div class="item-right">1  1  1  1  1</div>
+          </div>
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">2</span>
+              <span>Two</span>
+              <span class="item-icons">⭐ ⭐</span>
+            </div>
+            <div class="item-right">2  2  2  2  2</div>
+          </div>
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">3</span>
+              <span>Three</span>
+              <span class="item-icons">🍎 🍎 🍎</span>
+            </div>
+            <div class="item-right">3  3  3  3  3</div>
+          </div>
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">4</span>
+              <span>Four</span>
+              <span class="item-icons">🎈 🎈 🎈 🎈</span>
+            </div>
+            <div class="item-right">4  4  4  4  4</div>
+          </div>
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">5</span>
+              <span>Five</span>
+              <span class="item-icons">🌸 🌸 🌸 🌸 🌸</span>
+            </div>
+            <div class="item-right">5  5  5  5  5</div>
+          </div>
+        
+      </div>
+
+      <div class="footer-row">
+        <span>Teacher Rating: ★ ★ ★ ★ ★ &nbsp;&nbsp;|&nbsp;&nbsp; Remarks: Excellent / Good / Needs Practice</span>
+        <span class="page-indicator">Sheet 1 of 6 • Top Half (Day 01)</span>
+      </div>
+    </div>
+
+    <!-- SCISSOR CUT DIVIDER -->
+    <div class="cut-divider">
+      <span>✂ - - - - - - - - - - - - - - - CUT HERE FOR 2 SEPARATE WORKSHEETS (यहाँ से काटें) - - - - - - - - - - - - - - - ✂</span>
+    </div>
+
+    <!-- BOTTOM HALF: Day 02 -->
+    <div class="half-worksheet">
+      
+        <div>
+          <div class="header-band hw-band">
+            <span class="badge-day hw-day">Day 02</span>
+            <div class="title-cluster">
+              <div class="main-title">Numbers 6 to 10 (संख्या 6 से 10)</div>
+              <div class="sub-title">Counting, Tracing & Number Train • Ten-Frame Basics</div>
+            </div>
+            <div class="brand-tag">NEXTSEM • BASICS<br><small style="color:#059669;">FOUNDATION STAGE</small></div>
+          </div>
+          <div class="meta-row">
+            <span><strong>Student:</strong> _______________________</span>
+            <span><strong>Roll No:</strong> ______</span>
+            <span><strong>Date:</strong> ____________</span>
+          </div>
+          <div class="section-tag hw-tag">CLASSWORK • PART A • Trace numbers 6 to 10 and speak aloud:</div>
+        </div>
+
+        <div class="content-box">
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">6</span>
+                <span>Six</span>
+                <span class="item-icons">🍬 🍬 🍬 🍬 🍬 🍬</span>
+              </div>
+              <div class="item-right">6  6  6  6  6</div>
+            </div>
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">7</span>
+                <span>Seven</span>
+                <span class="item-icons">🎨 🎨 🎨 🎨 🎨 🎨 🎨</span>
+              </div>
+              <div class="item-right">7  7  7  7  7</div>
+            </div>
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">8</span>
+                <span>Eight</span>
+                <span class="item-icons">🚗 🚗 🚗 🚗 🚗 🚗 🚗 🚗</span>
+              </div>
+              <div class="item-right">8  8  8  8  8</div>
+            </div>
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">9</span>
+                <span>Nine</span>
+                <span class="item-icons">🧁 🧁 🧁 🧁 🧁 🧁 🧁 🧁 🧁</span>
+              </div>
+              <div class="item-right">9  9  9  9  9</div>
+            </div>
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">10</span>
+                <span>Ten</span>
+                <span class="item-icons">🔟 (Full Ten-Frame)</span>
+              </div>
+              <div class="item-right">10 10 10 10 10</div>
+            </div>
+          
+        </div>
+
+        <div class="footer-row">
+          <span>Teacher / Parent Sign: _____________________ &nbsp;&nbsp;|&nbsp;&nbsp; Self-Score: [ &nbsp;&nbsp; / 10 ]</span>
+          <span class="page-indicator">Sheet 1 of 6 • Bottom Half (Day 02)</span>
+        </div>
+      
+    </div>
+  </div>
+  
+  <div class="sheet-a4">
+    <!-- TOP HALF: Day 03 -->
+    <div class="half-worksheet">
+      <div>
+        <div class="header-band cw-band">
+          <span class="badge-day">Day 03</span>
+          <div class="title-cluster">
+            <div class="main-title">Pre-Number Concepts (पूर्व-संख्या संकल्पना)</div>
+            <div class="sub-title">Big/Small • Tall/Short • More/Less Visual Comparison</div>
+          </div>
+          <div class="brand-tag">NEXTSEM • BASICS<br><small style="color:#2563eb;">FOUNDATION STAGE</small></div>
+        </div>
+        <div class="meta-row">
+          <span><strong>Student:</strong> _______________________</span>
+          <span><strong>Roll No:</strong> ______</span>
+          <span><strong>Date:</strong> ____________</span>
+        </div>
+        <div class="section-tag">CLASSWORK • PART A • Tick (✓) the correct answer according to the rule:</div>
+      </div>
+
+      <div class="content-box">
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">Q1</span>
+              <span>Big vs Small</span>
+              <span class="item-icons">🐘 (Big Elephant) vs 🐁 (Small Mouse)</span>
+            </div>
+            <div class="item-right">Tick (✓) the BIG animal: [   ]</div>
+          </div>
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">Q2</span>
+              <span>Tall vs Short</span>
+              <span class="item-icons">🦒 (Tall Giraffe) vs 🐇 (Short Rabbit)</span>
+            </div>
+            <div class="item-right">Tick (✓) the TALL animal: [   ]</div>
+          </div>
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">Q3</span>
+              <span>Heavy vs Light</span>
+              <span class="item-icons">🍉 (Heavy Watermelon) vs 🍃 (Light Leaf)</span>
+            </div>
+            <div class="item-right">Tick (✓) the HEAVY one: [   ]</div>
+          </div>
+        
+      </div>
+
+      <div class="footer-row">
+        <span>Teacher Rating: ★ ★ ★ ★ ★ &nbsp;&nbsp;|&nbsp;&nbsp; Remarks: Excellent / Good / Needs Practice</span>
+        <span class="page-indicator">Sheet 2 of 6 • Top Half (Day 03)</span>
+      </div>
+    </div>
+
+    <!-- SCISSOR CUT DIVIDER -->
+    <div class="cut-divider">
+      <span>✂ - - - - - - - - - - - - - - - CUT HERE FOR 2 SEPARATE WORKSHEETS (यहाँ से काटें) - - - - - - - - - - - - - - - ✂</span>
+    </div>
+
+    <!-- BOTTOM HALF: Day 04 -->
+    <div class="half-worksheet">
+      
+        <div>
+          <div class="header-band hw-band">
+            <span class="badge-day hw-day">Day 04</span>
+            <div class="title-cluster">
+              <div class="main-title">2D Shapes & Patterns (आकृतियाँ और पैटर्न)</div>
+              <div class="sub-title">Circle, Square, Triangle, Rectangle & Pattern Sequencing</div>
+            </div>
+            <div class="brand-tag">NEXTSEM • BASICS<br><small style="color:#059669;">FOUNDATION STAGE</small></div>
+          </div>
+          <div class="meta-row">
+            <span><strong>Student:</strong> _______________________</span>
+            <span><strong>Roll No:</strong> ______</span>
+            <span><strong>Date:</strong> ____________</span>
+          </div>
+          <div class="section-tag hw-tag">CLASSWORK • PART A • Recognize shapes, count corners, and trace them:</div>
+        </div>
+
+        <div class="content-box">
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">⚪</span>
+                <span>Circle</span>
+                <span class="item-icons">Round like a Sun • 0 corners</span>
+              </div>
+              <div class="item-right">Trace: ◯  ◯  ◯  ◯</div>
+            </div>
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">⬜</span>
+                <span>Square</span>
+                <span class="item-icons">4 equal sides • 4 corners</span>
+              </div>
+              <div class="item-right">Trace: ▢  ▢  ▢  ▢</div>
+            </div>
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">▲</span>
+                <span>Triangle</span>
+                <span class="item-icons">3 sides • 3 corners</span>
+              </div>
+              <div class="item-right">Trace: △  △  △  △</div>
+            </div>
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">▬</span>
+                <span>Rectangle</span>
+                <span class="item-icons">Opposite sides equal • 4 corners</span>
+              </div>
+              <div class="item-right">Trace: ▭  ▭  ▭  ▭</div>
+            </div>
+          
+        </div>
+
+        <div class="footer-row">
+          <span>Teacher / Parent Sign: _____________________ &nbsp;&nbsp;|&nbsp;&nbsp; Self-Score: [ &nbsp;&nbsp; / 10 ]</span>
+          <span class="page-indicator">Sheet 2 of 6 • Bottom Half (Day 04)</span>
+        </div>
+      
+    </div>
+  </div>
+  
+  <div class="sheet-a4">
+    <!-- TOP HALF: Day 05 -->
+    <div class="half-worksheet">
+      <div>
+        <div class="header-band cw-band">
+          <span class="badge-day">Day 05</span>
+          <div class="title-cluster">
+            <div class="main-title">Concept of Zero & Backward Counting (शून्य और उल्टी गिनती)</div>
+            <div class="sub-title">Zero = Empty / Nothing • Countdown Rocket (10 to 1)</div>
+          </div>
+          <div class="brand-tag">NEXTSEM • BASICS<br><small style="color:#2563eb;">FOUNDATION STAGE</small></div>
+        </div>
+        <div class="meta-row">
+          <span><strong>Student:</strong> _______________________</span>
+          <span><strong>Roll No:</strong> ______</span>
+          <span><strong>Date:</strong> ____________</span>
+        </div>
+        <div class="section-tag">CLASSWORK • PART A • Understand Zero (0) - Nothing in the basket:</div>
+      </div>
+
+      <div class="content-box">
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">Basket A</span>
+              <span>3 Apples</span>
+              <span class="item-icons">🧺 [ 🍎 🍎 🍎 ]</span>
+            </div>
+            <div class="item-right">Count: 3 apples</div>
+          </div>
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">Basket B</span>
+              <span>All Eaten!</span>
+              <span class="item-icons">🧺 [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ] (EMPTY)</span>
+            </div>
+            <div class="item-right">Count: 0 = ZERO (शून्य)</div>
+          </div>
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">Rule</span>
+              <span>Golden Rule</span>
+              <span class="item-icons">0 means ZERO = Empty / No items!</span>
+            </div>
+            <div class="item-right">Trace 0: 0  0  0  0  0</div>
+          </div>
+        
+      </div>
+
+      <div class="footer-row">
+        <span>Teacher Rating: ★ ★ ★ ★ ★ &nbsp;&nbsp;|&nbsp;&nbsp; Remarks: Excellent / Good / Needs Practice</span>
+        <span class="page-indicator">Sheet 3 of 6 • Top Half (Day 05)</span>
+      </div>
+    </div>
+
+    <!-- SCISSOR CUT DIVIDER -->
+    <div class="cut-divider">
+      <span>✂ - - - - - - - - - - - - - - - CUT HERE FOR 2 SEPARATE WORKSHEETS (यहाँ से काटें) - - - - - - - - - - - - - - - ✂</span>
+    </div>
+
+    <!-- BOTTOM HALF: Day 06 -->
+    <div class="half-worksheet">
+      
+        <div>
+          <div class="header-band hw-band">
+            <span class="badge-day hw-day">Day 06</span>
+            <div class="title-cluster">
+              <div class="main-title">Before, After & Between Numbers (आगे, पीछे और बीच की संख्या)</div>
+              <div class="sub-title">Number Line Navigation (1 to 10)</div>
+            </div>
+            <div class="brand-tag">NEXTSEM • BASICS<br><small style="color:#059669;">FOUNDATION STAGE</small></div>
+          </div>
+          <div class="meta-row">
+            <span><strong>Student:</strong> _______________________</span>
+            <span><strong>Roll No:</strong> ______</span>
+            <span><strong>Date:</strong> ____________</span>
+          </div>
+          <div class="section-tag hw-tag">CLASSWORK • PART A • Write the number that comes AFTER (बाद में) and BEFORE (पहले):</div>
+        </div>
+
+        <div class="content-box">
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">After</span>
+                <span>4 ➔ [ &nbsp;&nbsp; ]</span>
+                <span class="item-icons">What comes after 4?</span>
+              </div>
+              <div class="item-right">Answer: 5</div>
+            </div>
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">After</span>
+                <span>7 ➔ [ &nbsp;&nbsp; ]</span>
+                <span class="item-icons">What comes after 7?</span>
+              </div>
+              <div class="item-right">Answer: 8</div>
+            </div>
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">Before</span>
+                <span>[ &nbsp;&nbsp; ] ➔ 3</span>
+                <span class="item-icons">What comes before 3?</span>
+              </div>
+              <div class="item-right">Answer: 2</div>
+            </div>
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">Before</span>
+                <span>[ &nbsp;&nbsp; ] ➔ 9</span>
+                <span class="item-icons">What comes before 9?</span>
+              </div>
+              <div class="item-right">Answer: 8</div>
+            </div>
+          
+        </div>
+
+        <div class="footer-row">
+          <span>Teacher / Parent Sign: _____________________ &nbsp;&nbsp;|&nbsp;&nbsp; Self-Score: [ &nbsp;&nbsp; / 10 ]</span>
+          <span class="page-indicator">Sheet 3 of 6 • Bottom Half (Day 06)</span>
+        </div>
+      
+    </div>
+  </div>
+  
+  <div class="sheet-a4">
+    <!-- TOP HALF: Day 07 -->
+    <div class="half-worksheet">
+      <div>
+        <div class="header-band cw-band">
+          <span class="badge-day">Day 07</span>
+          <div class="title-cluster">
+            <div class="main-title">Numbers 11 to 15 (Teen Numbers • संख्या 11 से 15)</div>
+            <div class="sub-title">Understanding 10 + Extra Ones (Ten-Frames)</div>
+          </div>
+          <div class="brand-tag">NEXTSEM • BASICS<br><small style="color:#2563eb;">FOUNDATION STAGE</small></div>
+        </div>
+        <div class="meta-row">
+          <span><strong>Student:</strong> _______________________</span>
+          <span><strong>Roll No:</strong> ______</span>
+          <span><strong>Date:</strong> ____________</span>
+        </div>
+        <div class="section-tag">CLASSWORK • PART A • 10 and more: See how 10 + 1 makes 11:</div>
+      </div>
+
+      <div class="content-box">
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">11</span>
+              <span>10 + 1</span>
+              <span class="item-icons">📦(10) + 🍎(1) = 11 (Eleven)</span>
+            </div>
+            <div class="item-right">11  11  11  11</div>
+          </div>
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">12</span>
+              <span>10 + 2</span>
+              <span class="item-icons">📦(10) + 🍎🍎(2) = 12 (Twelve)</span>
+            </div>
+            <div class="item-right">12  12  12  12</div>
+          </div>
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">13</span>
+              <span>10 + 3</span>
+              <span class="item-icons">📦(10) + 🍎🍎🍎(3) = 13 (Thirteen)</span>
+            </div>
+            <div class="item-right">13  13  13  13</div>
+          </div>
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">14</span>
+              <span>10 + 4</span>
+              <span class="item-icons">📦(10) + 🍎🍎🍎🍎(4) = 14 (Fourteen)</span>
+            </div>
+            <div class="item-right">14  14  14  14</div>
+          </div>
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">15</span>
+              <span>10 + 5</span>
+              <span class="item-icons">📦(10) + 🍎🍎🍎🍎🍎(5) = 15 (Fifteen)</span>
+            </div>
+            <div class="item-right">15  15  15  15</div>
+          </div>
+        
+      </div>
+
+      <div class="footer-row">
+        <span>Teacher Rating: ★ ★ ★ ★ ★ &nbsp;&nbsp;|&nbsp;&nbsp; Remarks: Excellent / Good / Needs Practice</span>
+        <span class="page-indicator">Sheet 4 of 6 • Top Half (Day 07)</span>
+      </div>
+    </div>
+
+    <!-- SCISSOR CUT DIVIDER -->
+    <div class="cut-divider">
+      <span>✂ - - - - - - - - - - - - - - - CUT HERE FOR 2 SEPARATE WORKSHEETS (यहाँ से काटें) - - - - - - - - - - - - - - - ✂</span>
+    </div>
+
+    <!-- BOTTOM HALF: Day 08 -->
+    <div class="half-worksheet">
+      
+        <div>
+          <div class="header-band hw-band">
+            <span class="badge-day hw-day">Day 08</span>
+            <div class="title-cluster">
+              <div class="main-title">Numbers 16 to 20 (संख्या 16 से 20)</div>
+              <div class="sub-title">Completing 1 to 20 Counting & Full Ten-Frames</div>
+            </div>
+            <div class="brand-tag">NEXTSEM • BASICS<br><small style="color:#059669;">FOUNDATION STAGE</small></div>
+          </div>
+          <div class="meta-row">
+            <span><strong>Student:</strong> _______________________</span>
+            <span><strong>Roll No:</strong> ______</span>
+            <span><strong>Date:</strong> ____________</span>
+          </div>
+          <div class="section-tag hw-tag">CLASSWORK • PART A • Trace numbers 16 to 20 and learn their names:</div>
+        </div>
+
+        <div class="content-box">
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">16</span>
+                <span>Sixteen</span>
+                <span class="item-icons">10 + 6 = 16</span>
+              </div>
+              <div class="item-right">16  16  16  16</div>
+            </div>
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">17</span>
+                <span>Seventeen</span>
+                <span class="item-icons">10 + 7 = 17</span>
+              </div>
+              <div class="item-right">17  17  17  17</div>
+            </div>
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">18</span>
+                <span>Eighteen</span>
+                <span class="item-icons">10 + 8 = 18</span>
+              </div>
+              <div class="item-right">18  18  18  18</div>
+            </div>
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">19</span>
+                <span>Nineteen</span>
+                <span class="item-icons">10 + 9 = 19</span>
+              </div>
+              <div class="item-right">19  19  19  19</div>
+            </div>
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">20</span>
+                <span>Twenty</span>
+                <span class="item-icons">10 + 10 = 20 (Two full tens!)</span>
+              </div>
+              <div class="item-right">20  20  20  20</div>
+            </div>
+          
+        </div>
+
+        <div class="footer-row">
+          <span>Teacher / Parent Sign: _____________________ &nbsp;&nbsp;|&nbsp;&nbsp; Self-Score: [ &nbsp;&nbsp; / 10 ]</span>
+          <span class="page-indicator">Sheet 4 of 6 • Bottom Half (Day 08)</span>
+        </div>
+      
+    </div>
+  </div>
+  
+  <div class="sheet-a4">
+    <!-- TOP HALF: Day 09 -->
+    <div class="half-worksheet">
+      <div>
+        <div class="header-band cw-band">
+          <span class="badge-day">Day 09</span>
+          <div class="title-cluster">
+            <div class="main-title">Picture Addition Up to 5 (चित्र जोड़ - 5 तक)</div>
+            <div class="sub-title">Putting Together with '+' Sign</div>
+          </div>
+          <div class="brand-tag">NEXTSEM • BASICS<br><small style="color:#2563eb;">FOUNDATION STAGE</small></div>
+        </div>
+        <div class="meta-row">
+          <span><strong>Student:</strong> _______________________</span>
+          <span><strong>Roll No:</strong> ______</span>
+          <span><strong>Date:</strong> ____________</span>
+        </div>
+        <div class="section-tag">CLASSWORK • PART A • Count objects and find total (गिनें और जोड़ें):</div>
+      </div>
+
+      <div class="content-box">
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">1 + 1</span>
+              <span>Apples</span>
+              <span class="item-icons">🍎 + 🍎 = 🍎🍎</span>
+            </div>
+            <div class="item-right">1 + 1 = 2</div>
+          </div>
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">2 + 1</span>
+              <span>Fish</span>
+              <span class="item-icons">🐟🐟 + 🐟 = 🐟🐟🐟</span>
+            </div>
+            <div class="item-right">2 + 1 = 3</div>
+          </div>
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">3 + 1</span>
+              <span>Stars</span>
+              <span class="item-icons">⭐⭐⭐ + ⭐ = ⭐⭐⭐⭐</span>
+            </div>
+            <div class="item-right">3 + 1 = 4</div>
+          </div>
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">3 + 2</span>
+              <span>Balloons</span>
+              <span class="item-icons">🎈🎈🎈 + 🎈🎈 = 🎈🎈🎈🎈🎈</span>
+            </div>
+            <div class="item-right">3 + 2 = 5</div>
+          </div>
+        
+      </div>
+
+      <div class="footer-row">
+        <span>Teacher Rating: ★ ★ ★ ★ ★ &nbsp;&nbsp;|&nbsp;&nbsp; Remarks: Excellent / Good / Needs Practice</span>
+        <span class="page-indicator">Sheet 5 of 6 • Top Half (Day 09)</span>
+      </div>
+    </div>
+
+    <!-- SCISSOR CUT DIVIDER -->
+    <div class="cut-divider">
+      <span>✂ - - - - - - - - - - - - - - - CUT HERE FOR 2 SEPARATE WORKSHEETS (यहाँ से काटें) - - - - - - - - - - - - - - - ✂</span>
+    </div>
+
+    <!-- BOTTOM HALF: Day 10 -->
+    <div class="half-worksheet">
+      
+        <div>
+          <div class="header-band hw-band">
+            <span class="badge-day hw-day">Day 10</span>
+            <div class="title-cluster">
+              <div class="main-title">Picture Addition Up to 10 (चित्र जोड़ - 10 तक)</div>
+              <div class="sub-title">Combining Groups within 10 • Concrete to Semi-Abstract</div>
+            </div>
+            <div class="brand-tag">NEXTSEM • BASICS<br><small style="color:#059669;">FOUNDATION STAGE</small></div>
+          </div>
+          <div class="meta-row">
+            <span><strong>Student:</strong> _______________________</span>
+            <span><strong>Roll No:</strong> ______</span>
+            <span><strong>Date:</strong> ____________</span>
+          </div>
+          <div class="section-tag hw-tag">CLASSWORK • PART A • Add two groups to find the grand total:</div>
+        </div>
+
+        <div class="content-box">
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">4 + 3</span>
+                <span>Butterflies</span>
+                <span class="item-icons">🦋🦋🦋🦋 + 🦋🦋🦋 = 7</span>
+              </div>
+              <div class="item-right">4 + 3 = 7</div>
+            </div>
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">5 + 3</span>
+                <span>Candies</span>
+                <span class="item-icons">🍬🍬🍬🍬🍬 + 🍬🍬🍬 = 8</span>
+              </div>
+              <div class="item-right">5 + 3 = 8</div>
+            </div>
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">6 + 3</span>
+                <span>Flowers</span>
+                <span class="item-icons">🌸🌸🌸🌸🌸🌸 + 🌸🌸🌸 = 9</span>
+              </div>
+              <div class="item-right">6 + 3 = 9</div>
+            </div>
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">5 + 5</span>
+                <span>Smilies</span>
+                <span class="item-icons">⭐⭐⭐⭐⭐ + ⭐⭐⭐⭐⭐ = 10</span>
+              </div>
+              <div class="item-right">5 + 5 = 10</div>
+            </div>
+          
+        </div>
+
+        <div class="footer-row">
+          <span>Teacher / Parent Sign: _____________________ &nbsp;&nbsp;|&nbsp;&nbsp; Self-Score: [ &nbsp;&nbsp; / 10 ]</span>
+          <span class="page-indicator">Sheet 5 of 6 • Bottom Half (Day 10)</span>
+        </div>
+      
+    </div>
+  </div>
+  
+  <div class="sheet-a4">
+    <!-- TOP HALF: Day 11 -->
+    <div class="half-worksheet">
+      <div>
+        <div class="header-band cw-band">
+          <span class="badge-day">Day 11</span>
+          <div class="title-cluster">
+            <div class="main-title">Picture Subtraction (चित्र घटाव • Take Away)</div>
+            <div class="sub-title">Taking Away by Crossing Out (X) with '-' Sign</div>
+          </div>
+          <div class="brand-tag">NEXTSEM • BASICS<br><small style="color:#2563eb;">FOUNDATION STAGE</small></div>
+        </div>
+        <div class="meta-row">
+          <span><strong>Student:</strong> _______________________</span>
+          <span><strong>Roll No:</strong> ______</span>
+          <span><strong>Date:</strong> ____________</span>
+        </div>
+        <div class="section-tag">CLASSWORK • PART A • Cross out (X) and count how many are left:</div>
+      </div>
+
+      <div class="content-box">
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">3 - 1</span>
+              <span>Birds</span>
+              <span class="item-icons">🕊️ 🕊️ <s>🕊️</s> (1 flew away)</span>
+            </div>
+            <div class="item-right">3 - 1 = 2 left</div>
+          </div>
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">4 - 2</span>
+              <span>Apples</span>
+              <span class="item-icons">🍎 🍎 <s>🍎 🍎</s> (2 eaten)</span>
+            </div>
+            <div class="item-right">4 - 2 = 2 left</div>
+          </div>
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">5 - 3</span>
+              <span>Balloons</span>
+              <span class="item-icons">🎈 🎈 <s>🎈 🎈 🎈</s> (3 burst)</span>
+            </div>
+            <div class="item-right">5 - 3 = 2 left</div>
+          </div>
+        
+          <div class="row-item">
+            <div class="item-left">
+              <span class="num-badge">6 - 1</span>
+              <span>Cars</span>
+              <span class="item-icons">🚗 🚗 🚗 🚗 🚗 <s>🚗</s> (1 drove away)</span>
+            </div>
+            <div class="item-right">6 - 1 = 5 left</div>
+          </div>
+        
+      </div>
+
+      <div class="footer-row">
+        <span>Teacher Rating: ★ ★ ★ ★ ★ &nbsp;&nbsp;|&nbsp;&nbsp; Remarks: Excellent / Good / Needs Practice</span>
+        <span class="page-indicator">Sheet 6 of 6 • Top Half (Day 11)</span>
+      </div>
+    </div>
+
+    <!-- SCISSOR CUT DIVIDER -->
+    <div class="cut-divider">
+      <span>✂ - - - - - - - - - - - - - - - CUT HERE FOR 2 SEPARATE WORKSHEETS (यहाँ से काटें) - - - - - - - - - - - - - - - ✂</span>
+    </div>
+
+    <!-- BOTTOM HALF: Day 12 -->
+    <div class="half-worksheet">
+      
+        <div>
+          <div class="header-band hw-band">
+            <span class="badge-day hw-day">Day 12</span>
+            <div class="title-cluster">
+              <div class="main-title">Class 1 Readiness Assessment (कक्षा 1 प्रवेश तैयारी परीक्षा)</div>
+              <div class="sub-title">Graduation Assessment & Star Challenge • Foundational Milestone</div>
+            </div>
+            <div class="brand-tag">NEXTSEM • BASICS<br><small style="color:#059669;">FOUNDATION STAGE</small></div>
+          </div>
+          <div class="meta-row">
+            <span><strong>Student:</strong> _______________________</span>
+            <span><strong>Roll No:</strong> ______</span>
+            <span><strong>Date:</strong> ____________</span>
+          </div>
+          <div class="section-tag hw-tag">CLASSWORK • PART A (DIAGNOSTIC TEST) • Final test before jumping into Class 1! Attempt all questions:</div>
+        </div>
+
+        <div class="content-box">
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">Q1</span>
+                <span>Counting</span>
+                <span class="item-icons">Write numbers from 11 to 20:</span>
+              </div>
+              <div class="item-right">11, __, 13, __, 15, __, 17, __, 19, 20</div>
+            </div>
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">Q2</span>
+                <span>Add</span>
+                <span class="item-icons">4 + 5 = [ &nbsp;&nbsp;&nbsp; ]</span>
+              </div>
+              <div class="item-right">Answer: 9</div>
+            </div>
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">Q3</span>
+                <span>Subtract</span>
+                <span class="item-icons">8 - 3 = [ &nbsp;&nbsp;&nbsp; ]</span>
+              </div>
+              <div class="item-right">Answer: 5</div>
+            </div>
+          
+            <div class="row-item">
+              <div class="item-left">
+                <span class="num-badge" style="background:#065f46;">Q4</span>
+                <span>Between</span>
+                <span class="item-icons">14 [ ___ ] 16</span>
+              </div>
+              <div class="item-right">Answer: 15</div>
+            </div>
+          
+        </div>
+
+        <div class="footer-row">
+          <span>Teacher / Parent Sign: _____________________ &nbsp;&nbsp;|&nbsp;&nbsp; Self-Score: [ &nbsp;&nbsp; / 10 ]</span>
+          <span class="page-indicator">Sheet 6 of 6 • Bottom Half (Day 12)</span>
+        </div>
+      
+    </div>
+  </div>
+  </body></html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>Class 1 Math - Worksheet 04: Skip Counting by 2s, 5s & 10s (कूद गिनती) (Teacher Key • Password 24031989)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body { margin: 0; padding: 0; background: #e2e8f0; font-family: 'Nunito', 'Baloo 2', -apple-system, sans-serif; color: #0f172a; }
+  .sheet-a4 { width: 210mm; height: 297mm; margin: 0 auto; background: #ffffff; box-shadow: 0 10px 30px rgba(0,0,0,0.18); position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; }
+  .half-worksheet { width: 210mm; height: 145.5mm; padding: 6mm 10mm 4mm 10mm; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; background: #ffffff; }
+  .cut-divider { height: 6mm; width: 210mm; display: flex; align-items: center; justify-content: center; border-top: 2px dashed #334155; border-bottom: 2px dashed #334155; background: #f1f5f9; color: #0f172a; font-size: 9pt; font-weight: 900; letter-spacing: 1px; user-select: none; }
+  .header-band { display: flex; align-items: center; justify-content: space-between; padding: 4px 10px; border-radius: 6px; border: 2px solid #0f172a; margin-bottom: 4px; }
+  .cw-band { background: #eff6ff; }
+  .hw-band { background: #f0fdf4; }
+  .teacher-band { background: #fef2f2 !important; border-color: #dc2626 !important; }
+  .badge-ws { background: #1e3a8a; color: #ffffff; font-weight: 900; font-size: 11pt; padding: 3px 10px; border-radius: 5px; white-space: nowrap; }
+  .hw-badge { background: #065f46; }
+  .teacher-badge { background: #dc2626 !important; }
+  .title-cluster { flex: 1; text-align: center; padding: 0 8px; }
+  .main-title { font-family: 'Baloo 2', sans-serif; font-size: 13pt; font-weight: 900; color: #0f172a; line-height: 1.1; }
+  .sub-title { font-size: 9pt; font-weight: 700; color: #334155; }
+  .day-placeholder { display: inline-block; border: 2px dashed #0f172a; padding: 2px 10px; border-radius: 4px; background: #ffffff; font-weight: 900; color: #0f172a; font-size: 10pt; }
+  .meta-row { display: flex; justify-content: space-between; background: #f8fafc; padding: 3px 10px; border-radius: 4px; font-size: 9pt; font-weight: 800; color: #1e293b; margin-bottom: 4px; border: 1.5px solid #cbd5e1; }
+  .rule-tag { font-size: 9pt; font-weight: 900; color: #1e40af; background: #dbeafe; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-bottom: 4px; border: 1px solid #93c5fd; }
+  .rule-tag.hw-tag { color: #065f46; background: #d1fae5; border-color: #6ee7b7; }
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 4px 0; }
+  .compare-card { border: 2.5px solid #0f172a; border-radius: 10px; padding: 10px 14px; background: #f8fafc; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+  .compare-expr { display: flex; align-items: center; justify-content: center; gap: 18px; font-size: 24pt; font-weight: 900; color: #0f172a; font-family: monospace; }
+  .compare-box { width: 48px; height: 48px; border: 3px dashed #0f172a; border-radius: 8px; background: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 24pt; font-weight: 900; color: #2563eb; }
+  .compare-hint { margin-top: 4px; font-size: 9.5pt; font-weight: 800; color: #475569; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 4px; }
+  .col-math-card { border: 2px solid #0f172a; border-radius: 8px; padding: 6px 10px; background: #f8fafc; text-align: right; font-family: monospace; }
+  .col-header { display: flex; justify-content: flex-end; gap: 20px; font-weight: 900; font-size: 11pt; color: #2563eb; border-bottom: 2px dashed #94a3b8; padding-bottom: 2px; margin-bottom: 4px; }
+  .col-row { display: flex; justify-content: flex-end; align-items: center; gap: 20px; font-size: 16pt; font-weight: 900; color: #0f172a; line-height: 1.2; }
+  .col-row .op { font-size: 16pt; font-weight: 900; color: #dc2626; margin-right: auto; }
+  .col-line { border-top: 2.5px solid #0f172a; margin: 4px 0 6px 0; }
+  .col-ans { display: flex; justify-content: flex-end; gap: 16px; }
+  .box-write { width: 26px; height: 28px; border: 2px dashed #0f172a; background: #ffffff; display: inline-block; border-radius: 4px; }
+  .list-box { border: 2px solid #0f172a; border-radius: 8px; padding: 6px 10px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-around; flex: 1; }
+  .list-row { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px; border-bottom: 1.5px dashed #cbd5e1; font-size: 10.5pt; font-weight: 800; }
+  .list-row:last-child { border-bottom: none; }
+  .badge-mini { background: #0f172a; color: #ffffff; padding: 2px 7px; border-radius: 4px; font-size: 9pt; font-weight: 900; margin-right: 8px; }
+  .ans-badge { border: 1.5px solid #0f172a; background: #f1f5f9; padding: 3px 10px; border-radius: 6px; font-weight: 900; font-size: 10pt; color: #1e3a8a; }
+  .teacher-ans { color: #dc2626 !important; font-weight: 900; }
+  .story-box { background: #fefce8; border: 1.5px solid #ca8a04; padding: 4px 8px; border-radius: 6px; font-size: 9pt; font-weight: 800; color: #854d0e; margin-top: 3px; }
+  .footer-row { display: flex; justify-content: space-between; align-items: center; font-size: 8.5pt; font-weight: 800; color: #475569; padding-top: 3px; border-top: 1.5px solid #cbd5e1; }
+  .page-indicator { font-weight: 900; color: #0f172a; background: #e2e8f0; padding: 2px 8px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+  <!-- TEACHER PASSWORD PROTECTION MODAL -->
+  <div id="teacherLockOverlay" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(8px); z-index: 999999; display: flex; align-items: center; justify-content: center; font-family: 'Nunito', sans-serif;">
+    <div style="background: #ffffff; width: 90%; max-width: 440px; padding: 28px; border-radius: 16px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); text-align: center; border: 2px solid #3b82f6;">
+      <div style="font-size: 42px; margin-bottom: 12px;">🔒</div>
+      <h2 style="font-size: 21px; font-weight: 900; color: #0f172a; margin: 0 0 6px 0;">Teacher's Solution Key</h2>
+      <p style="font-size: 13px; color: #64748b; margin: 0 0 20px 0;">Class 1 Math - Worksheet 04 Key<br>Enter teacher passcode to view answers and step-by-step solutions.</p>
+      
+      <div style="margin-bottom: 16px;">
+        <input type="password" id="teacherPassInput" placeholder="Enter Teacher Passcode" style="width: 100%; padding: 12px 16px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 16px; font-weight: 800; text-align: center; letter-spacing: 2px; outline: none; box-sizing: border-box;" onkeypress="if(event.key === 'Enter') unlockTeacherKey();" autofocus>
+      </div>
+
+      <div id="lockErrorMsg" style="color: #ef4444; font-size: 13px; font-weight: 800; min-height: 20px; margin-bottom: 12px;"></div>
+
+      <button onclick="unlockTeacherKey()" style="width: 100%; background: #2563eb; color: #ffffff; padding: 12px; border: none; border-radius: 8px; font-size: 15px; font-weight: 900; cursor: pointer; transition: all 0.2s;">
+        Unlock Solution Key
+      </button>
+
+      <div style="margin-top: 16px; font-size: 11px; font-weight: 700; color: #94a3b8;">
+        Protected NextSem Pedagogical Resource • Passcode: 24031989
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.body.classList.add('locked-mode');
+    function unlockTeacherKey() {
+      const input = document.getElementById('teacherPassInput').value.trim();
+      const err = document.getElementById('lockErrorMsg');
+      if (input === '24031989' || input.toLowerCase() === 'password 24031989') {
+        document.getElementById('teacherLockOverlay').style.display = 'none';
+        document.body.classList.remove('locked-mode');
+        sessionStorage.setItem('teacher_auth_24031989', 'true');
+      } else {
+        err.innerText = 'Incorrect passcode! Please check and try again.';
+        document.getElementById('teacherPassInput').select();
+      }
+    }
+    if (sessionStorage.getItem('teacher_auth_24031989') === 'true') {
+      document.getElementById('teacherLockOverlay').style.display = 'none';
+      document.body.classList.remove('locked-mode');
+    }
+  </script>
+  
+
+<div class="sheet-a4">
+  <div class="half-worksheet">
+    <div>
+      <div class="header-band teacher-band">
+        <span class="badge-ws teacher-badge">WORKSHEET 04 (PART A) • TEACHER KEY</span>
+        <div class="title-cluster">
+          <div class="main-title">Class 1 Mathematics • Skip Counting by 2s, 5s & 10s (कूद गिनती)</div>
+          <div class="sub-title">Rhythmic Number Sequences • Patterns on the Number Line</div>
+        </div>
+        <div class="day-placeholder">KEY: 24031989</div>
+      </div>
+      <div class="meta-row">
+        <span><strong>Student Name:</strong> _______________________</span>
+        <span><strong>Roll No:</strong> ______</span>
+        <span><strong>Date:</strong> ____________</span>
+      </div>
+      <div class="rule-tag">CLASSWORK • PART A • Hop forward and fill the missing numbers:</div>
+    </div>
+
+    
+
+    
+
+    
+      <div class="list-box">
+        
+          <div class="list-row">
+            <div><strong>Skip count by 2s (Bunny Hops 🐇):</strong><br><span style="font-family:monospace;font-size:11pt;font-weight:900;">2, 4, 6, [ &nbsp;&nbsp;&nbsp; ], 10, [ &nbsp;&nbsp;&nbsp; ], 14, 16, [ &nbsp;&nbsp;&nbsp; ], 20</span></div>
+            <div class="ans-badge"><span class="teacher-ans">Fill: 8, 12, 18</span></div>
+          </div>
+        
+          <div class="list-row">
+            <div><strong>Skip count by 5s (Frog Jumps 🐸):</strong><br><span style="font-family:monospace;font-size:11pt;font-weight:900;">5, 10, [ &nbsp;&nbsp;&nbsp; ], 20, [ &nbsp;&nbsp;&nbsp; ], 30, 35, [ &nbsp;&nbsp;&nbsp; ], 45, 50</span></div>
+            <div class="ans-badge"><span class="teacher-ans">Fill: 15, 25, 40</span></div>
+          </div>
+        
+          <div class="list-row">
+            <div><strong>Skip count by 10s (Kangaroo Leaps 🦘):</strong><br><span style="font-family:monospace;font-size:11pt;font-weight:900;">10, 20, 30, [ &nbsp;&nbsp;&nbsp; ], 50, [ &nbsp;&nbsp;&nbsp; ], 70, 80, [ &nbsp;&nbsp;&nbsp; ], 100</span></div>
+            <div class="ans-badge"><span class="teacher-ans">Fill: 40, 60, 90</span></div>
+          </div>
+        
+      </div>
+    
+
+    
+
+    <div class="footer-row">
+      <span>Teacher Feedback: ★ ★ ★ ★ ★ &nbsp;&nbsp;|&nbsp;&nbsp; Remarks: Excellent / Good / Needs Practice</span>
+      <span class="page-indicator">Worksheet 04 • Page 4 of 5 (Top Half • WS-A)</span>
+    </div>
+  </div>
+
+  <div class="cut-divider">
+    <span>✂ - - - - - - - - - - - - - - - CUT HERE FOR 2 SEPARATE WORKSHEETS (यहाँ से काटें) - - - - - - - - - - - - - - - ✂</span>
+  </div>
+
+  <div class="half-worksheet">
+    <div>
+      <div class="header-band teacher-band">
+        <span class="badge-ws teacher-badge">WORKSHEET 04 (PART B) • TEACHER KEY</span>
+        <div class="title-cluster">
+          <div class="main-title">Class 1 Mathematics • Skip Counting by 2s, 5s & 10s (कूद गिनती)</div>
+          <div class="sub-title">Rhythmic Number Sequences • Patterns on the Number Line</div>
+        </div>
+        <div class="day-placeholder">KEY: 24031989</div>
+      </div>
+      <div class="meta-row">
+        <span><strong>Student Name:</strong> _______________________</span>
+        <span><strong>Roll No:</strong> ______</span>
+        <span><strong>Date:</strong> ____________</span>
+      </div>
+      <div class="rule-tag hw-tag">HOMEWORK / PRACTICE • PART B • Complete the number tracks:</div>
+    </div>
+
+    
+
+    
+      <div class="list-box">
+        
+          <div class="list-row">
+            <div><span class="badge-mini" style="background:#065f46;">Q1</span> Track 2s: 12, 14, 16, [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ], [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ], 22</div>
+            <div class="ans-badge"><span class="teacher-ans">Fill: 18, 20</span></div>
+          </div>
+        
+          <div class="list-row">
+            <div><span class="badge-mini" style="background:#065f46;">Q2</span> Petals 5s: 25, 30, 35, [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ], [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ], 50</div>
+            <div class="ans-badge"><span class="teacher-ans">Fill: 40, 45</span></div>
+          </div>
+        
+          <div class="list-row">
+            <div><span class="badge-mini" style="background:#065f46;">Q3</span> Coins 10s: 30, 40, 50, [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ], 70, [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</div>
+            <div class="ans-badge"><span class="teacher-ans">Fill: 60, 80</span></div>
+          </div>
+        
+          <div class="list-row">
+            <div><span class="badge-mini" style="background:#065f46;">Q4</span> Backward 10s: 60, 50, 40, [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ], 20, 10</div>
+            <div class="ans-badge"><span class="teacher-ans">Fill: 30</span></div>
+          </div>
+        
+      </div>
+    
+
+    <div class="footer-row">
+      <span>Parent / Tutor Sign: _____________________ &nbsp;&nbsp;|&nbsp;&nbsp; Score: [ &nbsp;&nbsp; / 10 ]</span>
+      <span class="page-indicator">Worksheet 04 • Page 4 of 5 (Bottom Half • WS-B)</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

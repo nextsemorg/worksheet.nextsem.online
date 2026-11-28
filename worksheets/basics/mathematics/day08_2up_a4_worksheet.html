@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>Day 08 - Numbers 16 to 20 (संख्या 16 से 20) (2-Up A4 Laser Print)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #e2e8f0;
+    font-family: 'Nunito', 'Baloo 2', -apple-system, sans-serif;
+    color: #0f172a;
+    line-height: 1.3;
+  }
+
+  /* Exactly 1 A4 Sheet in portrait holding 2 distinct worksheets */
+  .sheet-a4 {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+  }
+
+  /* Half Worksheet: EXACT 145.5mm */
+  .half-worksheet {
+    width: 210mm;
+    height: 145.5mm;
+    padding: 6mm 10mm 4mm 10mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    background: #ffffff;
+  }
+
+  /* CENTER CUTTING DIVIDER */
+  .cut-divider {
+    height: 6mm;
+    width: 210mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 1.5px dashed #64748b;
+    border-bottom: 1.5px dashed #64748b;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 8pt;
+    font-weight: 800;
+    letter-spacing: 1px;
+    user-select: none;
+  }
+  .cut-divider .scissors {
+    font-size: 11pt;
+    margin: 0 10px;
+  }
+
+  /* HEADER */
+  .header-band {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1.5px solid #cbd5e1;
+    margin-bottom: 4px;
+  }
+  .cw-band {
+    background: #eff6ff;
+    border-color: #3b82f6;
+  }
+  .hw-band {
+    background: #f0fdf4;
+    border-color: #10b981;
+  }
+
+  .badge-day {
+    background: #1e3a8a;
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 10pt;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .hw-day {
+    background: #065f46;
+  }
+
+  .title-cluster {
+    flex: 1;
+    text-align: center;
+    padding: 0 6px;
+  }
+  .main-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 10.5pt;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.1;
+  }
+  .sub-title {
+    font-size: 7.5pt;
+    font-weight: 600;
+    color: #475569;
+  }
+
+  .brand-tag {
+    font-size: 8pt;
+    font-weight: 800;
+    color: #1e293b;
+    text-align: right;
+  }
+
+  /* META INFO ROW */
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 8pt;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 5px;
+    border: 1px solid #e2e8f0;
+  }
+
+  /* SECTION TAG */
+  .section-tag {
+    font-size: 8pt;
+    font-weight: 800;
+    color: #1e40af;
+    background: #dbeafe;
+    padding: 2px 6px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-bottom: 4px;
+  }
+  .section-tag.hw-tag {
+    color: #065f46;
+    background: #d1fae5;
+  }
+
+  /* CONTENT GRID */
+  .content-box {
+    flex: 1;
+    border: 1.5px solid #0f172a;
+    border-radius: 6px;
+    padding: 5px 8px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+  }
+
+  .row-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3px 6px;
+    border-bottom: 1px dashed #cbd5e1;
+    font-size: 9pt;
+  }
+  .row-item:last-child {
+    border-bottom: none;
+  }
+
+  .item-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+  }
+  .num-badge {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 9pt;
+    font-weight: 900;
+    min-width: 28px;
+    text-align: center;
+  }
+  .item-icons {
+    font-size: 10pt;
+    letter-spacing: 1px;
+  }
+
+  .item-right {
+    font-family: monospace;
+    font-size: 9.5pt;
+    font-weight: 700;
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .ans-box {
+    border: 1.5px solid #0f172a;
+    background: #f8fafc;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-weight: 800;
+    font-size: 8.5pt;
+    color: #1e3a8a;
+  }
+
+  /* FOOTER */
+  .footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: #64748b;
+    padding-top: 3px;
+    border-top: 1px solid #e2e8f0;
+  }
+  .page-indicator {
+    font-weight: 900;
+    color: #0f172a;
+    background: #e2e8f0;
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet-a4">
+  <!-- TOP HALF: CLASSWORK / CONCEPT (WORKSHEET A) -->
+  <div class="half-worksheet">
+    <div>
+      <div class="header-band cw-band">
+        <span class="badge-day">Day 08 (PART A)</span>
+        <div class="title-cluster">
+          <div class="main-title">Numbers 16 to 20 (संख्या 16 से 20)</div>
+          <div class="sub-title">Completing 1 to 20 Counting & Full Ten-Frames</div>
+        </div>
+        <div class="brand-tag">NEXTSEM • BASICS<br><small style="color:#2563eb;">CLASSWORK</small></div>
+      </div>
+      <div class="meta-row">
+        <span><strong>Student Name:</strong> _______________________</span>
+        <span><strong>Roll No:</strong> ______</span>
+        <span><strong>Date:</strong> ____________</span>
+      </div>
+      <div class="section-tag">CLASSWORK • PART A • Trace numbers 16 to 20 and learn their names:</div>
+    </div>
+
+    <div class="content-box">
+      
+        <div class="row-item">
+          <div class="item-left">
+            <span class="num-badge">16</span>
+            <span>Sixteen</span>
+            <span class="item-icons">10 + 6 = 16</span>
+          </div>
+          <div class="item-right">16  16  16  16</div>
+        </div>
+      
+        <div class="row-item">
+          <div class="item-left">
+            <span class="num-badge">17</span>
+            <span>Seventeen</span>
+            <span class="item-icons">10 + 7 = 17</span>
+          </div>
+          <div class="item-right">17  17  17  17</div>
+        </div>
+      
+        <div class="row-item">
+          <div class="item-left">
+            <span class="num-badge">18</span>
+            <span>Eighteen</span>
+            <span class="item-icons">10 + 8 = 18</span>
+          </div>
+          <div class="item-right">18  18  18  18</div>
+        </div>
+      
+        <div class="row-item">
+          <div class="item-left">
+            <span class="num-badge">19</span>
+            <span>Nineteen</span>
+            <span class="item-icons">10 + 9 = 19</span>
+          </div>
+          <div class="item-right">19  19  19  19</div>
+        </div>
+      
+        <div class="row-item">
+          <div class="item-left">
+            <span class="num-badge">20</span>
+            <span>Twenty</span>
+            <span class="item-icons">10 + 10 = 20 (Two full tens!)</span>
+          </div>
+          <div class="item-right">20  20  20  20</div>
+        </div>
+      
+    </div>
+
+    <div class="footer-row">
+      <span>Teacher Rating: ★ ★ ★ ★ ★ &nbsp;&nbsp;|&nbsp;&nbsp; Remarks: Excellent / Good / Needs Practice</span>
+      <span class="page-indicator">Page 8 of 12 (Top Half • WS-A)</span>
+    </div>
+  </div>
+
+  <!-- SCISSOR CUT DIVIDER -->
+  <div class="cut-divider">
+    <span>✂ - - - - - - - - - - - - - - - CUT HERE FOR 2 SEPARATE WORKSHEETS (यहाँ से काटें) - - - - - - - - - - - - - - - ✂</span>
+  </div>
+
+  <!-- BOTTOM HALF: HOMEWORK / PRACTICE (WORKSHEET B) -->
+  <div class="half-worksheet">
+    <div>
+      <div class="header-band hw-band">
+        <span class="badge-day hw-day">Day 08 (PART B)</span>
+        <div class="title-cluster">
+          <div class="main-title">Numbers 16 to 20 (संख्या 16 से 20)</div>
+          <div class="sub-title">Completing 1 to 20 Counting & Full Ten-Frames</div>
+        </div>
+        <div class="brand-tag">NEXTSEM • BASICS<br><small style="color:#059669;">HOMEWORK</small></div>
+      </div>
+      <div class="meta-row">
+        <span><strong>Student Name:</strong> _______________________</span>
+        <span><strong>Roll No:</strong> ______</span>
+        <span><strong>Date:</strong> ____________</span>
+      </div>
+      <div class="section-tag hw-tag">HOMEWORK / PRACTICE • PART B • Connect the dots / Missing number caterpillar (1 to 20):</div>
+    </div>
+
+    <div class="content-box">
+      
+        <div class="row-item">
+          <div class="item-left">
+            <span class="num-badge" style="background:#065f46;">Q1</span>
+            <span>11, 12, [ ___ ], 14, 15</span>
+          </div>
+          <div class="ans-box">Write: [ 13 ]</div>
+        </div>
+      
+        <div class="row-item">
+          <div class="item-left">
+            <span class="num-badge" style="background:#065f46;">Q2</span>
+            <span>16, [ ___ ], 18, [ ___ ], 20</span>
+          </div>
+          <div class="ans-box">Write: [ 17 ] and [ 19 ]</div>
+        </div>
+      
+        <div class="row-item">
+          <div class="item-left">
+            <span class="num-badge" style="background:#065f46;">Q3</span>
+            <span>How many tens in 20? [ &nbsp;&nbsp;&nbsp; ] tens</span>
+          </div>
+          <div class="ans-box">Write: [ &nbsp;2&nbsp; ] tens</div>
+        </div>
+      
+        <div class="row-item">
+          <div class="item-left">
+            <span class="num-badge" style="background:#065f46;">Q4</span>
+            <span>Which is greater? ( 15 ) or ( 19 )</span>
+          </div>
+          <div class="ans-box">Circle: ( 19 )</div>
+        </div>
+      
+    </div>
+
+    <div class="footer-row">
+      <span>Parent / Tutor Sign: _____________________ &nbsp;&nbsp;|&nbsp;&nbsp; Self-Score: [ &nbsp;&nbsp; / 10 ]</span>
+      <span class="page-indicator">Page 8 of 12 (Bottom Half • WS-B)</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

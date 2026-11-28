@@ -1,0 +1,3763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Laser Printable Worksheets - Class 7 SST Part-2</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #e2e8f0;
+    font-family: 'Noto Sans Devanagari', 'Nunito', -apple-system, sans-serif;
+    color: #000000;
+    line-height: 1.35;
+  }
+
+  .laser-page {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto;
+    padding: 10mm 12mm 8mm 12mm;
+    background: #ffffff;
+    page-break-after: always;
+    page-break-inside: avoid;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    border: 1px solid #000000;
+  }
+
+  /* HEADER */
+  .laser-header {
+    border: 2px solid #000000;
+    padding: 6px 10px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .brand-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #000000;
+    padding-bottom: 4px;
+    margin-bottom: 4px;
+  }
+  .brand-name {
+    font-size: 9pt;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    font-family: 'Nunito', sans-serif;
+  }
+  .ws-no-box {
+    font-size: 10pt;
+    font-weight: 900;
+    border: 1.5px solid #000000;
+    padding: 1px 8px;
+    border-radius: 3px;
+    font-family: 'Nunito', sans-serif;
+  }
+  .title-row {
+    font-size: 11pt;
+    font-weight: 800;
+    text-align: center;
+    margin: 2px 0 4px 0;
+    font-family: 'Baloo 2', sans-serif;
+  }
+  .student-meta-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8pt;
+    border-top: 1px dashed #666666;
+    padding-top: 4px;
+  }
+
+  /* TOPIC */
+  .topic-row {
+    border: 1.5px solid #000000;
+    background: #f5f5f5;
+    padding: 4px 8px;
+    font-size: 9pt;
+    border-radius: 3px;
+    margin-bottom: 6px;
+  }
+
+  /* CARDS */
+  .laser-card {
+    border: 1.5px solid #000000;
+    border-radius: 4px;
+    padding: 6px 8px;
+    margin-bottom: 6px;
+    background: #ffffff;
+  }
+  .summary-card {
+    background: #fafafa;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8.5pt;
+    font-weight: 800;
+    border-bottom: 1px solid #000000;
+    padding-bottom: 3px;
+    margin-bottom: 4px;
+  }
+  .summary-body {
+    margin: 0;
+    font-size: 8.5pt;
+    line-height: 1.38;
+    color: #111111;
+  }
+
+  .q-title {
+    font-size: 8.8pt;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 4px;
+  }
+
+  /* MCQ */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 10px;
+  }
+  .opt-cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 8pt;
+  }
+  .laser-checkbox {
+    width: 11px;
+    height: 11px;
+    border: 1.5px solid #000000;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .opt-name {
+    line-height: 1.25;
+  }
+
+  /* FILL IN BLANK */
+  .hint-row {
+    font-size: 7.5pt;
+    color: #444444;
+    margin-bottom: 4px;
+  }
+  .ans-write-row {
+    font-size: 8.5pt;
+    margin-top: 2px;
+  }
+
+  /* DESCRIPTIVE */
+  .sub-hint {
+    font-size: 7.5pt;
+    color: #444444;
+    font-style: italic;
+    margin-bottom: 3px;
+  }
+  .ruling-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 6px;
+  }
+  .rule {
+    width: 100%;
+    height: 1px;
+    border-bottom: 1px dashed #666666;
+  }
+
+  /* EVALUATION */
+  .eval-box {
+    border: 1.5px solid #000000;
+    border-radius: 4px;
+    padding: 5px 8px;
+    display: grid;
+    grid-template-columns: 1fr 90px;
+    gap: 10px;
+    background: #fafafa;
+    margin-top: 2px;
+  }
+  .eval-title {
+    font-size: 7.5pt;
+    font-weight: 800;
+    border-bottom: 1px dotted #000000;
+    padding-bottom: 2px;
+    margin-bottom: 2px;
+  }
+  .eval-keys {
+    font-size: 7pt;
+    line-height: 1.35;
+  }
+  .grade-box {
+    border: 1.5px solid #000000;
+    background: #ffffff;
+    border-radius: 3px;
+    padding: 3px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .grade-label {
+    font-size: 6.5pt;
+    font-weight: 800;
+  }
+  .grade-score {
+    font-size: 10pt;
+    font-weight: 900;
+    font-family: 'Nunito', sans-serif;
+  }
+  .teacher-sign {
+    font-size: 6pt;
+  }
+
+  /* FOOTER */
+  .laser-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 7pt;
+    border-top: 1px solid #000000;
+    padding-top: 3px;
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #1</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 29</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> Introduction: India & Her Neighbours
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 29):</div>
+        <p class="summary-body">Explores the fundamental idea that India and her neighbours share inextricably tied destinies. Culturally, economically, and ecologically, regional peace and shared growth are deeply intertwined.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> According to the introductory theme of Chapter 2, why are the destinies of India and her neighbours inextricably tied together?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Because they only share modern highways</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Due to millennia of shared geography, river basins, cultures, trade routes, and ecology</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Because they speak the same modern language</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Due to identical military forces</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> The introductory passage highlights that the destinies of India and her neighbours are ______________ tied together.</div>
+        <div class="hint-row">💡 <em>[Hint: Cannot be separated or untied]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> Explain how natural geographical features like mountain ranges, rivers, and oceans connect India with its neighboring countries rather than just separating them.</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) Due to millennia of shared geography, river basins, cultures, trade routes, and ecology</div>
+          <div>• <strong>Q2 उत्तर:</strong> inextricably / deeply</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> Major rivers (like the Indus, Ganga, Brahmaputra) flow through multiple nations providing shared drinking water and agriculture; mountain passes (like Khyber, Nathu La) served as historic conduits for trade and pilgrims, while the surrounding Indian Ocean linked coastal ports in a shared maritime trade network.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 1 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #2</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 30</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> Framing the Neighbourhood: Land vs. Maritime
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 30):</div>
+        <p class="summary-body">Defines the two types of neighbours: Land-bordering neighbours (Pakistan, China, Nepal, Bhutan, Bangladesh, Myanmar, Afghanistan) and Maritime neighbours (Sri Lanka, Maldives, and extended Indian Ocean partners).</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> Which of the following countries is exclusively a MARITIME neighbour of India without sharing any direct land frontier?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Bhutan</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Nepal</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Maldives</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Myanmar</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> Neighbours that share territorial boundaries across physical soil are termed ______________ neighbours, while those across sea waters are maritime neighbours.</div>
+        <div class="hint-row">💡 <em>[Hint: Opposite of maritime]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> Why is it important for a nation to maintain cordial and cooperative relations with both its land-bordering and maritime neighbours?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> C) Maldives</div>
+          <div>• <strong>Q2 उत्तर:</strong> land / terrestrial</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> Land neighbours ensure border security, cross-border transit, and regional stability. Maritime neighbours protect critical sea lines of communication (SLOC), prevent piracy, foster fisheries, and ensure freedom of navigation across trade highways.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 2 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #3</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 31</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> Historical Land and Sea Trade Routes
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 31):</div>
+        <p class="summary-body">Illustrates ancient trade networks connecting the Indian subcontinent: northern Silk Road trails, southern maritime spice routes, and coastal ports that welcomed global merchants.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> What role did ancient Indian ports along the western and eastern coastlines play in global commerce?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) They were isolated and banned foreign ships</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) They served as prosperous entrepôts connecting Europe, the Arab world, and East Asia</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) They only handled inland fishing boats</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) They traded exclusively in salt</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> Ancient trade routes that traversed overland across mountain passes into Central Asia were part of the famous ______________ Road.</div>
+        <div class="hint-row">💡 <em>[Hint: Named after precious Chinese fabric]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> Describe the seasonal monsoon winds and how ancient mariners utilized them for trade across the Indian Ocean.</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) They served as prosperous entrepôts connecting Europe, the Arab world, and East Asia</div>
+          <div>• <strong>Q2 उत्तर:</strong> Silk / Silk Route</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> Sailors utilized the South-West summer monsoon winds to sail eastward from Arabia and Africa towards India, and relied on the reversing North-East winter monsoon winds to sail back home with Indian goods like spices and cotton.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 3 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #4</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 32</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> The Strategic Indian Ocean Highway
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 32):</div>
+        <p class="summary-body">Analyzes the Indian Ocean as the world's 3rd largest ocean, carrying half of the world's container ships, one-third of bulk cargo, and two-thirds of global oil shipments.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> The Indian Ocean holds what global ranking in size, and what proportion of global oil traffic passes through it?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) 1st largest; only 5% of oil</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) 3rd largest; roughly two-thirds of global oil traffic</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) 4th largest; no oil ships allowed</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) 2nd largest; 10% of cargo</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> The Indian Ocean is the ______________ largest ocean in the world.</div>
+        <div class="hint-row">💡 <em>[Hint: Rank after Pacific and Atlantic]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> Why is the geographical peninsula of India considered central to the geopolitical security of the Indian Ocean?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) 3rd largest; roughly two-thirds of global oil traffic</div>
+          <div>• <strong>Q2 उत्तर:</strong> third / 3rd</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> The Indian peninsula extends deep into the ocean for thousands of kilometers, giving India an extensive Exclusive Economic Zone, proximity to international shipping lanes, and the naval ability to ensure peace and anti-piracy security.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 4 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #5</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 33</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> India and China: Buddhist Monks & Cultural Diffusion
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 33):</div>
+        <p class="summary-body">Examines ancient transmission of knowledge: Indian scholars (Bodhidharma, Kumarajiva) translating Buddhist texts into Chinese, and Chinese pilgrims (Faxian, Xuanzang) visiting India.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> Which Indian monk is traditionally revered for taking the Chan (Zen) school of Buddhism and martial arts to China's Shaolin Monastery?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Aryabhata</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Bodhidharma</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Chanakya</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Kalidasa</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> The Chinese pilgrim ______________ spent years studying Buddhist scriptures at the ancient Nalanda University.</div>
+        <div class="hint-row">💡 <em>[Hint: Famous 7th-century traveller who visited Harshavardhana's court]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> Discuss how Buddhist philosophical exchanges between India and China helped create enduring cultural bonds.</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) Bodhidharma</div>
+          <div>• <strong>Q2 उत्तर:</strong> Xuanzang / Faxian</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> Scholars translated hundreds of Sanskrit sutras into Chinese, introducing ideas of non-violence, meditation, medicine, and astronomy, while Indian universities like Nalanda served as international centers of higher learning for Chinese scholars.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 5 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #6</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 34</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> India and China: Contemporary Economic Relations
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 34):</div>
+        <p class="summary-body">Explores modern bilateral trade between India and China: major export commodities, import of electronics and pharmaceuticals, and economic interdependence.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> What characterizes the modern trade relationship between India and China in recent years?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Zero trade due to total borders closure</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Massive bilateral trade with India importing machinery, electronics, and active pharma ingredients</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Only exchange of agricultural grains</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Trade limited to barter of handmade handicrafts</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> India's chief exports to China include refined petroleum products, iron ore, and ______________ goods.</div>
+        <div class="hint-row">💡 <em>[Hint: Farming or textile raw material]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> Why is balanced bilateral trade important for India's economic sovereignty when dealing with large manufacturing neighbours?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) Massive bilateral trade with India importing machinery, electronics, and active pharma ingredients</div>
+          <div>• <strong>Q2 उत्तर:</strong> agricultural / marine / cotton</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> A severe trade deficit makes a country overly reliant on foreign supply chains. India balances this by boosting domestic manufacturing through 'Make in India', developing local electronics production, and diversifying export baskets.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 6 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #7</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 35</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> India and Pakistan: Shared Roots & Colonial Partition
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 35):</div>
+        <p class="summary-body">Reviews the shared ancient history of the Indus Valley civilization and the painful colonial legacy of the 1947 Partition that shaped modern borders.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> Which ancient Bronze Age civilization was centered primarily along the river systems spanning modern-day India and Pakistan?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Mayan Civilization</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Indus Valley (Harappan) Civilization</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Mesopotamian Civilization</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Incan Civilization</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> The political division of British India in August 1947 is historically known as the ______________.</div>
+        <div class="hint-row">💡 <em>[Hint: Division creating two independent nations]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> Despite political tensions, what cultural and civilizational commonalities continue to connect the people of India and Pakistan?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) Indus Valley (Harappan) Civilization</div>
+          <div>• <strong>Q2 उत्तर:</strong> Partition / 1947 Partition</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> Shared languages (Punjabi, Sindhi, Urdu, Hindi), musical genres (Qawwali, classical ragas), culinary tastes, dress, folklore, and deeply revered Sufi and Sikh shrines foster natural people-to-people affinity.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 7 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #8</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 36</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> The Kartarpur Sahib Corridor: Peace & Faith
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 36):</div>
+        <p class="summary-body">Spotlights Gurdwara Darbar Sahib in Kartarpur, where Guru Nanak spent his final 18 years, and the landmark 2019 corridor providing visa-free access to Indian pilgrims.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> Across which river did Indian devotees historically view Kartarpur Sahib through binoculars before the corridor was built?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Ganga</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Ravi River</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Yamuna</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Brahmaputra</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> Guru Nanak Dev Ji founded a community based on farming, equality, and community kitchen (Langar) at ______________.</div>
+        <div class="hint-row">💡 <em>[Hint: City of the Creator]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> How does the Kartarpur Sahib Corridor serve as a shining example of faith transcending diplomatic borders?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) Ravi River</div>
+          <div>• <strong>Q2 उत्तर:</strong> Kartarpur / Kartarpur Sahib</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> Both countries negotiated and operationalized the corridor allowing Indian citizens to cross the border without a visa, proving that mutual respect for religious heritage can bridge geopolitical barriers and unite devotees.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 8 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #9</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 37</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> India and Bangladesh: Shared Heritage & Rivers
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 37):</div>
+        <p class="summary-body">Traces the deep historical, linguistic, and liberation war ties (1971), shared river networks of the Ganga and Meghna, and expanding cross-border rail and power links.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> India played a historic role in supporting the liberation of Bangladesh in which year?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) 1947</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) 1965</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) 1971</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) 1999</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> The shared national anthem of India ('Jana Gana Mana') and Bangladesh ('Amar Shonar Bangla') were both composed by ______________.</div>
+        <div class="hint-row">💡 <em>[Hint: Nobel laureate poet from Bengal]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> Why is mutual cooperation over shared river waters crucial for the agricultural prosperity of both India and Bangladesh?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> C) 1971</div>
+          <div>• <strong>Q2 उत्तर:</strong> Rabindranath Tagore</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> India and Bangladesh share 54 transboundary rivers. Coordinated dam management, flood warnings during monsoons, and equitable water-sharing agreements ensure irrigation for millions of farmers and mitigate flood disasters.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 9 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #10</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 38</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> The Sundarbans: Natural Biosphere & Climate Shield
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 38):</div>
+        <p class="summary-body">Focuses on the world's largest mangrove forest spanning West Bengal and southern Bangladesh. Acts as an irreplaceable natural barrier against cyclones.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> How does the Sundarbans mangrove forest protect coastal communities during severe tropical cyclones?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) By creating warm winds</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Dense stilt-root networks absorb the kinetic energy of storm surges and reduce wave heights</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) By diverting rain clouds away</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) By evaporating ocean water</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> The Sundarbans is the world-renowned natural habitat of the endangered Royal ______________ Tiger.</div>
+        <div class="hint-row">💡 <em>[Hint: National animal of India and Bangladesh]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> What environmental threats are endangering the delicate Sundarbans ecosystem today?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) Dense stilt-root networks absorb the kinetic energy of storm surges and reduce wave heights</div>
+          <div>• <strong>Q2 उत्तर:</strong> Bengal / Royal Bengal</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> Rising sea levels from global warming submerge low-lying islands; saltwater intrusion poisons freshwater aquifers and agriculture, while frequent severe cyclones damage mangrove canopies and threaten tiger and human habitats.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 10 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #11</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 39</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> India and Nepal: Pilgrimages & Cultural Kinship
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 39):</div>
+        <p class="summary-body">Explores the special open-border relationship between India and Nepal, rooted in shared Hindu and Buddhist heritage (Pashupatinath, Janakpur, Lumbini, Muktinath).</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> The sacred site of Janakpur in Nepal is culturally revered in Indian tradition as the birthplace of:</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Goddess Sita</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Lord Krishna</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Mirabai</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Adi Shankaracharya</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> Lord Gautama Buddha was born in the sacred gardens of ______________, located in modern-day southern Nepal.</div>
+        <div class="hint-row">💡 <em>[Hint: Major international Buddhist pilgrimage center]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> Explain the unique feature of the India-Nepal border and how it affects social and commercial life in both countries.</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> A) Goddess Sita</div>
+          <div>• <strong>Q2 उत्तर:</strong> Lumbini</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> It is an open, friendly border established under the 1950 Treaty. Citizens do not require passports or visas to cross, enabling extensive cross-border trade, intermarriage ('Roti-Beti relationship'), and employment opportunities without bureaucratic hindrance.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 11 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #12</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 40</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> Bhutan: The Land of the Thunder Dragon (Drukyul)
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 40):</div>
+        <p class="summary-body">Introduces the Kingdom of Bhutan, known as Drukyul. Highlights its mountainous isolation, preservation of Tibetan-style Vajrayana Buddhism, and pristine environment.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> What is the indigenous name of Bhutan used by its own people, and what does it signify?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Siam (Land of Gold)</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Drukyul (Land of the Thunder Dragon)</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Suvarnabhumi (Golden Realm)</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Ceylon (Island of Gems)</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> Bhutan is constitutional monarchy located entirely in the eastern ______________ mountains.</div>
+        <div class="hint-row">💡 <em>[Hint: Highest mountain system in the world]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> How does Bhutan's mountainous geography influence its cultural traditions and modern developmental choices?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) Drukyul (Land of the Thunder Dragon)</div>
+          <div>• <strong>Q2 उत्तर:</strong> Himalayas / Himalayan</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> Steep valleys historically isolated communities, preserving authentic traditional architecture, dress (Gho and Kira), and Dzong fortresses. In modern times, it prioritizes eco-tourism with high daily fees to prevent environmental degradation.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 12 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #13</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 41</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> Guru Padmasambhava & Buddhist Heritage of Bhutan
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 41):</div>
+        <p class="summary-body">Examines the 8th-century sage Guru Rinpoche (Padmasambhava) who brought Tantric Vajrayana Buddhism from India to Bhutan, taming spirits and sanctifying sacred landscapes.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> Who is revered as the 'Second Buddha' in Bhutan for introducing Vajrayana Buddhism to the Himalayas?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Emperor Ashoka</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Guru Padmasambhava (Guru Rinpoche)</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Confucius</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Nagarjuna</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> The school of Buddhism that became the state religion of Bhutan is ______________ Buddhism.</div>
+        <div class="hint-row">💡 <em>[Hint: The Diamond or Thunderbolt vehicle]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> Why are fortress-monasteries known as 'Dzongs' central to the civic and religious administration of Bhutanese towns?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) Guru Padmasambhava (Guru Rinpoche)</div>
+          <div>• <strong>Q2 उत्तर:</strong> Vajrayana / Tantric</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> Dzongs are monumental stone fortresses that serve as dual headquarters: half of the complex houses the district monastic clergy, while the other half houses the civil administrative offices and judicial courts.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 13 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #14</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 42</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> Paro Taktsang (Tiger's Nest) & Environmental Stewardship
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 42):</div>
+        <p class="summary-body">Features the breathtaking cliff-side monastery Paro Taktsang hanging 900 meters above Paro valley, and Bhutan's constitutional mandate to keep 60% of land forested.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> What unique environmental distinction does Bhutan hold globally regarding its carbon emissions?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) World's highest per-capita polluter</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) World's first and only carbon-negative country (absorbs more CO2 than it emits)</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Has no trees or forests</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Relies 100% on coal burning</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> The famous cliff-clinging monastery in Bhutan situated at 3,120 meters altitude is called Paro ______________ (Tiger's Nest).</div>
+        <div class="hint-row">💡 <em>[Hint: Tiger's Lair]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> Explain the philosophy of 'Gross National Happiness' (GNH) and how it challenges conventional Western economic metrics like GDP.</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) World's first and only carbon-negative country (absorbs more CO2 than it emits)</div>
+          <div>• <strong>Q2 उत्तर:</strong> Taktsang / Taktshang</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> GNH posits that true progress occurs when material growth is balanced with emotional, spiritual, cultural, and ecological health. It prioritizes clean air, cultural preservation, and psychological happiness over endless commercial consumption.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 14 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #15</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 43</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> Myanmar: India's Gateway to Southeast Asia
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 43):</div>
+        <p class="summary-body">Analyzes Myanmar's strategic position as the physical bridge between South Asia and ASEAN. Highlights the Land Border Crossing Agreement and Kaladan Multi-Modal Project.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> Why is Myanmar considered the indispensable anchor of India's 'Act East' foreign policy?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) It is the only ASEAN nation sharing both a land and maritime boundary with India</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) It is in the Arctic Circle</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) It manufactures all world aircraft</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) It only trades with African nations</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> The infrastructure corridor connecting Kolkata port to Sittwe port in Myanmar by sea and then to Mizoram by river/road is the ______________ Multi-Modal Project.</div>
+        <div class="hint-row">💡 <em>[Hint: Named after the major river in Rakhine/Chin states]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> How does the Kaladan Multi-Modal Transit project revolutionize connectivity for India's landlocked North-Eastern states?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> A) It is the only ASEAN nation sharing both a land and maritime boundary with India</div>
+          <div>• <strong>Q2 उत्तर:</strong> Kaladan</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> Instead of routing heavy cargo through the congested Siliguri 'Chicken's Neck' Corridor over 1,800 km, goods can be shipped directly from Kolkata to Sittwe port and transported swiftly into Mizoram, cutting transit time and transport costs.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 15 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #16</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 44</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> Afghanistan: Landlocked Heritage & Gandhara Art
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 44):</div>
+        <p class="summary-body">Reviews Afghanistan's historic role as the crossroads of Asia. Mentions the ancient Mauryan presence under Ashoka, the flowering of Gandhara Greco-Buddhist art, and Rabindranath Tagore's classic story 'Kabuliwala'.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> The unique fusion of ancient Greek sculptural realism with Indian Buddhist spirituality that flourished in Afghanistan was called:</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Romanesque Art</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Gandhara Art</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Madhubani Art</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Warli Art</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> Rabindranath Tagore's touching short story depicting the heartwarming bond between an Afghan dry-fruit seller and a little girl in Kolkata is titled '______________'.</div>
+        <div class="hint-row">💡 <em>[Hint: Man from Kabul]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> Why has Afghanistan historically been described as the 'Heart of Asia' and the 'Crossroads of Civilizations'?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) Gandhara Art</div>
+          <div>• <strong>Q2 उत्तर:</strong> Kabuliwala</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> Afghanistan sits at the junction connecting Central Asia, the Indian subcontinent, the Middle East, and China. Major trade caravans, conquerors, religious philosophies, and art forms had to traverse its mountain passes (like Khyber and Bolan).</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 16 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #17</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 45</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> India and Afghanistan: Friendship Infrastructure & Aid
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 45):</div>
+        <p class="summary-body">Details India's major developmental contributions in Afghanistan: constructing the Afghan Parliament building, the Salma Dam (Afghan-India Friendship Dam), Zaranj-Delaram highway, and regular shipments of humanitarian wheat.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> Which major hydroelectric and irrigation dam in Herat province was built by India as a gift of friendship to the Afghan people?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Aswan Dam</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Salma Dam (Afghan-India Friendship Dam)</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Hoover Dam</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Three Gorges Dam</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> To bypass land transit obstacles, India utilizes the Iranian port of ______________ to deliver humanitarian aid to Afghanistan.</div>
+        <div class="hint-row">💡 <em>[Hint: Warm-water port on the Gulf of Oman]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> What humanitarian motivations guide India's development partnership and food assistance programs for the Afghan people?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) Salma Dam (Afghan-India Friendship Dam)</div>
+          <div>• <strong>Q2 उत्तर:</strong> Chabahar / Chabahar Port</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> India's policy focuses strictly on unconditional people-centric welfare: providing hundreds of thousands of tons of wheat during famines, childhood polio vaccines, cancer hospital facilities, and university scholarships to foster Afghan youth empowerment.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 17 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #18</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 46</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> Sri Lanka: Emperor Ashoka's Mission of Dhamma
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 46):</div>
+        <p class="summary-body">Chronicles the spiritual arrival of Buddhism in Sri Lanka in the 3rd century BCE: King Devanampiya Tissa receiving Ashoka's son Mahendra and daughter Sanghamitra carrying a branch of the sacred Bodhi Tree.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> What living sacred treasure brought by Princess Sanghamitra from Bodh Gaya is still worshiped at Anuradhapura in Sri Lanka?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) A gold statue</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) A branch of the original Bodhi Tree (Jaya Sri Maha Bodhi)</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) A royal chariot</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Ancient silver coins</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> Emperor Ashoka sent his royal son ______________ and daughter Sanghamitra as emissaries of peace to Sri Lanka.</div>
+        <div class="hint-row">💡 <em>[Hint: Buddhist monk prince]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> Explain how Buddhism became the cultural and spiritual foundation of Sri Lankan society.</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) A branch of the original Bodhi Tree (Jaya Sri Maha Bodhi)</div>
+          <div>• <strong>Q2 उत्तर:</strong> Mahendra / Mahinda</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> King Tissa converted after hearing Prince Mahendra's sermons at Mihintale. The royal court, monks, and laypeople built magnificent stupas (Dagobas), established monastic universities, and preserved the Theravada Pali Canon.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 18 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #19</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 47</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> The Maldives: A Nation of Atolls & Coral Islets
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 47):</div>
+        <p class="summary-body">Introduces the archipelago nation of Maldives located southwest of India in the Arabian Sea: 1,192 coral islets grouped into 26 natural atolls.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> What geological structure makes up the island foundations of the Republic of Maldives?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Volcanic granite peaks</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Ring-shaped coral reef atolls built over submerged ocean ridges</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Glacial ice sheets</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Dense sandstone cliffs</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> The capital and most densely populated island city of the Maldives is ______________.</div>
+        <div class="hint-row">💡 <em>[Hint: Urban island capital]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> How does the geographic isolation and fragile coral marine ecology shape economic livelihoods in the Maldives?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) Ring-shaped coral reef atolls built over submerged ocean ridges</div>
+          <div>• <strong>Q2 उत्तर:</strong> Malé / Male</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> With virtually zero mineral deposits and limited arable land, the economy relies almost entirely on world-class luxury eco-tourism and sustainable pole-and-line tuna fishing, both of which depend on preserving clean oceans and living coral reefs.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 19 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #20</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 48</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> Historical Ties: Buddhism to Islam in Maldives
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 48):</div>
+        <p class="summary-body">Traces the civilizational evolution of Maldives: early Buddhist heritage evident in archaeological mounds (Havittas), Cowrie shell currency trade with India, and peaceful conversion to Islam in 1153 CE.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> What natural marine product harvested in the Maldives served as recognized international currency across ancient India, China, and Africa?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Coral stones</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Cowrie shells (Kauri)</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Dried sea sponges</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Shark teeth</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> Archaeological ruins of Buddhist stupas found in southern Maldivian atolls are locally called ______________.</div>
+        <div class="hint-row">💡 <em>[Hint: Ancient stone mound relics]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> How do shared linguistic roots connect the Maldivian language (Dhivehi) with Indo-Aryan languages of the subcontinent?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) Cowrie shells (Kauri)</div>
+          <div>• <strong>Q2 उत्तर:</strong> Havittas / Hawittas</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> Dhivehi is closely related to ancient Maharashtri Prakrit and Elu (old Sinhala). It shares grammatical structure, vocabulary, and phonetic roots with Sanskrit and north-western Indian languages, proving centuries of migration and trade.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 20 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #21</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 49</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> Maldives: Sea-Level Rise & Indian First Responder Aid
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 49):</div>
+        <p class="summary-body">Analyzes the catastrophic threat of global warming to low-lying islands (80% less than 1m above sea level) and India's role as first security responder (Operation Neer, Operation Sanjeevani).</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> Why is global climate change an immediate existential crisis for the Republic of Maldives?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Glaciers will cover the beaches</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Over 80% of its land area lies under 1 meter above sea level, risking total submersion from rising oceans</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) It will run out of solar energy</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) The ocean will dry up</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> When a major fire disabled Malé's desalination plant in 2014, the Indian Navy delivered fresh drinking water within hours under Operation ______________.</div>
+        <div class="hint-row">💡 <em>[Hint: Sanskrit/Hindi word for pure water]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> What role does India's 'Neighbourhood First' policy play during natural disasters and humanitarian crises in island nations?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) Over 80% of its land area lies under 1 meter above sea level, risking total submersion from rising oceans</div>
+          <div>• <strong>Q2 उत्तर:</strong> Neer</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> India acts as the fastest, most reliable first responder: deploying naval aircraft and hospital ships with potable water, disaster rescue teams (NDRF), emergency food, vaccines, and coastal radar surveillance to guarantee humanitarian safety.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 21 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #22</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 50</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> Southeast Asia Overview: Maritime Silk Connections
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 50):</div>
+        <p class="summary-body">Maps India's maritime horizons eastward towards Thailand, Malaysia, Singapore, and Indonesia across the Bay of Bengal and Andaman Sea.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> Which narrow shipping strait separates the Malay Peninsula from Sumatra and carries roughly a quarter of world maritime trade?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Strait of Gibraltar</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Strait of Malacca</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Bering Strait</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Cook Strait</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> Ancient Indian literature referred to Southeast Asia as 'Suvarnabhumi' or 'Suvarnadvipa', meaning the 'Land of ______________'.</div>
+        <div class="hint-row">💡 <em>[Hint: Precious yellow metal]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> Why was the Bay of Bengal historically described as a 'cultural lake' uniting India and Southeast Asia?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) Strait of Malacca</div>
+          <div>• <strong>Q2 उत्तर:</strong> Gold / Golden Land</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> Sailors, scholars, merchants, and artists crossed the Bay of Bengal with regular seasonal monsoons, carrying shared religious philosophies (Hinduism, Buddhism), legal codes, Sanskrit epics, and architectural styles across both shores.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 22 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #23</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 51</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> Thailand: Ramakien & Sanskrit Royal Traditions
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 51):</div>
+        <p class="summary-body">Explores the deep Indian civilizational footprint in Thailand: the national epic 'Ramakien' (the Glory of Rama), royal court coronation ceremonies conducted by Brahmins, and towns named Ayutthaya (Ayodhya).</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> Thailand's national epic, celebrated in grand temple murals and masked Khon dances, is named:</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Odyssey</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Ramakien</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Gilgamesh</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Aeneid</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> The ancient royal capital of Thailand founded in 1350 CE is named ______________, directly derived from Ayodhya.</div>
+        <div class="hint-row">💡 <em>[Hint: City unconquerable in war]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> Provide examples showing how Sanskrit words and Hindu symbols continue to grace modern public life in Thailand.</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) Ramakien</div>
+          <div>• <strong>Q2 उत्तर:</strong> Ayutthaya / Phra Nakhon Si Ayutthaya</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> The kings of Thailand bear the title 'Rama' (the current monarch is Rama X); Bangkok's official international airport is named Suvarnabhumi, and the mythical mount of Vishnu, Garuda, serves as the national emblem of Thailand.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 23 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #24</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 52</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> The Malay Peninsula: Ancient Ports & Indian Diaspora
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 52):</div>
+        <p class="summary-body">Reviews maritime kingdoms of the Malay Peninsula (Kedah, Srivijaya, Melaka), Sanskrit stone inscriptions, and the history of Indian diaspora workers building railways and rubber plantations.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> What ancient kingdom centered on Sumatra and the Malay peninsula controlled maritime trade between India and China for centuries?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Srivijaya Empire</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Ottoman Empire</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Aztec Empire</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Byzantine Empire</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> The famous Hindu cave shrine near Kuala Lumpur, Malaysia dedicated to Lord Murugan is located at ______________ Caves.</div>
+        <div class="hint-row">💡 <em>[Hint: Limestone hill with towering golden statue]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> How did the 19th and early 20th century Indian migration to the Malay Peninsula contribute to modern Malaysian society?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> A) Srivijaya Empire</div>
+          <div>• <strong>Q2 उत्तर:</strong> Batu / Batu Caves</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> Indian immigrants built modern infrastructure (railroads, ports), worked on rubber and palm oil plantations, and introduced diverse food, languages (Tamil), festivals (Thaipusam, Deepavali), and professions, forming nearly 7% of Malaysia's population today.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 24 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #25</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 53</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> Singapore: Modern Lion City & Multicultural Gateway
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 53):</div>
+        <p class="summary-body">Examines Singapore's legendary founding by Sang Nila Utama (Singapura = City of the Lion in Sanskrit), its leap to premier global shipping and financial hub, and strict civic governance.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> The name 'Singapore' is historically derived from two Sanskrit words: 'Simha' and 'Pura', which translate to:</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) City of Gold</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) City of the Lion</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Island of Flowers</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Port of Pearls</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> The term used for pedestrians illegally or carelessly crossing roads without using designated zebra crossings is called ______________.</div>
+        <div class="hint-row">💡 <em>[Hint: Traffic violation punishable by fine]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> How does Singapore balance strict civic laws (like jaywalking and cleanliness fines) with extraordinary economic prosperity?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) City of the Lion</div>
+          <div>• <strong>Q2 उत्तर:</strong> jaywalking</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> Strict enforcement of rule-of-law creates an ultra-safe, spotless, and highly organized urban environment that attracts multinational corporations, world trade, and international tourism, ensuring immense efficiency and public discipline.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 25 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #26</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 54</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> Singapore: Tamil Official Language & Cultural Harmony
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 54):</div>
+        <p class="summary-body">Celebrates Singapore's rich multicultural matrix: ethnic harmony between Chinese, Malay, and Indian communities; Tamil recognized as one of 4 official constitutional languages.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> Which Indian language holds the official status of a national language alongside English, Malay, and Mandarin in Singapore?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Bengali</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Tamil</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Punjabi</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Gujarati</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> Ethnic Indians constitute approximately ______________ percent of Singapore's resident population.</div>
+        <div class="hint-row">💡 <em>[Hint: Between 7% and 10%]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> Why is the preservation of multilingualism in Singapore a benchmark for multicultural societies worldwide?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) Tamil</div>
+          <div>• <strong>Q2 उत्तर:</strong> 9 / 9%</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> By according equal constitutional status to Tamil alongside English, Mandarin, and Malay, Singapore guarantees inclusive representation, preserves community cultural pride, and prevents racial disenfranchisement.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 26 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #27</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 55</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> Indonesia: The Grand Island Archipelago
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 55):</div>
+        <p class="summary-body">Surveys Indonesia, the world's largest island nation (17,000+ islands). Traces historical Hindu-Buddhist kingdoms (Mataram, Majapahit), and architectural wonders of Borobudur and Prambanan.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> What is the largest Buddhist temple monument in the world, built in central Java, Indonesia during the 8th-9th century?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Angkor Wat</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Borobudur</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Shwedagon Pagoda</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Wat Arun</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> The largest Hindu temple complex in Indonesia dedicated to the Trimurti (Brahma, Vishnu, Shiva) is ______________ in Java.</div>
+        <div class="hint-row">💡 <em>[Hint: UNESCO World Heritage Hindu temple]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> Describe how Indonesian national identity proudly weaves ancient Indian epics into its contemporary culture.</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) Borobudur</div>
+          <div>• <strong>Q2 उत्तर:</strong> Prambanan</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> Indonesia's national coat of arms is the sacred bird Garuda; its premier national airline is Garuda Indonesia; and the shadow-puppet theater (Wayang Kulit) depicting the Mahabharata and Ramayana is cherished by citizens of all faiths.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 27 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #28</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 56</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> The Pacific Ring of Fire: Volcanic & Tsunami Resilience
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 56):</div>
+        <p class="summary-body">Investigates the geological volatility of Indonesia: located along the Pacific Ring of Fire where tectonic plates collide, creating hundreds of active volcanoes, frequent earthquakes, and tsunami risks.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> Why is Indonesia subject to some of the world's most frequent volcanic eruptions and earthquakes?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Due to heavy monsoon rain</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Because it is situated directly on the Pacific 'Ring of Fire' where tectonic plates subduct</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Because the islands are made of ice</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Due to high ocean waves</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> The cataclysmic ocean wave generated by undersea earthquakes or volcanic collapses is known in Japanese and worldwide as a ______________.</div>
+        <div class="hint-row">💡 <em>[Hint: Harbor wave]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> What measures have Indian Ocean nations implemented since the devastating 2004 tsunami to protect coastal communities?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) Because it is situated directly on the Pacific 'Ring of Fire' where tectonic plates subduct</div>
+          <div>• <strong>Q2 उत्तर:</strong> tsunami</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> Countries established the Indian Ocean Tsunami Warning and Mitigation System (IOTWMS) featuring deep-ocean tsunami buoys (BART), seismic monitoring stations, coastal sirens, and automated community evacuation drills.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 28 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #29</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 57</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> The Persian Gulf & Arabian Sea: Westward Maritime Horizons
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 57):</div>
+        <p class="summary-body">Shifts to India's western maritime neighbourhood across the Arabian Sea: ancient maritime relations with Oman, the UAE, Kuwait, Bahrain, and the Persian Gulf dating back to the Bronze Age.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> What ancient Mesopotamian cuneiform tablets name the Indus Valley civilization as 'Meluhha' and Oman as:</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Magan</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Dilmun</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Atlantis</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Elam</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> Ancient Indus Valley merchants sailed across the Arabian Sea in sturdy wooden ships known traditionally as ______________.</div>
+        <div class="hint-row">💡 <em>[Hint: Lateen-rigged Arabian/Indian trading vessel]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> Why has the Arabian Sea historically been a bridge of peace and trade rather than a barrier between India and West Asia?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> A) Magan</div>
+          <div>• <strong>Q2 उत्तर:</strong> Dhows / Dhow</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> Predictable monsoon winds allowed fast round-trip seasonal voyages. Merchants traded textiles, pepper, pearls, and frankincense without military navies disrupting peaceful commercial exchange.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 29 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #30</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 58</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> Oman: The Land of Copper & Frankincense
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 58):</div>
+        <p class="summary-body">Examines Oman's ancient trade role: rich copper ore mines in the Hajar mountains (ingots matching Harappan metallurgy), and the incense tree resin Frankincense traded worldwide for incense and medicine.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> What valuable aromatic tree resin harvested in the Dhofar mountains of Oman was considered as precious as gold in the ancient world?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Rubber</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Frankincense (Luban)</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Maple syrup</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Pine tar</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> Archaeologists have verified that ancient 5,000-year-old copper ingots found at Harappan sites matched the metallurgical signature of mines in ______________.</div>
+        <div class="hint-row">💡 <em>[Hint: Sultanate on the Arabian Peninsula]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> How does the traditional maritime shipbuilding heritage of Sur in Oman illustrate centuries-old cultural ties with Indian shipbuilders?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) Frankincense (Luban)</div>
+          <div>• <strong>Q2 उत्तर:</strong> Oman / Magan</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> Shipwrights in Sur crafted deep-sea Dhows using teak timber imported directly from the forests of Kerala, India, using coconut-coir stitched joints and design techniques shared across Indian Ocean shipyards.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 30 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #31</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 59</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> Oman: India's Strategic Maritime Defence Partner
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 59):</div>
+        <p class="summary-body">Explores modern Indo-Omani relations: Oman is India's oldest and closest defence partner in the Gulf; joint naval exercises (Naseem Al Bahr), and strategic access to the Port of Duqm for Indian naval logistics.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> Which deep-water port in Oman grants logistics and maintenance access to the Indian Navy to support anti-piracy patrols in the western Indian Ocean?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Port of Duqm</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Port of Rotterdam</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Port of Singapore</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Port of Shanghai</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> The bilateral naval combat exercise conducted regularly between the Indian Navy and Royal Navy of Oman is named 'Naseem Al ______________'.</div>
+        <div class="hint-row">💡 <em>[Hint: Arabic for 'Sea Breeze']</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> Why is peace and security in the Strait of Hormuz and Arabian Sea vital for India's national energy security?</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> A) Port of Duqm</div>
+          <div>• <strong>Q2 उत्तर:</strong> Bahr</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> Over 60% of India's crude oil imports and large shipments of liquefied natural gas (LNG) pass through the Strait of Hormuz. Any military conflict or piracy threatens immediate blackouts and fuel price shocks across India.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 31 of 32</span>
+      </div>
+    </div>
+    
+    <div class="laser-page">
+      <!-- HEADER -->
+      <div class="laser-header">
+        <div class="brand-row">
+          <div class="brand-name">NEXTSEM NCERT STUDYGUIDE • LASER PRINT EDITION</div>
+          <div class="ws-no-box">WORKSHEET #32</div>
+        </div>
+        <div class="title-row">Class 7 Social Science (Part-2) • Chapter 2: India and Her Neighbours</div>
+        <div class="student-meta-row">
+          <div><strong>विद्यार्थी का नाम (Name):</strong> ___________________________</div>
+          <div><strong>अनुक्रमांक (Roll No):</strong> _______</div>
+          <div><strong>दिनांक (Date):</strong> ____________</div>
+          <div><strong>पाठ्यपुस्तक पृष्ठ:</strong> 60</div>
+        </div>
+      </div>
+
+      <!-- TOPIC BAR -->
+      <div class="topic-row">
+        <strong>विषय (TOPIC):</strong> Chapter Exercises, SAGAR Doctrine & Future Outlook
+      </div>
+
+      <!-- SUMMARY (Clean border, white background) -->
+      <div class="laser-card summary-card">
+        <div class="card-head">📌 मुख्य सार एवं संकल्पना (Core Concepts on Page 60):</div>
+        <p class="summary-body">Synthesizes the chapter's core themes: India's doctrine of SAGAR (Security And Growth for All in the Region), distinguishing land vs. maritime borders, and evaluating cross-border student collaborations.</p>
+      </div>
+
+      <!-- SECTION A: MCQ -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग क: सही विकल्प चुनें (Section A: Multiple Choice Question)</span>
+          <span>[अंक: 2]</span>
+        </div>
+        <div class="q-title"><strong>Q1.</strong> What does the diplomatic acronym 'SAGAR', championed by India for the Indian Ocean region, stand for?</div>
+        <div class="options-grid">
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">A) Solar And Green Agriculture Revolution</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">B) Security And Growth for All in the Region</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">C) Strategic Arms Guarding Arabian Routes</span>
+            </div>
+          
+            <div class="opt-cell">
+              <span class="laser-checkbox"></span>
+              <span class="opt-name">D) Satellite Alert Grid Across Radar</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- SECTION B: FILL IN THE BLANK -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ख: रिक्त स्थान पूर्ति (Section B: Fill in the Blank - Active Recall)</span>
+          <span>[अंक: 3]</span>
+        </div>
+        <div class="q-title"><strong>Q2.</strong> The timeless Indian philosophical ethos of 'Vasudhaiva Kutumbakam' proclaims that 'The Whole World is One ______________'.</div>
+        <div class="hint-row">💡 <em>[Hint: Deep civilizational message of universal unity]</em></div>
+        <div class="ans-write-row">
+          <strong>उत्तर (Answer):</strong> ____________________________________________________________________
+        </div>
+      </div>
+
+      <!-- SECTION C: CRITICAL THINKING / DESCRIPTIVE -->
+      <div class="laser-card">
+        <div class="card-head head-black">
+          <span>भाग ग: विश्लेषणात्मक प्रश्न (Section C: Critical Inquiry &amp; Descriptive Question)</span>
+          <span>[अंक: 5]</span>
+        </div>
+        <div class="q-title"><strong>Q3.</strong> As a student of Class 7, write a reflective paragraph on why learning about our neighbours' geography, history, and culture helps build a peaceful world.</div>
+        <div class="sub-hint">उत्तर लेखन के लिए स्थान (Write your response in 2–4 sentences):</div>
+        <div class="ruling-lines">
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <!-- TEACHER EVALUATION & MODEL KEY -->
+      <div class="eval-box">
+        <div class="eval-keys">
+          <div class="eval-title">शिक्षक मूल्यांकन एवं आदर्श उत्तर कुंजी (Teacher Key):</div>
+          <div>• <strong>Q1 उत्तर:</strong> B) Security And Growth for All in the Region</div>
+          <div>• <strong>Q2 उत्तर:</strong> Family / Universal Family</div>
+          <div>• <strong>Q3 मुख्य बिंदु:</strong> Understanding our neighbours breaks down stereotypes and prejudices. When we recognize that children across our borders cherish similar stories, festivals, food, and environmental aspirations, we learn to resolve differences through mutual empathy and collaboration rather than conflict.</div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">अंक (SCORE)</div>
+          <div class="grade-score">____ / 10</div>
+          <div class="teacher-sign">हस्ताक्षर: _________</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="laser-footer">
+        <span>NCERT Grade 7 Social Science • Printable Laser Edition (B&amp;W Optimized)</span>
+        <span>Page 32 of 32</span>
+      </div>
+    </div>
+    
+</body>
+</html>

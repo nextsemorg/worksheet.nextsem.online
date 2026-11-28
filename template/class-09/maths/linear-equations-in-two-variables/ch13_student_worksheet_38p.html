@@ -1,0 +1,3753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Class 9 Maths Ch 13 - Student Workbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Noto+Sans+Devanagari:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    text-rendering: geometricPrecision !important;
+    -webkit-font-smoothing: antialiased !important;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    font-family: 'Nunito', 'Noto Sans Devanagari', -apple-system, sans-serif;
+    color: #000000;
+  }
+  .sheet-page {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto;
+    padding: 8mm 12mm 6mm 12mm;
+    background: #ffffff;
+    page-break-after: always;
+    page-break-inside: avoid;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 2px solid #000000;
+  }
+
+  /* HP LaserJet 1005 High Density Monochrome Rules */
+  @media print {
+    body {
+      color: #000000 !important;
+      background: #ffffff !important;
+    }
+    .sheet-page {
+      border: 2px solid #000000 !important;
+    }
+    .topic-banner, .concept-box, .q-hint {
+      background: #ffffff !important;
+      border: 1.5px solid #000000 !important;
+      color: #000000 !important;
+    }
+    .work-line {
+      border-bottom: 1.5px solid #000000 !important;
+    }
+    .teacher-solution {
+      background: #ffffff !important;
+      border: 2px solid #000000 !important;
+      color: #000000 !important;
+    }
+    .sol-tag, .sol-text {
+      color: #000000 !important;
+    }
+  }
+
+  /* HEADER */
+  .sheet-header {
+    border: 2.5px solid #000000;
+    padding: 5px 8px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    background: #ffffff;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #000000;
+    padding-bottom: 3px;
+  }
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .brand-text-block {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .brand {
+    font-size: 9.2pt;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    color: #000000;
+  }
+  .author-tag {
+    font-size: 7.5pt;
+    font-weight: 800;
+    color: #000000;
+  }
+  .badge {
+    border: 2px solid #000000;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 8.2pt;
+    font-weight: 900;
+    color: #000000;
+    background: #ffffff;
+  }
+  .badge-teacher {
+    background: #000000;
+    color: #ffffff;
+  }
+  .title-row {
+    font-size: 11pt;
+    font-weight: 900;
+    text-align: center;
+    margin: 3px 0;
+    color: #000000;
+    letter-spacing: -0.2px;
+  }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8pt;
+    font-weight: 800;
+    color: #000000;
+    border-top: 1.5px solid #000000;
+    padding-top: 3px;
+  }
+
+  /* TOPIC & CONCEPT */
+  .topic-banner {
+    border: 2px solid #000000;
+    background: #f0f0f0;
+    padding: 4px 8px;
+    font-size: 8.8pt;
+    font-weight: 800;
+    color: #000000;
+    border-radius: 3px;
+    margin-bottom: 3px;
+  }
+  .concept-box {
+    border: 1.5px solid #000000;
+    background: #fafafa;
+    padding: 4px 8px;
+    font-size: 8.2pt;
+    font-weight: 700;
+    color: #000000;
+    border-radius: 3px;
+    margin-bottom: 4px;
+    line-height: 1.32;
+  }
+
+  /* QUESTIONS */
+  .questions-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-grow: 1;
+  }
+  .q-card {
+    border: 2px solid #000000;
+    border-radius: 4px;
+    padding: 6px 8px;
+    background: #ffffff;
+  }
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.4pt;
+    font-weight: 900;
+    color: #000000;
+    border-bottom: 1.5px solid #000000;
+    padding-bottom: 2px;
+    margin-bottom: 3px;
+  }
+  .q-text {
+    font-size: 9pt;
+    font-weight: 800;
+    line-height: 1.35;
+    margin-bottom: 3px;
+    color: #000000;
+  }
+  .q-hint {
+    font-size: 7.8pt;
+    font-weight: 700;
+    color: #000000;
+    background: #f5f5f5;
+    padding: 3px 6px;
+    border-left: 3.5px solid #000000;
+    border-top: 1px solid #000000;
+    border-right: 1px solid #000000;
+    border-bottom: 1px solid #000000;
+    margin-bottom: 3px;
+  }
+  .work-area {
+    margin-top: 3px;
+  }
+  .work-prompt {
+    font-size: 7.2pt;
+    color: #000000;
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+  .work-line {
+    width: 100%;
+    height: 16px;
+    border-bottom: 1.5px dashed #000000;
+  }
+
+  /* TEACHER SOLUTION */
+  .teacher-solution {
+    background: #ffffff;
+    border: 2px solid #000000;
+    border-radius: 3px;
+    padding: 5px 7px;
+    margin-top: 3px;
+  }
+  .sol-tag {
+    font-size: 7.8pt;
+    font-weight: 900;
+    color: #000000;
+    border-bottom: 1.5px solid #000000;
+    padding-bottom: 2px;
+    margin-bottom: 2px;
+  }
+  .sol-text {
+    font-size: 8.4pt;
+    font-weight: 700;
+    color: #000000;
+    line-height: 1.32;
+  }
+
+  /* FOOTER WITH LOGO */
+  .sheet-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 7pt;
+    border-top: 1.5px solid #000000;
+    padding-top: 3px;
+    margin-top: 3px;
+  }
+  .footer-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .footer-left svg {
+    width: 18px;
+    height: 18px;
+  }
+  .footer-right {
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 1 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 85</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> 13.1 Linear Equations in Two Variables (Introduction)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 85):</strong> Need for two variables; Word problems to linear equations (e.g., cricket match scores, perimeter).
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Recall)</span>
+            <span class="q-marks">[5 Marks]</span>
+          </div>
+          <div class="q-text">The total cost of a notebook and 2 pens is ₹85. Express this situation as a linear equation in two variables x and y.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Assign unknowns x and y; translate given real-world conditions into two simultaneous linear equations.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Conceptual)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Why is the equation 2x² + 3y = 7 NOT a linear equation in two variables?</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q3 (Application)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">In an ODI match, two batsmen together scored 214 runs. Frame the linear equation and state two possible integer solutions.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #1 (Textbook P. 85) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 2 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 86</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> 13.1.1 Standard Form of Linear Equations in Two Variables
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 86):</strong> Standard form ax + by + c = 0 where a, b, c are real numbers and a, b are not both zero (a² + b² ≠ 0).
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Example 1 Parallel)</span>
+            <span class="q-marks">[2 Marks]</span>
+          </div>
+          <div class="q-text">Write the following equations in standard form ax + by + c = 0 and identify the coefficients a, b, and c:<br/>(i) 3x = 5y – 8<br/>(ii) x/4 – y/3 = 1<br/>(iii) √5 x – 7 = 2y<br/>(iv) 4y = 9</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Compare standard coefficients or test ordered pair by direct substitution.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Condition Check)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">State the mathematical condition ensuring that ax + by + c = 0 remains an equation in two variables.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #2 (Textbook P. 86) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 3 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 87</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Exercise Set 13.1 (Formulation & Standard Form)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 87):</strong> Expressing 1-variable lines in 2-variable form; Converting verbal statements to standard equations.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Exercise 13.1 Q1 Replica)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Write a linear equation in two variables where a = –4, b = 7 and c = –12.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Exercise 13.1 Q3 Replica)</span>
+            <span class="q-marks">[5 Marks]</span>
+          </div>
+          <div class="q-text">The cost of a table is ₹500 more than thrice the cost of a chair. Write a linear equation in two variables in standard form to represent this statement.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Assign unknowns x and y; translate given real-world conditions into two simultaneous linear equations.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q3 (Exercise 13.1 Q4 Replica)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Express the one-variable equation 5x = 15 as a linear equation in two variables x and y in standard form.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #3 (Textbook P. 87) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 4 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 88</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> 13.2 Solution of a Linear Equation in Two Variables
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 88):</strong> An ordered pair (x, y) satisfying the equation; A linear equation in two variables has infinitely many solutions.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Concept Check)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">How many solutions does the linear equation 3x + 4y = 24 have? Explain why.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Finding Solutions)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Find four different solutions for the equation 2x + y = 10.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #4 (Textbook P. 88) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 5 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 89</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Graphical Representation of Solutions (Plotting on Cartesian Plane)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 89):</strong> Solutions form a straight line; Plotting points A, B, C and connecting them.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Example 2 Replica)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Find three solutions for x – 2y = 4, prepare a table of values, and check if all three points lie on a single straight line.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Verification)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Does the point (–2, –3) lie on the line 2x – y = –1? Justify by substitution.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #5 (Textbook P. 89) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 6 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 90</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Tabular & Geometric Connection (Linearity Property)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 90):</strong> Every point on the line is a solution, and every solution is a point on the line.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Intercept Form Drill)</span>
+            <span class="q-marks">[2 Marks]</span>
+          </div>
+          <div class="q-text">Find the coordinates of the points where the graph of the equation 3x + 2y = 12 intersects:<br/>(i) The x-axis<br/>(ii) The y-axis</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Compare standard coefficients or test ordered pair by direct substitution.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Geometric Interpretation)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Calculate the area of the triangle formed by the line 3x + 2y = 12 with the coordinate axes.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #6 (Textbook P. 90) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 7 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 91</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Straight Line Construction (2-Point Sufficiency)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 91):</strong> Euclid's postulate: Exactly one line passes through two distinct points. A third point serves as a check.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Graphing Practice)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">To draw the graph of 4x – 3y = 12, what are the two easiest points to calculate and plot? Find them.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Collinearity Check)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">A student plots (3, 0), (0, –4), and (6, 4) for 4x – 3y = 12. Check if (6, 4) is correct.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #7 (Textbook P. 91) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 8 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 92</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Example 4: Determining Unknown Coefficients (Parameter k)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 92):</strong> Using a given solution (x₁, y₁) to find unknown parameter k or determine equation of lines through a point.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Example 4 Replica)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">If the point (3, –2) lies on the graph of the equation 5x + ky = 7, find the value of k.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Lines Through a Point)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Give equations of two lines passing through the point (2, 14). How many more such lines are there, and why?</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #8 (Textbook P. 92) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 9 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 93</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Exercise Set 13.2 (Solutions & Graphing)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 93):</strong> Verifying ordered pairs, finding k, identifying quadrant points on a line.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Exercise 13.2 Q1 Replica)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Verify whether (5, 2) and (1, –4) are solutions of the equation 3x – 2y = 11.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Exercise 13.2 Q3 Replica)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Find the value of 'a' if the point (2a – 1, a) lies on the line 3x – 4y + 5 = 0.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #9 (Textbook P. 93) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 10 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 94</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Exercise Set 13.2 Continued (True/False & Real-world Word Problems)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 94):</strong> Taxi fare model (Fixed charge + variable charge); Total cost equations.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Taxi Fare Word Problem Replica)</span>
+            <span class="q-marks">[5 Marks]</span>
+          </div>
+          <div class="q-text">In a city, an auto rickshaw charges ₹25 for the first kilometre and ₹12 per km for subsequent distance. If total distance travelled is x km and total fare is ₹y, write a linear equation and find the fare for 10 km.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Assign unknowns x and y; translate given real-world conditions into two simultaneous linear equations.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Conceptual True/False)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">State True or False with justification:<br/>(a) The graph of x = 0 is the x-axis.<br/>(b) Every point on the line y = mx has its coordinates in equal proportion.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #10 (Textbook P. 94) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 11 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 95</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> 13.3 Slope of a Line (Concept & Intuition)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 95):</strong> Slope = Rise / Run; Positive slope (uphill) vs. Negative slope (downhill).
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Slope Intuition)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Define slope in terms of 'Rise' and 'Run'. If a staircase rises 6 meters over a horizontal distance of 8 meters, calculate its slope.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Use slope formula m = (y2 - y1) / (x2 - x1) or rearrange into y = mx + c.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Sign of Slope)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Explain why a line leaning towards the right (slanted upwards from left to right) has a positive slope.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Use slope formula m = (y2 - y1) / (x2 - x1) or rearrange into y = mx + c.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #11 (Textbook P. 95) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 12 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 96</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Slope Formula: m = (y₂ – y₁) / (x₂ – x₁)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 96):</strong> Calculating slope from any two coordinates (x₁, y₁) and (x₂, y₂). Slope is independent of the pair of points chosen.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Slope Formula Drill)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Find the slope of the line passing through points P(2, 5) and Q(6, 13).</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Use slope formula m = (y2 - y1) / (x2 - x1) or rearrange into y = mx + c.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Negative Slope)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Find the slope of the line passing through A(–3, 8) and B(5, –4).</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Use slope formula m = (y2 - y1) / (x2 - x1) or rearrange into y = mx + c.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #12 (Textbook P. 96) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 13 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 97</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Example 5 & Example 6: Collinearity via Slope
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 97):</strong> Three points A, B, C are collinear if and only if slope of AB = slope of BC.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Example 5 Replica)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Using slope method, determine whether points A(–2, –1), B(1, 1), and C(4, 3) are collinear.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Use slope formula m = (y2 - y1) / (x2 - x1) or rearrange into y = mx + c.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Example 6 Replica)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">If points P(1, 2), Q(3, p), and R(5, 10) lie on the same straight line, find the value of p.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #13 (Textbook P. 97) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 14 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 98</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> 13.4 Slope-Intercept Form: y = mx + c
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 98):</strong> m = slope, c = y-intercept (the point (0, c) where the line crosses the y-axis).
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Conversion Drill)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Express the linear equation 4x – 2y + 7 = 0 in slope-intercept form y = mx + c. Identify its slope m and y-intercept c.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Use slope formula m = (y2 - y1) / (x2 - x1) or rearrange into y = mx + c.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Instant Line Equation)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Find the equation of a line with slope m = –3/4 and passing through the y-intercept (0, 5).</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Use slope formula m = (y2 - y1) / (x2 - x1) or rearrange into y = mx + c.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #14 (Textbook P. 98) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 15 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 99</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Understanding 'm' as the Rate of Change
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 99):</strong> When x increases by 1, y changes by m units. Physical and practical meaning of slope.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Rate of Change)</span>
+            <span class="q-marks">[5 Marks]</span>
+          </div>
+          <div class="q-text">In the equation C = 50 + 20t, representing total car rental cost C for t hours, identify the slope and explain its real-life meaning.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Assign unknowns x and y; translate given real-world conditions into two simultaneous linear equations.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Unit Change)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">For the line y = 3.5x – 2, if x increases by 4 units, what is the corresponding change in y?</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #15 (Textbook P. 99) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 16 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 100</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Lines Parallel to Axes (Horizontal & Vertical Lines)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 100):</strong> Lines parallel to x-axis: y = k (slope = 0). Lines parallel to y-axis: x = k (slope is undefined).
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Axes Parallel Equations)</span>
+            <span class="q-marks">[2 Marks]</span>
+          </div>
+          <div class="q-text">Write the equation of a line:<br/>(i) Parallel to x-axis and 4 units below it<br/>(ii) Parallel to y-axis and passing through (–7, 3)</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Compare standard coefficients or test ordered pair by direct substitution.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Slope Evaluation)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">What is the slope of:<br/>(a) The x-axis?<br/>(b) The y-axis?<br/>(c) The line y = 8?</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Use slope formula m = (y2 - y1) / (x2 - x1) or rearrange into y = mx + c.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #16 (Textbook P. 100) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 17 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 101</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Lines Passing Through the Origin: y = mx
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 101):</strong> When c = 0, line passes through (0, 0). Directly proportional relationships.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Origin Lines)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Which of the following lines pass through the origin (0, 0)?<br/>(a) 2x + 3y = 0<br/>(b) 3x – y = 5<br/>(c) y = –4x</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Angle Bisector Line)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Find the slope and equation of the line that bisects the first and third quadrants.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Use slope formula m = (y2 - y1) / (x2 - x1) or rearrange into y = mx + c.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #17 (Textbook P. 101) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 18 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 102</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Exercise Set 13.3 (Slope & Slope-Intercept Calculations)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 102):</strong> Finding slope from graphs, calculating ramps, identifying parallel lines.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Exercise 13.3 Q1 Replica)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Find the slope of a line passing through (–1, 3) and (2, –6).</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Use slope formula m = (y2 - y1) / (x2 - x1) or rearrange into y = mx + c.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Exercise 13.3 Q2 Replica)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Find the slope and y-intercept of the line 5x + 3y = 15.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Use slope formula m = (y2 - y1) / (x2 - x1) or rearrange into y = mx + c.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #18 (Textbook P. 102) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 19 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 103</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Exercise Set 13.3 Continued (Real-world Wheelchair Ramp & Slope Engineering)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 103):</strong> Accessibility ramp slope standards (e.g. 1:12 slope for wheelchair safety).
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Accessibility Ramp Problem Replica)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Building regulations specify that a wheelchair ramp must have a maximum slope of 1/12. If a platform is 0.75 m above the ground, what is the minimum horizontal run required for the ramp?</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Use slope formula m = (y2 - y1) / (x2 - x1) or rearrange into y = mx + c.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Roof Pitch Problem)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">A house roof rises 2.4 m over a span run of 4.8 m. Calculate the pitch (slope) of the roof.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Use slope formula m = (y2 - y1) / (x2 - x1) or rearrange into y = mx + c.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #19 (Textbook P. 103) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 20 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 104</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> 13.5 Pair of Linear Equations in Two Variables (Simultaneous Equations)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 104):</strong> System of two linear equations; Real-world context (cost of food items, ages).
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Formulating Pair of Equations)</span>
+            <span class="q-marks">[5 Marks]</span>
+          </div>
+          <div class="q-text">5 notebooks and 7 pens together cost ₹175, while 7 notebooks and 5 pens cost ₹209. Formulate a pair of linear equations in two variables.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Assign unknowns x and y; translate given real-world conditions into two simultaneous linear equations.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Definition of Simultaneous Solution)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">What is meant by the 'solution' of a pair of linear equations in two variables?</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #20 (Textbook P. 104) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 21 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 105</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> General Form of Pair of Equations & Exercise Set 13.4
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 105):</strong> a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0. Translating word problems into pairs.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Exercise 13.4 Q1 Replica)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">The difference between two numbers is 26 and one number is three times the other. Formulate the pair of linear equations.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Exercise 13.4 Q2 Replica)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">The perimeter of a rectangular garden is 36 m. The length is 4 m more than its width. Formulate the system of equations.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #21 (Textbook P. 105) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 22 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 106</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> 13.5.1 Algebraic Method 1: Method of Substitution
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 106):</strong> Express one variable in terms of the other from one equation, substitute into the second.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Example 7 Replica)</span>
+            <span class="q-marks">[4 Marks]</span>
+          </div>
+          <div class="q-text">Solve the following pair of linear equations using the Substitution Method:<br/>x + 2y = 11<br/>3x + 4y = 25</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Express one variable in terms of other, or multiply equations to equate coefficients and eliminate.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Fractional Substitution)</span>
+            <span class="q-marks">[4 Marks]</span>
+          </div>
+          <div class="q-text">Solve by substitution:<br/>2x + y = 7<br/>4x – 3y = –1</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Express one variable in terms of other, or multiply equations to equate coefficients and eliminate.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #22 (Textbook P. 106) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 23 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 107</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Substitution with Fractional Coefficients (Example 8)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 107):</strong> Handling equations with denominators and avoiding arithmetic errors.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Example 8 Replica)</span>
+            <span class="q-marks">[4 Marks]</span>
+          </div>
+          <div class="q-text">Solve by substitution:<br/>x – y = 4<br/>x/2 + y/3 = 7</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Express one variable in terms of other, or multiply equations to equate coefficients and eliminate.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Decimal Substitution)</span>
+            <span class="q-marks">[4 Marks]</span>
+          </div>
+          <div class="q-text">Solve: 0.2x + 0.3y = 1.3 and 0.4x + 0.5y = 2.3.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Express one variable in terms of other, or multiply equations to equate coefficients and eliminate.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #23 (Textbook P. 107) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 24 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 108</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> 13.5.2 Algebraic Method 2: Elimination Method (Example 9)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 108):</strong> Multiplying equations by suitable constants to make coefficients equal, then adding or subtracting.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Example 9 Word Problem Replica)</span>
+            <span class="q-marks">[5 Marks]</span>
+          </div>
+          <div class="q-text">The ratio of incomes of two persons A and B is 8:5, and the ratio of their expenditures is 5:3. If each manages to save ₹1,500 per month, find their monthly incomes.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Assign unknowns x and y; translate given real-world conditions into two simultaneous linear equations.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Elimination Drill)</span>
+            <span class="q-marks">[4 Marks]</span>
+          </div>
+          <div class="q-text">Solve by elimination: 3x + 4y = 10 and 2x – 2y = 2.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Express one variable in terms of other, or multiply equations to equate coefficients and eliminate.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #24 (Textbook P. 108) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 25 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 109</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Elimination Method with Two-digit Numbers (Example 10)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 109):</strong> Reversing digits problem (10x + y and 10y + x). Symmetrical coefficients.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Reversing Digits Problem Replica)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">The sum of a two-digit number and the number formed by reversing its digits is 110. If the tens digit exceeds the units digit by 4, find the original number.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Digit Sum Problem)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">The sum of the digits of a two-digit number is 9. Nine times this number is twice the number obtained by reversing the digits. Find the number.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #25 (Textbook P. 109) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 26 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 110</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> 13.6 Consistency & Nature of Solutions (Three Cases)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 110):</strong> Intersecting lines (Unique solution), Parallel lines (No solution), Coincident lines (Infinitely many).
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Identifying Contradiction)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">When solving a pair of linear equations, a student arrives at 0 = 12. What does this indicate about the system and its graph?</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Identifying Identity)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">If an elimination step results in 0 = 0, what does this indicate geometrically?</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #26 (Textbook P. 110) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 27 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 111</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Comparison of Ratios: a₁/a₂, b₁/b₂, c₁/c₂
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 111):</strong> Condition table for Unique, No Solution, and Infinite Solutions.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Ratio Test)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Without solving, determine the nature of solutions for:<br/>3x + 2y = 8<br/>6x + 4y = 16</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Parallel Check)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Test for consistency: 2x – 3y = 7 and 4x – 6y = 15.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #27 (Textbook P. 111) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 28 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 112</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Finding Unknowns for Infinite or No Solutions
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 112):</strong> Solving for parameter k or (a, b) given consistency conditions.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Parameter for No Solution)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">For what value of k will the following system have no solution?<br/>3x + y = 1<br/>(2k – 1)x + (k – 1)y = 2k + 1</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Parameter for Infinite Solutions)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Find k if kx + 3y = k – 3 and 12x + ky = k have infinitely many solutions.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #28 (Textbook P. 112) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 29 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 113</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> 13.7 Graphical Method of Solving Pair of Equations (Example 11)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 113):</strong> Plotting both lines on the same graph sheet and identifying the intersection point (x, y).
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Example 11 Replica)</span>
+            <span class="q-marks">[4 Marks]</span>
+          </div>
+          <div class="q-text">Solve graphically: x + y = 5 and 2x – y = 4. State the intersection coordinates.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Express one variable in terms of other, or multiply equations to equate coefficients and eliminate.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Graph Analysis)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Find the vertices of the triangle formed by the lines x + y = 5, 2x – y = 4, and the y-axis.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #29 (Textbook P. 113) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 30 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 114</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Graphical Method: Consistent System (Example 12)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 114):</strong> Finding intersection and measuring geometric properties of intersecting lines.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Example 12 Replica)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Graph the equations 2x – y = 2 and 4x – y = 4. Determine coordinates of the point where they intersect.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Find x-intercept by setting y = 0; find y-intercept by setting x = 0.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Area Calculation)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Calculate the area of the shaded region bounded by 2x – y = 2, 4x – y = 4, and the y-axis.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #30 (Textbook P. 114) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 31 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 115</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Graphical Method: Coincident & Parallel Cases (Example 13)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 115):</strong> Visualizing coincident lines (all overlapping points) and parallel tracks (railway tracks).
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Example 13 Replica)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Two rails are represented by the equations x + 2y – 4 = 0 and 2x + 4y – 12 = 0. Represent this situation graphically and explain whether the rails ever cross each other.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Overlapping Lines)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Draw graphs of 2x + 3y = 9 and 4x + 6y = 18. What do you observe?</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #31 (Textbook P. 115) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 32 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 116</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Exercise Set 13.5 (Graphical & Algebraic Word Problems)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 116):</strong> Solving word problems on age, perimeter, and speed using systems of equations.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Age Word Problem Replica)</span>
+            <span class="q-marks">[5 Marks]</span>
+          </div>
+          <div class="q-text">Five years ago, Nuri was thrice as old as Sonu. Ten years later, Nuri will be twice as old as Sonu. How old are Nuri and Sonu now?</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Assign unknowns x and y; translate given real-world conditions into two simultaneous linear equations.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Fraction Problem Replica)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">A fraction becomes 1/3 when 1 is subtracted from the numerator, and it becomes 1/4 when 8 is added to its denominator. Find the fraction.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #32 (Textbook P. 116) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 33 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 117</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Exercise Set 13.5 Continued (Fixed Charges & Upstream/Downstream)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 117):</strong> Fixed charge + per day food charge; Boat speed in still water and stream speed.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Hostel Charges Replica)</span>
+            <span class="q-marks">[5 Marks]</span>
+          </div>
+          <div class="q-text">A part of monthly hostel charges is fixed and the remaining depends on the number of days one has taken food in the mess. Student A takes food for 20 days and pays ₹3,000, while Student B takes food for 26 days and pays ₹3,600. Find the fixed charges and the cost of food per day.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Assign unknowns x and y; translate given real-world conditions into two simultaneous linear equations.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Upstream/Downstream Boat Problem)</span>
+            <span class="q-marks">[5 Marks]</span>
+          </div>
+          <div class="q-text">A boat goes 30 km upstream and 44 km downstream in 10 hours. In 13 hours, it can go 40 km upstream and 55 km downstream. Determine the speed of the stream and that of the boat in still water.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Assign unknowns x and y; translate given real-world conditions into two simultaneous linear equations.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #33 (Textbook P. 117) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 34 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 118</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Exercise Set 13.5 Continued (Speed-Distance & Linear System Comparison)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 118):</strong> Places A and B 100 km apart on highway; Same direction vs opposite direction travel.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Highway Cars Problem Replica)</span>
+            <span class="q-marks">[5 Marks]</span>
+          </div>
+          <div class="q-text">Points A and B are 90 km apart on a highway. One car starts from A and another from B at the same time. If they travel in the same direction at different speeds, they meet in 9 hours. If they travel towards each other, they meet in 9/7 hours. Find their speeds.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Assign unknowns x and y; translate given real-world conditions into two simultaneous linear equations.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Rectangle Area Variation)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">The area of a rectangle gets reduced by 9 sq units if length is reduced by 5 units and breadth increased by 3 units. If we increase length by 3 units and breadth by 2 units, area increases by 67 sq units. Find dimensions.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #34 (Textbook P. 118) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 35 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 119</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> End-of-Chapter Exercises (Objective & High-Yield MCQs)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 119):</strong> Conceptual checks: Intercepts, quadrant positions, parallel lines condition.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (MCQ 1)</span>
+            <span class="q-marks">[2 Marks]</span>
+          </div>
+          <div class="q-text">The graph of the linear equation 2x + 3y = 6 cuts the y-axis at the point:<br/>(A) (2, 0)<br/>(B) (0, 3)<br/>(C) (3, 0)<br/>(D) (0, 2)</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Compare standard coefficients or test ordered pair by direct substitution.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (MCQ 2)</span>
+            <span class="q-marks">[2 Marks]</span>
+          </div>
+          <div class="q-text">If a pair of linear equations is consistent and dependent, then the lines will be:<br/>(A) Parallel<br/>(B) Always coincident<br/>(C) Intersecting<br/>(D) Perpendicular</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Compare standard coefficients or test ordered pair by direct substitution.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #35 (Textbook P. 119) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 36 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 120</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> End-of-Chapter Exercises: Real-World Temperature Model (Fahrenheit-Celsius)
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 120):</strong> Linear function F = (9/5)C + 32. Slope 9/5, y-intercept 32. Numerical equality point F = C.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Temperature Model Analysis)</span>
+            <span class="q-marks">[2 Marks]</span>
+          </div>
+          <div class="q-text">In the linear equation F = (9/5)C + 32 connecting Fahrenheit (F) and Celsius (C):<br/>(i) If temperature is 30°C, what is the temperature in Fahrenheit?<br/>(ii) If temperature is 95°F, what is the temperature in Celsius?<br/>(iii) Is there a temperature which is numerically the same in both scales? If yes, find it.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Compare standard coefficients or test ordered pair by direct substitution.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Slope Interpretation)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">What is the slope of the Fahrenheit-Celsius linear relation, and what does it signify?</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Use slope formula m = (y2 - y1) / (x2 - x1) or rearrange into y = mx + c.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #36 (Textbook P. 120) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 37 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 121</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> End-of-Chapter Exercises: Advanced System Analysis
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 121):</strong> Solving for a and b for infinite solutions; Work and time problems.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Advanced System Replica)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Find the values of a and b for which the following pair of linear equations has an infinite number of solutions:<br/>2x + 3y = 7<br/>(a – b)x + (a + b)y = 3a + b – 2</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Work & Time Problem Replica)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">2 women and 5 men can together finish an embroidery work in 4 days, while 3 women and 6 men can finish it in 3 days. Find the time taken by 1 woman alone, and that taken by 1 man alone.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #37 (Textbook P. 121) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sheet-page">
+      <!-- HEADER WITH NEXTSEM LOGO & ER. MANOJ KUMAR AUTHORSHIP -->
+      <div class="sheet-header">
+        <div class="top-row">
+          <div class="brand-group">
+            
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+            <div class="brand-text-block">
+              <span class="brand">NEXTSEM STUDYGUIDE</span>
+              <span class="author-tag">Built by <strong>Er. Manoj Kumar</strong></span>
+            </div>
+          </div>
+          <span class="badge ">
+            STUDENT IN-SITU WORKBOOK • SHEET 38 OF 38
+          </span>
+        </div>
+        <div class="title-row">NCERT Class 9 Mathematics • Chapter 13: Two Variables, One Line (दो चर, एक रेखा)</div>
+        <div class="meta-row">
+          <span><strong>Student Name:</strong> ________________________________</span>
+          <span><strong>Roll No:</strong> __________</span>
+          <span><strong>Date:</strong> ____________</span>
+          <span><strong>Textbook Page:</strong> 122</span>
+        </div>
+      </div>
+
+      <!-- TOPIC & CONCEPT -->
+      <div class="topic-banner">
+        <strong>Section:</strong> Chapter Summary & Core Competency Checklist
+      </div>
+      <div class="concept-box">
+        <strong>📌 Core Learning Target (Textbook Page 122):</strong> Mastery synthesis: Standard form, Slope, Systems of equations, Consistency conditions.
+      </div>
+
+      <!-- QUESTIONS -->
+      <div class="questions-container">
+        
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q1 (Mastery Synthesis Table)</span>
+            <span class="q-marks">[3 Marks]</span>
+          </div>
+          <div class="q-text">Complete the master classification table for a pair of linear equations a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0:<br/>(a) Ratio condition for unique solution?<br/>(b) Ratio condition for no solution?<br/>(c) Ratio condition for infinitely many solutions?</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Recall standard form ax + by + c = 0 and verify conditions carefully.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-tag">Q2 (Comprehensive Problem)</span>
+            <span class="q-marks">[2 Marks]</span>
+          </div>
+          <div class="q-text">Given the equation 3x – 4y = 12:<br/>(i) Express in slope-intercept form<br/>(ii) State the slope and both intercepts<br/>(iii) Write an equation of a line parallel to it passing through (0, 0)<br/>(iv) State one integer point in the fourth quadrant lying on it.</div>
+          <div class="q-hint">💡 <strong>Small Hint:</strong> Compare standard coefficients or test ordered pair by direct substitution.</div>
+          
+            <div class="work-area">
+              <div class="work-prompt">Working Space (Show all steps &amp; calculation):</div>
+              <div class="work-line"></div><div class="work-line"></div><div class="work-line"></div>
+            </div>
+          
+        </div>
+      
+      </div>
+
+      <!-- FOOTER WITH AUTHOR BRANDING -->
+      <div class="sheet-footer">
+        <div class="footer-left">
+          
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" style="vertical-align: middle; flex-shrink: 0;">
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#0f172a" stroke="#04AA6D" stroke-width="4" />
+  <path d="M 26 72 V 28 L 48 72 V 28" fill="none" stroke="#04AA6D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 76 38 C 76 27, 56 27, 56 39 C 56 50, 76 50, 76 62 C 76 73, 56 73, 56 64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+</svg>
+
+          <span><strong>NextSem Academy</strong> • Built with ❤️ by <strong>Er. Manoj Kumar</strong> • Laser Print Edition</span>
+        </div>
+        <div class="footer-right">
+          <span>Worksheet #38 (Textbook P. 122) | Score: _____ / 10 | Sign: _________</span>
+        </div>
+      </div>
+    </div>
+    
+</body>
+</html>

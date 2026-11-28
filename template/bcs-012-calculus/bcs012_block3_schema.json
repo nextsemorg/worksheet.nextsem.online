@@ -1,0 +1,98 @@
+{
+  "course_code": "BCS-012",
+  "course_title": "Basic Mathematics",
+  "block_number": "Block-3",
+  "block_title": "Calculus",
+  "degree": "Bachelor of Computer Applications (BCA)",
+  "semester": "1st Semester",
+  "units": [
+    {
+      "unit_number": 1,
+      "unit_title": "Differential Calculus",
+      "total_pdf_pages": 35,
+      "sections": [
+        { "code": "1.0", "title": "Introduction" },
+        { "code": "1.1", "title": "Objectives" },
+        { "code": "1.2", "title": "Limits and Continuity (Left-hand, Right-hand, Existence of Limit)" },
+        { "code": "1.3", "title": "Derivative of a Function (First Principle Definition)" },
+        { "code": "1.4", "title": "The Chain Rule & Composite Functions" },
+        { "code": "1.5", "title": "Differentiation of Parametric Forms & Implicit Functions" },
+        { "code": "1.6", "title": "Check Your Progress Problems & Step-by-Step Solutions" },
+        { "code": "1.7", "title": "Summary & Quick Formula Reference" }
+      ],
+      "core_formulas": [
+        "f'(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}",
+        "\\frac{d}{dx}[x^n] = n x^{n-1}, \\quad \\frac{d}{dx}[e^x] = e^x, \\quad \\frac{d}{dx}[\\ln x] = \\frac{1}{x}",
+        "Chain Rule: \\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx}",
+        "Parametric Form: \\frac{dy}{dx} = \\frac{dy/dt}{dx/dt} \\quad (dx/dt \\ne 0)"
+      ]
+    },
+    {
+      "unit_number": 2,
+      "unit_title": "Simple Applications of Differential Calculus",
+      "total_pdf_pages": 32,
+      "sections": [
+        { "code": "2.0", "title": "Introduction" },
+        { "code": "2.1", "title": "Objectives" },
+        { "code": "2.2", "title": "Rate of Change of Quantities (Velocity, Area, Volume Rate Problems)" },
+        { "code": "2.3", "title": "Increasing and Decreasing Functions (First Derivative Test: f'(x) > 0, f'(x) < 0)" },
+        { "code": "2.4", "title": "Maxima and Minima of Functions (Critical Points, 2nd Derivative Test f''(x))" },
+        { "code": "2.5", "title": "Check Your Progress Problems & Applied Optimization" },
+        { "code": "2.6", "title": "Summary & Algorithm for Maxima/Minima" }
+      ],
+      "core_formulas": [
+        "Rate of Change: \\frac{dA}{dt} = 2\\pi r \\frac{dr}{dt}",
+        "Strictly Increasing: f'(x) > 0 \\quad \\forall x \\in (a,b)",
+        "Strictly Decreasing: f'(x) < 0 \\quad \\forall x \\in (a,b)",
+        "Critical Points: f'(c) = 0 \\text{ or } f'(c) \\text{ undefined}",
+        "Local Maximum: f'(c) = 0 \\text{ and } f''(c) < 0",
+        "Local Minimum: f'(c) = 0 \\text{ and } f''(c) > 0"
+      ]
+    },
+    {
+      "unit_number": 3,
+      "unit_title": "Integration",
+      "total_pdf_pages": 33,
+      "sections": [
+        { "code": "3.0", "title": "Introduction" },
+        { "code": "3.1", "title": "Objectives" },
+        { "code": "3.2", "title": "Basic Integration Rules & Standard Integrals" },
+        { "code": "3.3", "title": "Integration by Substitution Method" },
+        { "code": "3.4", "title": "Integration of Rational Functions (Partial Fractions)" },
+        { "code": "3.5", "title": "Integration by Parts (ILATE Rule: \\int u v dx = u \\int v dx - \\int (u' \\int v dx) dx)" },
+        { "code": "3.6", "title": "Check Your Progress Problems & Step-by-Step Solutions" },
+        { "code": "3.7", "title": "Summary & Master Integration Table" }
+      ],
+      "core_formulas": [
+        "\\int x^n dx = \\frac{x^{n+1}}{n+1} + C \\quad (n \\ne -1)",
+        "\\int \\frac{1}{x} dx = \\ln|x| + C",
+        "\\int e^{ax} dx = \\frac{1}{a} e^{ax} + C",
+        "Integration by Substitution: \\int f(g(x)) g'(x) dx = \\int f(u) du",
+        "Integration by Parts: \\int u \\cdot v \\, dx = u \\int v \\, dx - \\int \\left( \\frac{du}{dx} \\int v \\, dx \\right) dx"
+      ]
+    },
+    {
+      "unit_number": 4,
+      "unit_title": "Applications of Integral Calculus",
+      "total_pdf_pages": 21,
+      "sections": [
+        { "code": "4.0", "title": "Introduction" },
+        { "code": "4.1", "title": "Objectives" },
+        { "code": "4.2", "title": "Definite Integral & Fundamental Theorem of Calculus" },
+        { "code": "4.3", "title": "Properties of Definite Integrals (Even/Odd, Symmetry, Split Limits)" },
+        { "code": "4.4", "title": "Area Under and Between Curves" },
+        { "code": "4.5", "title": "Length of Curves (Arc Length Formula)" },
+        { "code": "4.6", "title": "Check Your Progress Problems & Exam Solutions" },
+        { "code": "4.7", "title": "Summary & Practical Applications in Computer Graphics" }
+      ],
+      "core_formulas": [
+        "Fundamental Theorem: \\int_a^b f(x) dx = F(b) - F(a)",
+        "Odd Function: f(-x) = -f(x) \\implies \\int_{-a}^a f(x) dx = 0",
+        "Even Function: f(-x) = f(x) \\implies \\int_{-a}^a f(x) dx = 2 \\int_0^a f(x) dx",
+        "Area Under Curve: A = \\int_a^b y \\, dx = \\int_a^b f(x) \\, dx",
+        "Area Between Curves: A = \\int_a^b [f(x) - g(x)] \\, dx",
+        "Arc Length: L = \\int_a^b \\sqrt{1 + \\left(\\frac{dy}{dx}\\right)^2} dx"
+      ]
+    }
+  ]
+}

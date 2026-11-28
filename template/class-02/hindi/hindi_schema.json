@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Class 2 Hindi (Sarangi / सारंगी) Worksheet Schema",
+  "description": "Schema for Class 2 Hindi worksheets: Varnamala/Matra abhyas, shabd milan, kavitayein/kahani prashnottar, aur sulekh line.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["page", "tbPage", "topic", "summary", "shabdMilan", "matraAbhyas", "mcq", "fill", "sulekhPrompt"],
+    "properties": {
+      "page": { "type": "integer" },
+      "tbPage": { "type": "integer" },
+      "topic": { "type": "string" },
+      "summary": { "type": "string" },
+      "shabdMilan": {
+        "type": "array",
+        "description": "स्तंभ 'क' और स्तंभ 'ख' का सही मिलान (Match the following in Hindi)",
+        "items": {
+          "type": "object",
+          "properties": {
+            "stambhK": { "type": "string" },
+            "stambhKh": { "type": "string" }
+          }
+        }
+      },
+      "matraAbhyas": {
+        "type": "object",
+        "description": "मात्रा पहचान और नए शब्द निर्माण",
+        "properties": {
+          "matra": { "type": "string" },
+          "shabd": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "mcq": {
+        "type": "object",
+        "properties": {
+          "prashna": { "type": "string" },
+          "vikalp": { "type": "array", "items": { "type": "string" } },
+          "uttar": { "type": "string" }
+        }
+      },
+      "fill": {
+        "type": "object",
+        "properties": {
+          "vakya": { "type": "string" },
+          "uttar": { "type": "string" },
+          "sanket": { "type": "string" }
+        }
+      },
+      "sulekhPrompt": {
+        "type": "object",
+        "description": "सुंदर लिखावट (सुलेख) और वाक्य लेखन",
+        "properties": {
+          "vakya": { "type": "string" }
+        }
+      }
+    }
+  }
+}

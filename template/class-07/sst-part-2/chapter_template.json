@@ -1,0 +1,28 @@
+[
+  {
+    "page": 1,
+    "tbPage": 1,
+    "topic": "Topic Name (EN / HI)",
+    "summary": "Concise summary of this textbook page covering key themes, facts, and core insights.",
+    "mcq": {
+      "q": "Concept check multiple choice question based on this page?",
+      "options": [
+        "A) Option 1",
+        "B) Correct Option",
+        "C) Option 3",
+        "D) Option 4"
+      ],
+      "ans": "B) Correct Option",
+      "exp": "Clear explanation citing the page fact."
+    },
+    "fill": {
+      "q": "Fill in the blank statement ______________ based on the text.",
+      "ans": "Key Term",
+      "hint": "Clue for student"
+    },
+    "descriptive": {
+      "q": "Analytical / Critical thinking short answer question for this page?",
+      "ans": "Model answer points for self-assessment."
+    }
+  }
+]

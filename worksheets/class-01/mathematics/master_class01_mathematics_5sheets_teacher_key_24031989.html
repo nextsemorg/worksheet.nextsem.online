@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>Class 1 Math - Master Teacher Key (Passcode: 24031989)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- TEACHER PASSWORD PROTECTION MODAL -->
+  <div id="teacherLockOverlay" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(8px); z-index: 999999; display: flex; align-items: center; justify-content: center; font-family: 'Nunito', sans-serif;">
+    <div style="background: #ffffff; width: 90%; max-width: 440px; padding: 28px; border-radius: 16px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); text-align: center; border: 2px solid #3b82f6;">
+      <div style="font-size: 42px; margin-bottom: 12px;">🔒</div>
+      <h2 style="font-size: 21px; font-weight: 900; color: #0f172a; margin: 0 0 6px 0;">Teacher's Solution Key</h2>
+      <p style="font-size: 13px; color: #64748b; margin: 0 0 20px 0;">Class 1 Mathematics Master Solution Key (5 Sheets)<br>Enter teacher passcode to view answers and step-by-step solutions.</p>
+      
+      <div style="margin-bottom: 16px;">
+        <input type="password" id="teacherPassInput" placeholder="Enter Teacher Passcode" style="width: 100%; padding: 12px 16px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 16px; font-weight: 800; text-align: center; letter-spacing: 2px; outline: none; box-sizing: border-box;" onkeypress="if(event.key === 'Enter') unlockTeacherKey();" autofocus>
+      </div>
+
+      <div id="lockErrorMsg" style="color: #ef4444; font-size: 13px; font-weight: 800; min-height: 20px; margin-bottom: 12px;"></div>
+
+      <button onclick="unlockTeacherKey()" style="width: 100%; background: #2563eb; color: #ffffff; padding: 12px; border: none; border-radius: 8px; font-size: 15px; font-weight: 900; cursor: pointer; transition: all 0.2s;">
+        Unlock Solution Key
+      </button>
+
+      <div style="margin-top: 16px; font-size: 11px; font-weight: 700; color: #94a3b8;">
+        Protected NextSem Pedagogical Resource • Passcode: 24031989
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.body.classList.add('locked-mode');
+    function unlockTeacherKey() {
+      const input = document.getElementById('teacherPassInput').value.trim();
+      const err = document.getElementById('lockErrorMsg');
+      if (input === '24031989' || input.toLowerCase() === 'password 24031989') {
+        document.getElementById('teacherLockOverlay').style.display = 'none';
+        document.body.classList.remove('locked-mode');
+        sessionStorage.setItem('teacher_auth_24031989', 'true');
+      } else {
+        err.innerText = 'Incorrect passcode! Please check and try again.';
+        document.getElementById('teacherPassInput').select();
+      }
+    }
+    if (sessionStorage.getItem('teacher_auth_24031989') === 'true') {
+      document.getElementById('teacherLockOverlay').style.display = 'none';
+      document.body.classList.remove('locked-mode');
+    }
+  </script>
+  
+<div class="sheet-a4">
+  <div class="half-worksheet">
+    <div>
+      <div class="header-band teacher-band">
+        <span class="badge-ws teacher-badge">WORKSHEET 01 (PART A) • TEACHER KEY</span>
+        <div class="title-cluster">
+          <div class="main-title">Class 1 Mathematics • 2-Digit Addition (दो अंकों का जोड़)</div>
+          <div class="sub-title">Tens & Ones Place Value • Adding Ones first, then Tens</div>
+        </div>
+        <div class="day-placeholder">KEY: 24031989</div>
+      </div>
+      <div class="meta-row">
+        <span><strong>Student Name:</strong> _______________________</span>
+        <span><strong>Roll No:</strong> ______</span>
+        <span><strong>Date:</strong> ____________</span>
+      </div>
+      <div class="rule-tag">CLASSWORK • PART A • Golden Rule: First add the ONES (O), then add the TENS (T)!</div>
+    </div>
+
+    
+      <div class="grid-4">
+        
+    <div class="col-math-card">
+      <div class="col-header"><span class="to-t">T</span><span class="to-o">O</span></div>
+      <div class="col-row"><span class="digit">1</span><span class="digit">2</span></div>
+      <div class="col-row"><span class="op">+</span><span class="digit">2</span><span class="digit">3</span></div>
+      <div class="col-line"></div>
+      <div class="col-ans"><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">3</span><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">5</span></div>
+    </div>
+  
+    <div class="col-math-card">
+      <div class="col-header"><span class="to-t">T</span><span class="to-o">O</span></div>
+      <div class="col-row"><span class="digit">3</span><span class="digit">4</span></div>
+      <div class="col-row"><span class="op">+</span><span class="digit">1</span><span class="digit">2</span></div>
+      <div class="col-line"></div>
+      <div class="col-ans"><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">4</span><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">6</span></div>
+    </div>
+  
+    <div class="col-math-card">
+      <div class="col-header"><span class="to-t">T</span><span class="to-o">O</span></div>
+      <div class="col-row"><span class="digit">2</span><span class="digit">5</span></div>
+      <div class="col-row"><span class="op">+</span><span class="digit">3</span><span class="digit">1</span></div>
+      <div class="col-line"></div>
+      <div class="col-ans"><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">5</span><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">6</span></div>
+    </div>
+  
+    <div class="col-math-card">
+      <div class="col-header"><span class="to-t">T</span><span class="to-o">O</span></div>
+      <div class="col-row"><span class="digit">4</span><span class="digit">0</span></div>
+      <div class="col-row"><span class="op">+</span><span class="digit">2</span><span class="digit">7</span></div>
+      <div class="col-line"></div>
+      <div class="col-ans"><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">6</span><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">7</span></div>
+    </div>
+  
+      </div>
+    
+
+    
+
+    
+
+    
+
+    <div class="footer-row">
+      <span>Teacher Feedback: ★ ★ ★ ★ ★ &nbsp;&nbsp;|&nbsp;&nbsp; Remarks: Excellent / Good / Needs Practice</span>
+      <span class="page-indicator">Worksheet 01 • Page 1 of 5 (Top Half • WS-A)</span>
+    </div>
+  </div>
+
+  <div class="cut-divider">
+    <span>✂ - - - - - - - - - - - - - - - CUT HERE FOR 2 SEPARATE WORKSHEETS (यहाँ से काटें) - - - - - - - - - - - - - - - ✂</span>
+  </div>
+
+  <div class="half-worksheet">
+    <div>
+      <div class="header-band teacher-band">
+        <span class="badge-ws teacher-badge">WORKSHEET 01 (PART B) • TEACHER KEY</span>
+        <div class="title-cluster">
+          <div class="main-title">Class 1 Mathematics • 2-Digit Addition (दो अंकों का जोड़)</div>
+          <div class="sub-title">Tens & Ones Place Value • Adding Ones first, then Tens</div>
+        </div>
+        <div class="day-placeholder">KEY: 24031989</div>
+      </div>
+      <div class="meta-row">
+        <span><strong>Student Name:</strong> _______________________</span>
+        <span><strong>Roll No:</strong> ______</span>
+        <span><strong>Date:</strong> ____________</span>
+      </div>
+      <div class="rule-tag hw-tag">HOMEWORK / PRACTICE • PART B • Solve column addition and word story:</div>
+    </div>
+
+    
+      <div class="grid-4">
+        
+    <div class="col-math-card">
+      <div class="col-header"><span class="to-t">T</span><span class="to-o">O</span></div>
+      <div class="col-row"><span class="digit">5</span><span class="digit">1</span></div>
+      <div class="col-row"><span class="op">+</span><span class="digit">2</span><span class="digit">4</span></div>
+      <div class="col-line"></div>
+      <div class="col-ans"><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">7</span><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">5</span></div>
+    </div>
+  
+    <div class="col-math-card">
+      <div class="col-header"><span class="to-t">T</span><span class="to-o">O</span></div>
+      <div class="col-row"><span class="digit">1</span><span class="digit">6</span></div>
+      <div class="col-row"><span class="op">+</span><span class="digit">4</span><span class="digit">2</span></div>
+      <div class="col-line"></div>
+      <div class="col-ans"><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">5</span><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">8</span></div>
+    </div>
+  
+    <div class="col-math-card">
+      <div class="col-header"><span class="to-t">T</span><span class="to-o">O</span></div>
+      <div class="col-row"><span class="digit">6</span><span class="digit">3</span></div>
+      <div class="col-row"><span class="op">+</span><span class="digit">1</span><span class="digit">5</span></div>
+      <div class="col-line"></div>
+      <div class="col-ans"><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">7</span><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">8</span></div>
+    </div>
+  
+    <div class="col-math-card">
+      <div class="col-header"><span class="to-t">T</span><span class="to-o">O</span></div>
+      <div class="col-row"><span class="digit">3</span><span class="digit">0</span></div>
+      <div class="col-row"><span class="op">+</span><span class="digit">5</span><span class="digit">0</span></div>
+      <div class="col-line"></div>
+      <div class="col-ans"><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">8</span><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">0</span></div>
+    </div>
+  
+      </div>
+      <div class="story-box">📖 <strong>Story Problem:</strong> Aman has 14 blue marbles and 21 red marbles. Total marbles = [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ] <strong class="teacher-ans">(Ans: 14 + 21 = 35 marbles)</strong></div>
+    
+
+    
+
+    <div class="footer-row">
+      <span>Parent / Tutor Sign: _____________________ &nbsp;&nbsp;|&nbsp;&nbsp; Score: [ &nbsp;&nbsp; / 10 ]</span>
+      <span class="page-indicator">Worksheet 01 • Page 1 of 5 (Bottom Half • WS-B)</span>
+    </div>
+  </div>
+
+<div class="sheet-a4">
+  <div class="half-worksheet">
+    <div>
+      <div class="header-band teacher-band">
+        <span class="badge-ws teacher-badge">WORKSHEET 02 (PART A) • TEACHER KEY</span>
+        <div class="title-cluster">
+          <div class="main-title">Class 1 Mathematics • 2-Digit Subtraction (दो अंकों का घटाव)</div>
+          <div class="sub-title">Taking Away Tens & Ones • Subtract Ones first, then Tens</div>
+        </div>
+        <div class="day-placeholder">KEY: 24031989</div>
+      </div>
+      <div class="meta-row">
+        <span><strong>Student Name:</strong> _______________________</span>
+        <span><strong>Roll No:</strong> ______</span>
+        <span><strong>Date:</strong> ____________</span>
+      </div>
+      <div class="rule-tag">CLASSWORK • PART A • Golden Rule: First subtract ONES (O), then subtract TENS (T)!</div>
+    </div>
+
+    
+      <div class="grid-4">
+        
+    <div class="col-math-card">
+      <div class="col-header"><span class="to-t">T</span><span class="to-o">O</span></div>
+      <div class="col-row"><span class="digit">3</span><span class="digit">8</span></div>
+      <div class="col-row"><span class="op">-</span><span class="digit">1</span><span class="digit">4</span></div>
+      <div class="col-line"></div>
+      <div class="col-ans"><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">2</span><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">4</span></div>
+    </div>
+  
+    <div class="col-math-card">
+      <div class="col-header"><span class="to-t">T</span><span class="to-o">O</span></div>
+      <div class="col-row"><span class="digit">4</span><span class="digit">7</span></div>
+      <div class="col-row"><span class="op">-</span><span class="digit">2</span><span class="digit">3</span></div>
+      <div class="col-line"></div>
+      <div class="col-ans"><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">2</span><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">4</span></div>
+    </div>
+  
+    <div class="col-math-card">
+      <div class="col-header"><span class="to-t">T</span><span class="to-o">O</span></div>
+      <div class="col-row"><span class="digit">5</span><span class="digit">9</span></div>
+      <div class="col-row"><span class="op">-</span><span class="digit">3</span><span class="digit">5</span></div>
+      <div class="col-line"></div>
+      <div class="col-ans"><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">2</span><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">4</span></div>
+    </div>
+  
+    <div class="col-math-card">
+      <div class="col-header"><span class="to-t">T</span><span class="to-o">O</span></div>
+      <div class="col-row"><span class="digit">6</span><span class="digit">5</span></div>
+      <div class="col-row"><span class="op">-</span><span class="digit">4</span><span class="digit">1</span></div>
+      <div class="col-line"></div>
+      <div class="col-ans"><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">2</span><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">4</span></div>
+    </div>
+  
+      </div>
+    
+
+    
+
+    
+
+    
+
+    <div class="footer-row">
+      <span>Teacher Feedback: ★ ★ ★ ★ ★ &nbsp;&nbsp;|&nbsp;&nbsp; Remarks: Excellent / Good / Needs Practice</span>
+      <span class="page-indicator">Worksheet 02 • Page 2 of 5 (Top Half • WS-A)</span>
+    </div>
+  </div>
+
+  <div class="cut-divider">
+    <span>✂ - - - - - - - - - - - - - - - CUT HERE FOR 2 SEPARATE WORKSHEETS (यहाँ से काटें) - - - - - - - - - - - - - - - ✂</span>
+  </div>
+
+  <div class="half-worksheet">
+    <div>
+      <div class="header-band teacher-band">
+        <span class="badge-ws teacher-badge">WORKSHEET 02 (PART B) • TEACHER KEY</span>
+        <div class="title-cluster">
+          <div class="main-title">Class 1 Mathematics • 2-Digit Subtraction (दो अंकों का घटाव)</div>
+          <div class="sub-title">Taking Away Tens & Ones • Subtract Ones first, then Tens</div>
+        </div>
+        <div class="day-placeholder">KEY: 24031989</div>
+      </div>
+      <div class="meta-row">
+        <span><strong>Student Name:</strong> _______________________</span>
+        <span><strong>Roll No:</strong> ______</span>
+        <span><strong>Date:</strong> ____________</span>
+      </div>
+      <div class="rule-tag hw-tag">HOMEWORK / PRACTICE • PART B • Solve column subtractions and answer word puzzle:</div>
+    </div>
+
+    
+      <div class="grid-4">
+        
+    <div class="col-math-card">
+      <div class="col-header"><span class="to-t">T</span><span class="to-o">O</span></div>
+      <div class="col-row"><span class="digit">7</span><span class="digit">6</span></div>
+      <div class="col-row"><span class="op">-</span><span class="digit">3</span><span class="digit">2</span></div>
+      <div class="col-line"></div>
+      <div class="col-ans"><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">4</span><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">4</span></div>
+    </div>
+  
+    <div class="col-math-card">
+      <div class="col-header"><span class="to-t">T</span><span class="to-o">O</span></div>
+      <div class="col-row"><span class="digit">8</span><span class="digit">4</span></div>
+      <div class="col-row"><span class="op">-</span><span class="digit">5</span><span class="digit">0</span></div>
+      <div class="col-line"></div>
+      <div class="col-ans"><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">3</span><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">4</span></div>
+    </div>
+  
+    <div class="col-math-card">
+      <div class="col-header"><span class="to-t">T</span><span class="to-o">O</span></div>
+      <div class="col-row"><span class="digit">9</span><span class="digit">8</span></div>
+      <div class="col-row"><span class="op">-</span><span class="digit">4</span><span class="digit">6</span></div>
+      <div class="col-line"></div>
+      <div class="col-ans"><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">5</span><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">2</span></div>
+    </div>
+  
+    <div class="col-math-card">
+      <div class="col-header"><span class="to-t">T</span><span class="to-o">O</span></div>
+      <div class="col-row"><span class="digit">4</span><span class="digit">5</span></div>
+      <div class="col-row"><span class="op">-</span><span class="digit">2</span><span class="digit">5</span></div>
+      <div class="col-line"></div>
+      <div class="col-ans"><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">2</span><span class="box-write" style="color:#dc2626;font-weight:900;text-align:center;line-height:28px;">0</span></div>
+    </div>
+  
+      </div>
+      <div class="story-box">📖 <strong>Story Problem:</strong> A tree had 48 green apples. 16 apples dropped. Left on tree = [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ] <strong class="teacher-ans">(Ans: 48 - 16 = 32 apples)</strong></div>
+    
+
+    
+
+    <div class="footer-row">
+      <span>Parent / Tutor Sign: _____________________ &nbsp;&nbsp;|&nbsp;&nbsp; Score: [ &nbsp;&nbsp; / 10 ]</span>
+      <span class="page-indicator">Worksheet 02 • Page 2 of 5 (Bottom Half • WS-B)</span>
+    </div>
+  </div>
+
+<div class="sheet-a4">
+  <div class="half-worksheet">
+    <div>
+      <div class="header-band teacher-band">
+        <span class="badge-ws teacher-badge">WORKSHEET 03 (PART A) • TEACHER KEY</span>
+        <div class="title-cluster">
+          <div class="main-title">Class 1 Mathematics • Tens & Ones Place Value (इकाई और दहाई)</div>
+          <div class="sub-title">10 Ones make 1 TEN bundle 📦 • Expanded Form</div>
+        </div>
+        <div class="day-placeholder">KEY: 24031989</div>
+      </div>
+      <div class="meta-row">
+        <span><strong>Student Name:</strong> _______________________</span>
+        <span><strong>Roll No:</strong> ______</span>
+        <span><strong>Date:</strong> ____________</span>
+      </div>
+      <div class="rule-tag">CLASSWORK • PART A • Break each number into Tens (T) and Ones (O):</div>
+    </div>
+
+    
+
+    
+      <div class="list-box">
+        
+          <div class="list-row">
+            <div><span class="badge-mini">24</span> <strong>2 Bundles + 4 Sticks</strong></div>
+            <div class="ans-badge">2 Tens + 4 Ones = <strong><span class="teacher-ans">20 + 4 = 24</span></strong></div>
+          </div>
+        
+          <div class="list-row">
+            <div><span class="badge-mini">37</span> <strong>3 Bundles + 7 Sticks</strong></div>
+            <div class="ans-badge">3 Tens + 7 Ones = <strong><span class="teacher-ans">30 + 7 = 37</span></strong></div>
+          </div>
+        
+          <div class="list-row">
+            <div><span class="badge-mini">56</span> <strong>5 Bundles + 6 Sticks</strong></div>
+            <div class="ans-badge">5 Tens + 6 Ones = <strong><span class="teacher-ans">50 + 6 = 56</span></strong></div>
+          </div>
+        
+          <div class="list-row">
+            <div><span class="badge-mini">70</span> <strong>7 Bundles + 0 Sticks</strong></div>
+            <div class="ans-badge">7 Tens + 0 Ones = <strong><span class="teacher-ans">70 + 0 = 70</span></strong></div>
+          </div>
+        
+      </div>
+    
+
+    
+
+    
+
+    <div class="footer-row">
+      <span>Teacher Feedback: ★ ★ ★ ★ ★ &nbsp;&nbsp;|&nbsp;&nbsp; Remarks: Excellent / Good / Needs Practice</span>
+      <span class="page-indicator">Worksheet 03 • Page 3 of 5 (Top Half • WS-A)</span>
+    </div>
+  </div>
+
+  <div class="cut-divider">
+    <span>✂ - - - - - - - - - - - - - - - CUT HERE FOR 2 SEPARATE WORKSHEETS (यहाँ से काटें) - - - - - - - - - - - - - - - ✂</span>
+  </div>
+
+  <div class="half-worksheet">
+    <div>
+      <div class="header-band teacher-band">
+        <span class="badge-ws teacher-badge">WORKSHEET 03 (PART B) • TEACHER KEY</span>
+        <div class="title-cluster">
+          <div class="main-title">Class 1 Mathematics • Tens & Ones Place Value (इकाई और दहाई)</div>
+          <div class="sub-title">10 Ones make 1 TEN bundle 📦 • Expanded Form</div>
+        </div>
+        <div class="day-placeholder">KEY: 24031989</div>
+      </div>
+      <div class="meta-row">
+        <span><strong>Student Name:</strong> _______________________</span>
+        <span><strong>Roll No:</strong> ______</span>
+        <span><strong>Date:</strong> ____________</span>
+      </div>
+      <div class="rule-tag hw-tag">HOMEWORK / PRACTICE • PART B • Fill in the blanks with correct numbers:</div>
+    </div>
+
+    
+
+    
+      <div class="list-box">
+        
+          <div class="list-row">
+            <div><span class="badge-mini" style="background:#065f46;">Q1</span> In number 58: How many Tens? [ ___ ] &nbsp;&nbsp;|&nbsp;&nbsp; How many Ones? [ ___ ]</div>
+            <div class="ans-badge"><span class="teacher-ans">5 Tens, 8 Ones</span></div>
+          </div>
+        
+          <div class="list-row">
+            <div><span class="badge-mini" style="background:#065f46;">Q2</span> Write standard form: 7 Tens + 2 Ones = [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</div>
+            <div class="ans-badge"><span class="teacher-ans">= 72</span></div>
+          </div>
+        
+          <div class="list-row">
+            <div><span class="badge-mini" style="background:#065f46;">Q3</span> Write expanded form: 83 = [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ] + [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</div>
+            <div class="ans-badge"><span class="teacher-ans">= 80 + 3</span></div>
+          </div>
+        
+          <div class="list-row">
+            <div><span class="badge-mini" style="background:#065f46;">Q4</span> Which digit is at Ones place in 96? Digit = [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</div>
+            <div class="ans-badge"><span class="teacher-ans">Digit = 6</span></div>
+          </div>
+        
+      </div>
+    
+
+    <div class="footer-row">
+      <span>Parent / Tutor Sign: _____________________ &nbsp;&nbsp;|&nbsp;&nbsp; Score: [ &nbsp;&nbsp; / 10 ]</span>
+      <span class="page-indicator">Worksheet 03 • Page 3 of 5 (Bottom Half • WS-B)</span>
+    </div>
+  </div>
+
+<div class="sheet-a4">
+  <div class="half-worksheet">
+    <div>
+      <div class="header-band teacher-band">
+        <span class="badge-ws teacher-badge">WORKSHEET 04 (PART A) • TEACHER KEY</span>
+        <div class="title-cluster">
+          <div class="main-title">Class 1 Mathematics • Skip Counting by 2s, 5s & 10s (कूद गिनती)</div>
+          <div class="sub-title">Rhythmic Number Sequences • Patterns on the Number Line</div>
+        </div>
+        <div class="day-placeholder">KEY: 24031989</div>
+      </div>
+      <div class="meta-row">
+        <span><strong>Student Name:</strong> _______________________</span>
+        <span><strong>Roll No:</strong> ______</span>
+        <span><strong>Date:</strong> ____________</span>
+      </div>
+      <div class="rule-tag">CLASSWORK • PART A • Hop forward and fill the missing numbers:</div>
+    </div>
+
+    
+
+    
+
+    
+      <div class="list-box">
+        
+          <div class="list-row">
+            <div><strong>Skip count by 2s (Bunny Hops 🐇):</strong><br><span style="font-family:monospace;font-size:11pt;font-weight:900;">2, 4, 6, [ &nbsp;&nbsp;&nbsp; ], 10, [ &nbsp;&nbsp;&nbsp; ], 14, 16, [ &nbsp;&nbsp;&nbsp; ], 20</span></div>
+            <div class="ans-badge"><span class="teacher-ans">Fill: 8, 12, 18</span></div>
+          </div>
+        
+          <div class="list-row">
+            <div><strong>Skip count by 5s (Frog Jumps 🐸):</strong><br><span style="font-family:monospace;font-size:11pt;font-weight:900;">5, 10, [ &nbsp;&nbsp;&nbsp; ], 20, [ &nbsp;&nbsp;&nbsp; ], 30, 35, [ &nbsp;&nbsp;&nbsp; ], 45, 50</span></div>
+            <div class="ans-badge"><span class="teacher-ans">Fill: 15, 25, 40</span></div>
+          </div>
+        
+          <div class="list-row">
+            <div><strong>Skip count by 10s (Kangaroo Leaps 🦘):</strong><br><span style="font-family:monospace;font-size:11pt;font-weight:900;">10, 20, 30, [ &nbsp;&nbsp;&nbsp; ], 50, [ &nbsp;&nbsp;&nbsp; ], 70, 80, [ &nbsp;&nbsp;&nbsp; ], 100</span></div>
+            <div class="ans-badge"><span class="teacher-ans">Fill: 40, 60, 90</span></div>
+          </div>
+        
+      </div>
+    
+
+    
+
+    <div class="footer-row">
+      <span>Teacher Feedback: ★ ★ ★ ★ ★ &nbsp;&nbsp;|&nbsp;&nbsp; Remarks: Excellent / Good / Needs Practice</span>
+      <span class="page-indicator">Worksheet 04 • Page 4 of 5 (Top Half • WS-A)</span>
+    </div>
+  </div>
+
+  <div class="cut-divider">
+    <span>✂ - - - - - - - - - - - - - - - CUT HERE FOR 2 SEPARATE WORKSHEETS (यहाँ से काटें) - - - - - - - - - - - - - - - ✂</span>
+  </div>
+
+  <div class="half-worksheet">
+    <div>
+      <div class="header-band teacher-band">
+        <span class="badge-ws teacher-badge">WORKSHEET 04 (PART B) • TEACHER KEY</span>
+        <div class="title-cluster">
+          <div class="main-title">Class 1 Mathematics • Skip Counting by 2s, 5s & 10s (कूद गिनती)</div>
+          <div class="sub-title">Rhythmic Number Sequences • Patterns on the Number Line</div>
+        </div>
+        <div class="day-placeholder">KEY: 24031989</div>
+      </div>
+      <div class="meta-row">
+        <span><strong>Student Name:</strong> _______________________</span>
+        <span><strong>Roll No:</strong> ______</span>
+        <span><strong>Date:</strong> ____________</span>
+      </div>
+      <div class="rule-tag hw-tag">HOMEWORK / PRACTICE • PART B • Complete the number tracks:</div>
+    </div>
+
+    
+
+    
+      <div class="list-box">
+        
+          <div class="list-row">
+            <div><span class="badge-mini" style="background:#065f46;">Q1</span> Track 2s: 12, 14, 16, [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ], [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ], 22</div>
+            <div class="ans-badge"><span class="teacher-ans">Fill: 18, 20</span></div>
+          </div>
+        
+          <div class="list-row">
+            <div><span class="badge-mini" style="background:#065f46;">Q2</span> Petals 5s: 25, 30, 35, [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ], [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ], 50</div>
+            <div class="ans-badge"><span class="teacher-ans">Fill: 40, 45</span></div>
+          </div>
+        
+          <div class="list-row">
+            <div><span class="badge-mini" style="background:#065f46;">Q3</span> Coins 10s: 30, 40, 50, [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ], 70, [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</div>
+            <div class="ans-badge"><span class="teacher-ans">Fill: 60, 80</span></div>
+          </div>
+        
+          <div class="list-row">
+            <div><span class="badge-mini" style="background:#065f46;">Q4</span> Backward 10s: 60, 50, 40, [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ], 20, 10</div>
+            <div class="ans-badge"><span class="teacher-ans">Fill: 30</span></div>
+          </div>
+        
+      </div>
+    
+
+    <div class="footer-row">
+      <span>Parent / Tutor Sign: _____________________ &nbsp;&nbsp;|&nbsp;&nbsp; Score: [ &nbsp;&nbsp; / 10 ]</span>
+      <span class="page-indicator">Worksheet 04 • Page 4 of 5 (Bottom Half • WS-B)</span>
+    </div>
+  </div>
+
+<div class="sheet-a4">
+  <div class="half-worksheet">
+    <div>
+      <div class="header-band teacher-band">
+        <span class="badge-ws teacher-badge">WORKSHEET 05 (PART A) • TEACHER KEY</span>
+        <div class="title-cluster">
+          <div class="main-title">Class 1 Mathematics • Comparing Numbers: < , > , = (संख्याओं की तुलना)</div>
+          <div class="sub-title">The Hungry Alligator 🐊 always eats the BIGGER number!</div>
+        </div>
+        <div class="day-placeholder">KEY: 24031989</div>
+      </div>
+      <div class="meta-row">
+        <span><strong>Student Name:</strong> _______________________</span>
+        <span><strong>Roll No:</strong> ______</span>
+        <span><strong>Date:</strong> ____________</span>
+      </div>
+      <div class="rule-tag">CLASSWORK • PART A • Write < , > or = in the large box:</div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+      <div class="compare-grid">
+        
+          <div class="compare-card">
+            <div class="compare-expr">
+              <span>34</span>
+              <div class="compare-box"><span class="teacher-ans">></span></div>
+              <span>21</span>
+            </div>
+            <div class="compare-hint">Key: 34 > 21</div>
+          </div>
+        
+          <div class="compare-card">
+            <div class="compare-expr">
+              <span>45</span>
+              <div class="compare-box"><span class="teacher-ans"><</span></div>
+              <span>62</span>
+            </div>
+            <div class="compare-hint">Key: 45 < 62</div>
+          </div>
+        
+          <div class="compare-card">
+            <div class="compare-expr">
+              <span>78</span>
+              <div class="compare-box"><span class="teacher-ans">=</span></div>
+              <span>78</span>
+            </div>
+            <div class="compare-hint">Key: 78 = 78</div>
+          </div>
+        
+          <div class="compare-card">
+            <div class="compare-expr">
+              <span>89</span>
+              <div class="compare-box"><span class="teacher-ans"><</span></div>
+              <span>98</span>
+            </div>
+            <div class="compare-hint">Key: 89 < 98</div>
+          </div>
+        
+      </div>
+    
+
+    <div class="footer-row">
+      <span>Teacher Feedback: ★ ★ ★ ★ ★ &nbsp;&nbsp;|&nbsp;&nbsp; Remarks: Excellent / Good / Needs Practice</span>
+      <span class="page-indicator">Worksheet 05 • Page 5 of 5 (Top Half • WS-A)</span>
+    </div>
+  </div>
+
+  <div class="cut-divider">
+    <span>✂ - - - - - - - - - - - - - - - CUT HERE FOR 2 SEPARATE WORKSHEETS (यहाँ से काटें) - - - - - - - - - - - - - - - ✂</span>
+  </div>
+
+  <div class="half-worksheet">
+    <div>
+      <div class="header-band teacher-band">
+        <span class="badge-ws teacher-badge">WORKSHEET 05 (PART B) • TEACHER KEY</span>
+        <div class="title-cluster">
+          <div class="main-title">Class 1 Mathematics • Comparing Numbers: < , > , = (संख्याओं की तुलना)</div>
+          <div class="sub-title">The Hungry Alligator 🐊 always eats the BIGGER number!</div>
+        </div>
+        <div class="day-placeholder">KEY: 24031989</div>
+      </div>
+      <div class="meta-row">
+        <span><strong>Student Name:</strong> _______________________</span>
+        <span><strong>Roll No:</strong> ______</span>
+        <span><strong>Date:</strong> ____________</span>
+      </div>
+      <div class="rule-tag hw-tag">HOMEWORK / PRACTICE • PART B • Compare with signs and arrange numbers:</div>
+    </div>
+
+    
+
+    
+      <div class="list-box">
+        
+          <div class="list-row">
+            <div><span class="badge-mini" style="background:#065f46;">Q1</span> Put correct sign (< , > , =): &nbsp;&nbsp; 56 [ &nbsp;&nbsp;&nbsp; ] 65 &nbsp;&nbsp;|&nbsp;&nbsp; 90 [ &nbsp;&nbsp;&nbsp; ] 19 &nbsp;&nbsp;|&nbsp;&nbsp; 44 [ &nbsp;&nbsp;&nbsp; ] 44</div>
+            <div class="ans-badge"><span class="teacher-ans">Signs: < , > , =</span></div>
+          </div>
+        
+          <div class="list-row">
+            <div><span class="badge-mini" style="background:#065f46;">Q2</span> Ascending Order (छोटा से बड़ा): 35, 12, 68, 24 ➔ [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</div>
+            <div class="ans-badge"><span class="teacher-ans">12, 24, 35, 68</span></div>
+          </div>
+        
+          <div class="list-row">
+            <div><span class="badge-mini" style="background:#065f46;">Q3</span> Descending Order (बड़ा से छोटा): 47, 89, 23, 71 ➔ [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</div>
+            <div class="ans-badge"><span class="teacher-ans">89, 71, 47, 23</span></div>
+          </div>
+        
+          <div class="list-row">
+            <div><span class="badge-mini" style="background:#065f46;">Q4</span> Circle the greatest number: &nbsp;&nbsp; ( 67 ) &nbsp;&nbsp;&nbsp; ( 92 ) &nbsp;&nbsp;&nbsp; ( 49 ) &nbsp;&nbsp;&nbsp; ( 81 )</div>
+            <div class="ans-badge"><span class="teacher-ans">Greatest = ( 92 )</span></div>
+          </div>
+        
+      </div>
+    
+
+    <div class="footer-row">
+      <span>Parent / Tutor Sign: _____________________ &nbsp;&nbsp;|&nbsp;&nbsp; Score: [ &nbsp;&nbsp; / 10 ]</span>
+      <span class="page-indicator">Worksheet 05 • Page 5 of 5 (Bottom Half • WS-B)</span>
+    </div>
+  </div>
+
+</body>
+</html>

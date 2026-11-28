@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 230" width="200" height="230">
+  <defs>
+    <filter id="wsshadow2" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect x="14" y="10" width="172" height="136" rx="36" ry="36" fill="#07141f" stroke="#10b981" stroke-width="3.5" filter="url(#wsshadow2)"/>
+  <g font-family="'Arial Rounded MT Bold', 'Nunito', 'Segoe UI', system-ui, sans-serif" font-weight="900" font-size="88" text-anchor="middle" dominant-baseline="central">
+    <text x="64" y="78" fill="#00d084">W</text>
+    <text x="134" y="78" fill="#ffffff">S</text>
+  </g>
+  <text x="100" y="196" font-family="'Segoe UI', -apple-system, Roboto, sans-serif" font-weight="900" font-size="26" fill="#0f172a" text-anchor="middle" letter-spacing="4">WORKSHEET</text>
+</svg>

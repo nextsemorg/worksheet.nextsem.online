@@ -1,0 +1,834 @@
+[
+  {
+    "page": 1,
+    "tbPage": 29,
+    "topic": "Introduction: India & Her Neighbours",
+    "summary": "Explores the fundamental idea that India and her neighbours share inextricably tied destinies. Culturally, economically, and ecologically, regional peace and shared growth are deeply intertwined.",
+    "mcq": {
+      "q": "According to the introductory theme of Chapter 2, why are the destinies of India and her neighbours inextricably tied together?",
+      "options": [
+        "A) Because they only share modern highways",
+        "B) Due to millennia of shared geography, river basins, cultures, trade routes, and ecology",
+        "C) Because they speak the same modern language",
+        "D) Due to identical military forces"
+      ],
+      "ans": "B) Due to millennia of shared geography, river basins, cultures, trade routes, and ecology",
+      "exp": "Physical proximity and historical civilizational links make peace, security, and trade mutually interdependent."
+    },
+    "fill": {
+      "q": "The introductory passage highlights that the destinies of India and her neighbours are ______________ tied together.",
+      "ans": "inextricably / deeply",
+      "hint": "Cannot be separated or untied"
+    },
+    "descriptive": {
+      "q": "Explain how natural geographical features like mountain ranges, rivers, and oceans connect India with its neighboring countries rather than just separating them.",
+      "ans": "Major rivers (like the Indus, Ganga, Brahmaputra) flow through multiple nations providing shared drinking water and agriculture; mountain passes (like Khyber, Nathu La) served as historic conduits for trade and pilgrims, while the surrounding Indian Ocean linked coastal ports in a shared maritime trade network."
+    }
+  },
+  {
+    "page": 2,
+    "tbPage": 30,
+    "topic": "Framing the Neighbourhood: Land vs. Maritime",
+    "summary": "Defines the two types of neighbours: Land-bordering neighbours (Pakistan, China, Nepal, Bhutan, Bangladesh, Myanmar, Afghanistan) and Maritime neighbours (Sri Lanka, Maldives, and extended Indian Ocean partners).",
+    "mcq": {
+      "q": "Which of the following countries is exclusively a MARITIME neighbour of India without sharing any direct land frontier?",
+      "options": [
+        "A) Bhutan",
+        "B) Nepal",
+        "C) Maldives",
+        "D) Myanmar"
+      ],
+      "ans": "C) Maldives",
+      "exp": "Maldives is an island nation situated south-west of India across the Arabian Sea/Indian Ocean sharing maritime boundaries."
+    },
+    "fill": {
+      "q": "Neighbours that share territorial boundaries across physical soil are termed ______________ neighbours, while those across sea waters are maritime neighbours.",
+      "ans": "land / terrestrial",
+      "hint": "Opposite of maritime"
+    },
+    "descriptive": {
+      "q": "Why is it important for a nation to maintain cordial and cooperative relations with both its land-bordering and maritime neighbours?",
+      "ans": "Land neighbours ensure border security, cross-border transit, and regional stability. Maritime neighbours protect critical sea lines of communication (SLOC), prevent piracy, foster fisheries, and ensure freedom of navigation across trade highways."
+    }
+  },
+  {
+    "page": 3,
+    "tbPage": 31,
+    "topic": "Historical Land and Sea Trade Routes",
+    "summary": "Illustrates ancient trade networks connecting the Indian subcontinent: northern Silk Road trails, southern maritime spice routes, and coastal ports that welcomed global merchants.",
+    "mcq": {
+      "q": "What role did ancient Indian ports along the western and eastern coastlines play in global commerce?",
+      "options": [
+        "A) They were isolated and banned foreign ships",
+        "B) They served as prosperous entrepôts connecting Europe, the Arab world, and East Asia",
+        "C) They only handled inland fishing boats",
+        "D) They traded exclusively in salt"
+      ],
+      "ans": "B) They served as prosperous entrepôts connecting Europe, the Arab world, and East Asia",
+      "exp": "Ports like Muziris, Lothal, and Tamralipti facilitated world-spanning trade of spices, textiles, and precious gems."
+    },
+    "fill": {
+      "q": "Ancient trade routes that traversed overland across mountain passes into Central Asia were part of the famous ______________ Road.",
+      "ans": "Silk / Silk Route",
+      "hint": "Named after precious Chinese fabric"
+    },
+    "descriptive": {
+      "q": "Describe the seasonal monsoon winds and how ancient mariners utilized them for trade across the Indian Ocean.",
+      "ans": "Sailors utilized the South-West summer monsoon winds to sail eastward from Arabia and Africa towards India, and relied on the reversing North-East winter monsoon winds to sail back home with Indian goods like spices and cotton."
+    }
+  },
+  {
+    "page": 4,
+    "tbPage": 32,
+    "topic": "The Strategic Indian Ocean Highway",
+    "summary": "Analyzes the Indian Ocean as the world's 3rd largest ocean, carrying half of the world's container ships, one-third of bulk cargo, and two-thirds of global oil shipments.",
+    "mcq": {
+      "q": "The Indian Ocean holds what global ranking in size, and what proportion of global oil traffic passes through it?",
+      "options": [
+        "A) 1st largest; only 5% of oil",
+        "B) 3rd largest; roughly two-thirds of global oil traffic",
+        "C) 4th largest; no oil ships allowed",
+        "D) 2nd largest; 10% of cargo"
+      ],
+      "ans": "B) 3rd largest; roughly two-thirds of global oil traffic",
+      "exp": "The Indian Ocean is the lifeline of international commerce, with crucial choke points like the Strait of Malacca and Bab-el-Mandeb."
+    },
+    "fill": {
+      "q": "The Indian Ocean is the ______________ largest ocean in the world.",
+      "ans": "third / 3rd",
+      "hint": "Rank after Pacific and Atlantic"
+    },
+    "descriptive": {
+      "q": "Why is the geographical peninsula of India considered central to the geopolitical security of the Indian Ocean?",
+      "ans": "The Indian peninsula extends deep into the ocean for thousands of kilometers, giving India an extensive Exclusive Economic Zone, proximity to international shipping lanes, and the naval ability to ensure peace and anti-piracy security."
+    }
+  },
+  {
+    "page": 5,
+    "tbPage": 33,
+    "topic": "India and China: Buddhist Monks & Cultural Diffusion",
+    "summary": "Examines ancient transmission of knowledge: Indian scholars (Bodhidharma, Kumarajiva) translating Buddhist texts into Chinese, and Chinese pilgrims (Faxian, Xuanzang) visiting India.",
+    "mcq": {
+      "q": "Which Indian monk is traditionally revered for taking the Chan (Zen) school of Buddhism and martial arts to China's Shaolin Monastery?",
+      "options": [
+        "A) Aryabhata",
+        "B) Bodhidharma",
+        "C) Chanakya",
+        "D) Kalidasa"
+      ],
+      "ans": "B) Bodhidharma",
+      "exp": "Bodhidharma travelled to southern China in the 5th/6th century CE, founding the Chan meditation tradition."
+    },
+    "fill": {
+      "q": "The Chinese pilgrim ______________ spent years studying Buddhist scriptures at the ancient Nalanda University.",
+      "ans": "Xuanzang / Faxian",
+      "hint": "Famous 7th-century traveller who visited Harshavardhana's court"
+    },
+    "descriptive": {
+      "q": "Discuss how Buddhist philosophical exchanges between India and China helped create enduring cultural bonds.",
+      "ans": "Scholars translated hundreds of Sanskrit sutras into Chinese, introducing ideas of non-violence, meditation, medicine, and astronomy, while Indian universities like Nalanda served as international centers of higher learning for Chinese scholars."
+    }
+  },
+  {
+    "page": 6,
+    "tbPage": 34,
+    "topic": "India and China: Contemporary Economic Relations",
+    "summary": "Explores modern bilateral trade between India and China: major export commodities, import of electronics and pharmaceuticals, and economic interdependence.",
+    "mcq": {
+      "q": "What characterizes the modern trade relationship between India and China in recent years?",
+      "options": [
+        "A) Zero trade due to total borders closure",
+        "B) Massive bilateral trade with India importing machinery, electronics, and active pharma ingredients",
+        "C) Only exchange of agricultural grains",
+        "D) Trade limited to barter of handmade handicrafts"
+      ],
+      "ans": "B) Massive bilateral trade with India importing machinery, electronics, and active pharma ingredients",
+      "exp": "China remains one of India's largest trading partners, supplying critical industrial components, solar panels, and raw materials."
+    },
+    "fill": {
+      "q": "India's chief exports to China include refined petroleum products, iron ore, and ______________ goods.",
+      "ans": "agricultural / marine / cotton",
+      "hint": "Farming or textile raw material"
+    },
+    "descriptive": {
+      "q": "Why is balanced bilateral trade important for India's economic sovereignty when dealing with large manufacturing neighbours?",
+      "ans": "A severe trade deficit makes a country overly reliant on foreign supply chains. India balances this by boosting domestic manufacturing through 'Make in India', developing local electronics production, and diversifying export baskets."
+    }
+  },
+  {
+    "page": 7,
+    "tbPage": 35,
+    "topic": "India and Pakistan: Shared Roots & Colonial Partition",
+    "summary": "Reviews the shared ancient history of the Indus Valley civilization and the painful colonial legacy of the 1947 Partition that shaped modern borders.",
+    "mcq": {
+      "q": "Which ancient Bronze Age civilization was centered primarily along the river systems spanning modern-day India and Pakistan?",
+      "options": [
+        "A) Mayan Civilization",
+        "B) Indus Valley (Harappan) Civilization",
+        "C) Mesopotamian Civilization",
+        "D) Incan Civilization"
+      ],
+      "ans": "B) Indus Valley (Harappan) Civilization",
+      "exp": "Key sites like Harappa and Mohenjo-daro lie in Pakistan, while Lothal, Dholavira, and Kalibangan lie in India."
+    },
+    "fill": {
+      "q": "The political division of British India in August 1947 is historically known as the ______________.",
+      "ans": "Partition / 1947 Partition",
+      "hint": "Division creating two independent nations"
+    },
+    "descriptive": {
+      "q": "Despite political tensions, what cultural and civilizational commonalities continue to connect the people of India and Pakistan?",
+      "ans": "Shared languages (Punjabi, Sindhi, Urdu, Hindi), musical genres (Qawwali, classical ragas), culinary tastes, dress, folklore, and deeply revered Sufi and Sikh shrines foster natural people-to-people affinity."
+    }
+  },
+  {
+    "page": 8,
+    "tbPage": 36,
+    "topic": "The Kartarpur Sahib Corridor: Peace & Faith",
+    "summary": "Spotlights Gurdwara Darbar Sahib in Kartarpur, where Guru Nanak spent his final 18 years, and the landmark 2019 corridor providing visa-free access to Indian pilgrims.",
+    "mcq": {
+      "q": "Across which river did Indian devotees historically view Kartarpur Sahib through binoculars before the corridor was built?",
+      "options": [
+        "A) Ganga",
+        "B) Ravi River",
+        "C) Yamuna",
+        "D) Brahmaputra"
+      ],
+      "ans": "B) Ravi River",
+      "exp": "Kartarpur is located on the right bank of the Ravi river in Narowal district, just 4.5 km from the Indian border."
+    },
+    "fill": {
+      "q": "Guru Nanak Dev Ji founded a community based on farming, equality, and community kitchen (Langar) at ______________.",
+      "ans": "Kartarpur / Kartarpur Sahib",
+      "hint": "City of the Creator"
+    },
+    "descriptive": {
+      "q": "How does the Kartarpur Sahib Corridor serve as a shining example of faith transcending diplomatic borders?",
+      "ans": "Both countries negotiated and operationalized the corridor allowing Indian citizens to cross the border without a visa, proving that mutual respect for religious heritage can bridge geopolitical barriers and unite devotees."
+    }
+  },
+  {
+    "page": 9,
+    "tbPage": 37,
+    "topic": "India and Bangladesh: Shared Heritage & Rivers",
+    "summary": "Traces the deep historical, linguistic, and liberation war ties (1971), shared river networks of the Ganga and Meghna, and expanding cross-border rail and power links.",
+    "mcq": {
+      "q": "India played a historic role in supporting the liberation of Bangladesh in which year?",
+      "options": [
+        "A) 1947",
+        "B) 1965",
+        "C) 1971",
+        "D) 1999"
+      ],
+      "ans": "C) 1971",
+      "exp": "The 1971 Bangladesh Liberation War ended with Bangladesh achieving independence with Indian military and diplomatic assistance."
+    },
+    "fill": {
+      "q": "The shared national anthem of India ('Jana Gana Mana') and Bangladesh ('Amar Shonar Bangla') were both composed by ______________.",
+      "ans": "Rabindranath Tagore",
+      "hint": "Nobel laureate poet from Bengal"
+    },
+    "descriptive": {
+      "q": "Why is mutual cooperation over shared river waters crucial for the agricultural prosperity of both India and Bangladesh?",
+      "ans": "India and Bangladesh share 54 transboundary rivers. Coordinated dam management, flood warnings during monsoons, and equitable water-sharing agreements ensure irrigation for millions of farmers and mitigate flood disasters."
+    }
+  },
+  {
+    "page": 10,
+    "tbPage": 38,
+    "topic": "The Sundarbans: Natural Biosphere & Climate Shield",
+    "summary": "Focuses on the world's largest mangrove forest spanning West Bengal and southern Bangladesh. Acts as an irreplaceable natural barrier against cyclones.",
+    "mcq": {
+      "q": "How does the Sundarbans mangrove forest protect coastal communities during severe tropical cyclones?",
+      "options": [
+        "A) By creating warm winds",
+        "B) Dense stilt-root networks absorb the kinetic energy of storm surges and reduce wave heights",
+        "C) By diverting rain clouds away",
+        "D) By evaporating ocean water"
+      ],
+      "ans": "B) Dense stilt-root networks absorb the kinetic energy of storm surges and reduce wave heights",
+      "exp": "Mangroves are nature's bio-shields, dissipating up to 66% of wave energy within the first 100 meters of forest."
+    },
+    "fill": {
+      "q": "The Sundarbans is the world-renowned natural habitat of the endangered Royal ______________ Tiger.",
+      "ans": "Bengal / Royal Bengal",
+      "hint": "National animal of India and Bangladesh"
+    },
+    "descriptive": {
+      "q": "What environmental threats are endangering the delicate Sundarbans ecosystem today?",
+      "ans": "Rising sea levels from global warming submerge low-lying islands; saltwater intrusion poisons freshwater aquifers and agriculture, while frequent severe cyclones damage mangrove canopies and threaten tiger and human habitats."
+    }
+  },
+  {
+    "page": 11,
+    "tbPage": 39,
+    "topic": "India and Nepal: Pilgrimages & Cultural Kinship",
+    "summary": "Explores the special open-border relationship between India and Nepal, rooted in shared Hindu and Buddhist heritage (Pashupatinath, Janakpur, Lumbini, Muktinath).",
+    "mcq": {
+      "q": "The sacred site of Janakpur in Nepal is culturally revered in Indian tradition as the birthplace of:",
+      "options": [
+        "A) Goddess Sita",
+        "B) Lord Krishna",
+        "C) Mirabai",
+        "D) Adi Shankaracharya"
+      ],
+      "ans": "A) Goddess Sita",
+      "exp": "Janakpur (ancient Mithila) was the capital of King Janaka and is visited by millions of pilgrims along the Ramayana circuit."
+    },
+    "fill": {
+      "q": "Lord Gautama Buddha was born in the sacred gardens of ______________, located in modern-day southern Nepal.",
+      "ans": "Lumbini",
+      "hint": "Major international Buddhist pilgrimage center"
+    },
+    "descriptive": {
+      "q": "Explain the unique feature of the India-Nepal border and how it affects social and commercial life in both countries.",
+      "ans": "It is an open, friendly border established under the 1950 Treaty. Citizens do not require passports or visas to cross, enabling extensive cross-border trade, intermarriage ('Roti-Beti relationship'), and employment opportunities without bureaucratic hindrance."
+    }
+  },
+  {
+    "page": 12,
+    "tbPage": 40,
+    "topic": "Bhutan: The Land of the Thunder Dragon (Drukyul)",
+    "summary": "Introduces the Kingdom of Bhutan, known as Drukyul. Highlights its mountainous isolation, preservation of Tibetan-style Vajrayana Buddhism, and pristine environment.",
+    "mcq": {
+      "q": "What is the indigenous name of Bhutan used by its own people, and what does it signify?",
+      "options": [
+        "A) Siam (Land of Gold)",
+        "B) Drukyul (Land of the Thunder Dragon)",
+        "C) Suvarnabhumi (Golden Realm)",
+        "D) Ceylon (Island of Gems)"
+      ],
+      "ans": "B) Drukyul (Land of the Thunder Dragon)",
+      "exp": "Thunderstorms echoing through the deep Himalayan valleys inspired the ancient name Drukyul."
+    },
+    "fill": {
+      "q": "Bhutan is constitutional monarchy located entirely in the eastern ______________ mountains.",
+      "ans": "Himalayas / Himalayan",
+      "hint": "Highest mountain system in the world"
+    },
+    "descriptive": {
+      "q": "How does Bhutan's mountainous geography influence its cultural traditions and modern developmental choices?",
+      "ans": "Steep valleys historically isolated communities, preserving authentic traditional architecture, dress (Gho and Kira), and Dzong fortresses. In modern times, it prioritizes eco-tourism with high daily fees to prevent environmental degradation."
+    }
+  },
+  {
+    "page": 13,
+    "tbPage": 41,
+    "topic": "Guru Padmasambhava & Buddhist Heritage of Bhutan",
+    "summary": "Examines the 8th-century sage Guru Rinpoche (Padmasambhava) who brought Tantric Vajrayana Buddhism from India to Bhutan, taming spirits and sanctifying sacred landscapes.",
+    "mcq": {
+      "q": "Who is revered as the 'Second Buddha' in Bhutan for introducing Vajrayana Buddhism to the Himalayas?",
+      "options": [
+        "A) Emperor Ashoka",
+        "B) Guru Padmasambhava (Guru Rinpoche)",
+        "C) Confucius",
+        "D) Nagarjuna"
+      ],
+      "ans": "B) Guru Padmasambhava (Guru Rinpoche)",
+      "exp": "Guru Padmasambhava flew to Bhutan on the back of a tigress according to legend, meditating in caves across the kingdom."
+    },
+    "fill": {
+      "q": "The school of Buddhism that became the state religion of Bhutan is ______________ Buddhism.",
+      "ans": "Vajrayana / Tantric",
+      "hint": "The Diamond or Thunderbolt vehicle"
+    },
+    "descriptive": {
+      "q": "Why are fortress-monasteries known as 'Dzongs' central to the civic and religious administration of Bhutanese towns?",
+      "ans": "Dzongs are monumental stone fortresses that serve as dual headquarters: half of the complex houses the district monastic clergy, while the other half houses the civil administrative offices and judicial courts."
+    }
+  },
+  {
+    "page": 14,
+    "tbPage": 42,
+    "topic": "Paro Taktsang (Tiger's Nest) & Environmental Stewardship",
+    "summary": "Features the breathtaking cliff-side monastery Paro Taktsang hanging 900 meters above Paro valley, and Bhutan's constitutional mandate to keep 60% of land forested.",
+    "mcq": {
+      "q": "What unique environmental distinction does Bhutan hold globally regarding its carbon emissions?",
+      "options": [
+        "A) World's highest per-capita polluter",
+        "B) World's first and only carbon-negative country (absorbs more CO2 than it emits)",
+        "C) Has no trees or forests",
+        "D) Relies 100% on coal burning"
+      ],
+      "ans": "B) World's first and only carbon-negative country (absorbs more CO2 than it emits)",
+      "exp": "Bhutan's constitution mandates maintaining at least 60% forest cover for all future generations; its forests absorb 3x more carbon than the nation produces."
+    },
+    "fill": {
+      "q": "The famous cliff-clinging monastery in Bhutan situated at 3,120 meters altitude is called Paro ______________ (Tiger's Nest).",
+      "ans": "Taktsang / Taktshang",
+      "hint": "Tiger's Lair"
+    },
+    "descriptive": {
+      "q": "Explain the philosophy of 'Gross National Happiness' (GNH) and how it challenges conventional Western economic metrics like GDP.",
+      "ans": "GNH posits that true progress occurs when material growth is balanced with emotional, spiritual, cultural, and ecological health. It prioritizes clean air, cultural preservation, and psychological happiness over endless commercial consumption."
+    }
+  },
+  {
+    "page": 15,
+    "tbPage": 43,
+    "topic": "Myanmar: India's Gateway to Southeast Asia",
+    "summary": "Analyzes Myanmar's strategic position as the physical bridge between South Asia and ASEAN. Highlights the Land Border Crossing Agreement and Kaladan Multi-Modal Project.",
+    "mcq": {
+      "q": "Why is Myanmar considered the indispensable anchor of India's 'Act East' foreign policy?",
+      "options": [
+        "A) It is the only ASEAN nation sharing both a land and maritime boundary with India",
+        "B) It is in the Arctic Circle",
+        "C) It manufactures all world aircraft",
+        "D) It only trades with African nations"
+      ],
+      "ans": "A) It is the only ASEAN nation sharing both a land and maritime boundary with India",
+      "exp": "Myanmar shares a 1,600+ km border with four Indian states: Arunachal Pradesh, Nagaland, Manipur, and Mizoram."
+    },
+    "fill": {
+      "q": "The infrastructure corridor connecting Kolkata port to Sittwe port in Myanmar by sea and then to Mizoram by river/road is the ______________ Multi-Modal Project.",
+      "ans": "Kaladan",
+      "hint": "Named after the major river in Rakhine/Chin states"
+    },
+    "descriptive": {
+      "q": "How does the Kaladan Multi-Modal Transit project revolutionize connectivity for India's landlocked North-Eastern states?",
+      "ans": "Instead of routing heavy cargo through the congested Siliguri 'Chicken's Neck' Corridor over 1,800 km, goods can be shipped directly from Kolkata to Sittwe port and transported swiftly into Mizoram, cutting transit time and transport costs."
+    }
+  },
+  {
+    "page": 16,
+    "tbPage": 44,
+    "topic": "Afghanistan: Landlocked Heritage & Gandhara Art",
+    "summary": "Reviews Afghanistan's historic role as the crossroads of Asia. Mentions the ancient Mauryan presence under Ashoka, the flowering of Gandhara Greco-Buddhist art, and Rabindranath Tagore's classic story 'Kabuliwala'.",
+    "mcq": {
+      "q": "The unique fusion of ancient Greek sculptural realism with Indian Buddhist spirituality that flourished in Afghanistan was called:",
+      "options": [
+        "A) Romanesque Art",
+        "B) Gandhara Art",
+        "C) Madhubani Art",
+        "D) Warli Art"
+      ],
+      "ans": "B) Gandhara Art",
+      "exp": "Centered in ancient Gandhara (spanning eastern Afghanistan and northern Pakistan), artisans carved the Buddha with flowing Greek-style robes and halos."
+    },
+    "fill": {
+      "q": "Rabindranath Tagore's touching short story depicting the heartwarming bond between an Afghan dry-fruit seller and a little girl in Kolkata is titled '______________'.",
+      "ans": "Kabuliwala",
+      "hint": "Man from Kabul"
+    },
+    "descriptive": {
+      "q": "Why has Afghanistan historically been described as the 'Heart of Asia' and the 'Crossroads of Civilizations'?",
+      "ans": "Afghanistan sits at the junction connecting Central Asia, the Indian subcontinent, the Middle East, and China. Major trade caravans, conquerors, religious philosophies, and art forms had to traverse its mountain passes (like Khyber and Bolan)."
+    }
+  },
+  {
+    "page": 17,
+    "tbPage": 45,
+    "topic": "India and Afghanistan: Friendship Infrastructure & Aid",
+    "summary": "Details India's major developmental contributions in Afghanistan: constructing the Afghan Parliament building, the Salma Dam (Afghan-India Friendship Dam), Zaranj-Delaram highway, and regular shipments of humanitarian wheat.",
+    "mcq": {
+      "q": "Which major hydroelectric and irrigation dam in Herat province was built by India as a gift of friendship to the Afghan people?",
+      "options": [
+        "A) Aswan Dam",
+        "B) Salma Dam (Afghan-India Friendship Dam)",
+        "C) Hoover Dam",
+        "D) Three Gorges Dam"
+      ],
+      "ans": "B) Salma Dam (Afghan-India Friendship Dam)",
+      "exp": "Inaugurated in 2016, the 42 MW Salma Dam irrigates 75,000 hectares of farmland in western Afghanistan."
+    },
+    "fill": {
+      "q": "To bypass land transit obstacles, India utilizes the Iranian port of ______________ to deliver humanitarian aid to Afghanistan.",
+      "ans": "Chabahar / Chabahar Port",
+      "hint": "Warm-water port on the Gulf of Oman"
+    },
+    "descriptive": {
+      "q": "What humanitarian motivations guide India's development partnership and food assistance programs for the Afghan people?",
+      "ans": "India's policy focuses strictly on unconditional people-centric welfare: providing hundreds of thousands of tons of wheat during famines, childhood polio vaccines, cancer hospital facilities, and university scholarships to foster Afghan youth empowerment."
+    }
+  },
+  {
+    "page": 18,
+    "tbPage": 46,
+    "topic": "Sri Lanka: Emperor Ashoka's Mission of Dhamma",
+    "summary": "Chronicles the spiritual arrival of Buddhism in Sri Lanka in the 3rd century BCE: King Devanampiya Tissa receiving Ashoka's son Mahendra and daughter Sanghamitra carrying a branch of the sacred Bodhi Tree.",
+    "mcq": {
+      "q": "What living sacred treasure brought by Princess Sanghamitra from Bodh Gaya is still worshiped at Anuradhapura in Sri Lanka?",
+      "options": [
+        "A) A gold statue",
+        "B) A branch of the original Bodhi Tree (Jaya Sri Maha Bodhi)",
+        "C) A royal chariot",
+        "D) Ancient silver coins"
+      ],
+      "ans": "B) A branch of the original Bodhi Tree (Jaya Sri Maha Bodhi)",
+      "exp": "Planted in 288 BCE, it is the oldest historically authenticated living human-planted tree in the world."
+    },
+    "fill": {
+      "q": "Emperor Ashoka sent his royal son ______________ and daughter Sanghamitra as emissaries of peace to Sri Lanka.",
+      "ans": "Mahendra / Mahinda",
+      "hint": "Buddhist monk prince"
+    },
+    "descriptive": {
+      "q": "Explain how Buddhism became the cultural and spiritual foundation of Sri Lankan society.",
+      "ans": "King Tissa converted after hearing Prince Mahendra's sermons at Mihintale. The royal court, monks, and laypeople built magnificent stupas (Dagobas), established monastic universities, and preserved the Theravada Pali Canon."
+    }
+  },
+  {
+    "page": 19,
+    "tbPage": 47,
+    "topic": "The Maldives: A Nation of Atolls & Coral Islets",
+    "summary": "Introduces the archipelago nation of Maldives located southwest of India in the Arabian Sea: 1,192 coral islets grouped into 26 natural atolls.",
+    "mcq": {
+      "q": "What geological structure makes up the island foundations of the Republic of Maldives?",
+      "options": [
+        "A) Volcanic granite peaks",
+        "B) Ring-shaped coral reef atolls built over submerged ocean ridges",
+        "C) Glacial ice sheets",
+        "D) Dense sandstone cliffs"
+      ],
+      "ans": "B) Ring-shaped coral reef atolls built over submerged ocean ridges",
+      "exp": "The islands sit atop the Chagos-Laccadive submarine ridge formed by millions of years of coral growth."
+    },
+    "fill": {
+      "q": "The capital and most densely populated island city of the Maldives is ______________.",
+      "ans": "Malé / Male",
+      "hint": "Urban island capital"
+    },
+    "descriptive": {
+      "q": "How does the geographic isolation and fragile coral marine ecology shape economic livelihoods in the Maldives?",
+      "ans": "With virtually zero mineral deposits and limited arable land, the economy relies almost entirely on world-class luxury eco-tourism and sustainable pole-and-line tuna fishing, both of which depend on preserving clean oceans and living coral reefs."
+    }
+  },
+  {
+    "page": 20,
+    "tbPage": 48,
+    "topic": "Historical Ties: Buddhism to Islam in Maldives",
+    "summary": "Traces the civilizational evolution of Maldives: early Buddhist heritage evident in archaeological mounds (Havittas), Cowrie shell currency trade with India, and peaceful conversion to Islam in 1153 CE.",
+    "mcq": {
+      "q": "What natural marine product harvested in the Maldives served as recognized international currency across ancient India, China, and Africa?",
+      "options": [
+        "A) Coral stones",
+        "B) Cowrie shells (Kauri)",
+        "C) Dried sea sponges",
+        "D) Shark teeth"
+      ],
+      "ans": "B) Cowrie shells (Kauri)",
+      "exp": "White glossy cowrie shells from Maldivian lagoons were exported by millions as money across the Indian Ocean trading world."
+    },
+    "fill": {
+      "q": "Archaeological ruins of Buddhist stupas found in southern Maldivian atolls are locally called ______________.",
+      "ans": "Havittas / Hawittas",
+      "hint": "Ancient stone mound relics"
+    },
+    "descriptive": {
+      "q": "How do shared linguistic roots connect the Maldivian language (Dhivehi) with Indo-Aryan languages of the subcontinent?",
+      "ans": "Dhivehi is closely related to ancient Maharashtri Prakrit and Elu (old Sinhala). It shares grammatical structure, vocabulary, and phonetic roots with Sanskrit and north-western Indian languages, proving centuries of migration and trade."
+    }
+  },
+  {
+    "page": 21,
+    "tbPage": 49,
+    "topic": "Maldives: Sea-Level Rise & Indian First Responder Aid",
+    "summary": "Analyzes the catastrophic threat of global warming to low-lying islands (80% less than 1m above sea level) and India's role as first security responder (Operation Neer, Operation Sanjeevani).",
+    "mcq": {
+      "q": "Why is global climate change an immediate existential crisis for the Republic of Maldives?",
+      "options": [
+        "A) Glaciers will cover the beaches",
+        "B) Over 80% of its land area lies under 1 meter above sea level, risking total submersion from rising oceans",
+        "C) It will run out of solar energy",
+        "D) The ocean will dry up"
+      ],
+      "ans": "B) Over 80% of its land area lies under 1 meter above sea level, risking total submersion from rising oceans",
+      "exp": "Even slight sea-level rise causes coastal erosion, inundates fresh groundwater wells, and forces island evacuations."
+    },
+    "fill": {
+      "q": "When a major fire disabled Malé's desalination plant in 2014, the Indian Navy delivered fresh drinking water within hours under Operation ______________.",
+      "ans": "Neer",
+      "hint": "Sanskrit/Hindi word for pure water"
+    },
+    "descriptive": {
+      "q": "What role does India's 'Neighbourhood First' policy play during natural disasters and humanitarian crises in island nations?",
+      "ans": "India acts as the fastest, most reliable first responder: deploying naval aircraft and hospital ships with potable water, disaster rescue teams (NDRF), emergency food, vaccines, and coastal radar surveillance to guarantee humanitarian safety."
+    }
+  },
+  {
+    "page": 22,
+    "tbPage": 50,
+    "topic": "Southeast Asia Overview: Maritime Silk Connections",
+    "summary": "Maps India's maritime horizons eastward towards Thailand, Malaysia, Singapore, and Indonesia across the Bay of Bengal and Andaman Sea.",
+    "mcq": {
+      "q": "Which narrow shipping strait separates the Malay Peninsula from Sumatra and carries roughly a quarter of world maritime trade?",
+      "options": [
+        "A) Strait of Gibraltar",
+        "B) Strait of Malacca",
+        "C) Bering Strait",
+        "D) Cook Strait"
+      ],
+      "ans": "B) Strait of Malacca",
+      "exp": "The Malacca Strait connects the Indian Ocean with the South China Sea, serving as the world's most congested economic waterway."
+    },
+    "fill": {
+      "q": "Ancient Indian literature referred to Southeast Asia as 'Suvarnabhumi' or 'Suvarnadvipa', meaning the 'Land of ______________'.",
+      "ans": "Gold / Golden Land",
+      "hint": "Precious yellow metal"
+    },
+    "descriptive": {
+      "q": "Why was the Bay of Bengal historically described as a 'cultural lake' uniting India and Southeast Asia?",
+      "ans": "Sailors, scholars, merchants, and artists crossed the Bay of Bengal with regular seasonal monsoons, carrying shared religious philosophies (Hinduism, Buddhism), legal codes, Sanskrit epics, and architectural styles across both shores."
+    }
+  },
+  {
+    "page": 23,
+    "tbPage": 51,
+    "topic": "Thailand: Ramakien & Sanskrit Royal Traditions",
+    "summary": "Explores the deep Indian civilizational footprint in Thailand: the national epic 'Ramakien' (the Glory of Rama), royal court coronation ceremonies conducted by Brahmins, and towns named Ayutthaya (Ayodhya).",
+    "mcq": {
+      "q": "Thailand's national epic, celebrated in grand temple murals and masked Khon dances, is named:",
+      "options": [
+        "A) Odyssey",
+        "B) Ramakien",
+        "C) Gilgamesh",
+        "D) Aeneid"
+      ],
+      "ans": "B) Ramakien",
+      "exp": "Adapted from Sage Valmiki's Ramayana, Ramakien celebrates the triumph of virtue (Phra Ram) over evil (Thotsakan)."
+    },
+    "fill": {
+      "q": "The ancient royal capital of Thailand founded in 1350 CE is named ______________, directly derived from Ayodhya.",
+      "ans": "Ayutthaya / Phra Nakhon Si Ayutthaya",
+      "hint": "City unconquerable in war"
+    },
+    "descriptive": {
+      "q": "Provide examples showing how Sanskrit words and Hindu symbols continue to grace modern public life in Thailand.",
+      "ans": "The kings of Thailand bear the title 'Rama' (the current monarch is Rama X); Bangkok's official international airport is named Suvarnabhumi, and the mythical mount of Vishnu, Garuda, serves as the national emblem of Thailand."
+    }
+  },
+  {
+    "page": 24,
+    "tbPage": 52,
+    "topic": "The Malay Peninsula: Ancient Ports & Indian Diaspora",
+    "summary": "Reviews maritime kingdoms of the Malay Peninsula (Kedah, Srivijaya, Melaka), Sanskrit stone inscriptions, and the history of Indian diaspora workers building railways and rubber plantations.",
+    "mcq": {
+      "q": "What ancient kingdom centered on Sumatra and the Malay peninsula controlled maritime trade between India and China for centuries?",
+      "options": [
+        "A) Srivijaya Empire",
+        "B) Ottoman Empire",
+        "C) Aztec Empire",
+        "D) Byzantine Empire"
+      ],
+      "ans": "A) Srivijaya Empire",
+      "exp": "Srivijaya (7th to 12th century CE) was a thalassocratic Buddhist maritime empire maintaining vibrant trade ties with the Chola kings of Tamil Nadu."
+    },
+    "fill": {
+      "q": "The famous Hindu cave shrine near Kuala Lumpur, Malaysia dedicated to Lord Murugan is located at ______________ Caves.",
+      "ans": "Batu / Batu Caves",
+      "hint": "Limestone hill with towering golden statue"
+    },
+    "descriptive": {
+      "q": "How did the 19th and early 20th century Indian migration to the Malay Peninsula contribute to modern Malaysian society?",
+      "ans": "Indian immigrants built modern infrastructure (railroads, ports), worked on rubber and palm oil plantations, and introduced diverse food, languages (Tamil), festivals (Thaipusam, Deepavali), and professions, forming nearly 7% of Malaysia's population today."
+    }
+  },
+  {
+    "page": 25,
+    "tbPage": 53,
+    "topic": "Singapore: Modern Lion City & Multicultural Gateway",
+    "summary": "Examines Singapore's legendary founding by Sang Nila Utama (Singapura = City of the Lion in Sanskrit), its leap to premier global shipping and financial hub, and strict civic governance.",
+    "mcq": {
+      "q": "The name 'Singapore' is historically derived from two Sanskrit words: 'Simha' and 'Pura', which translate to:",
+      "options": [
+        "A) City of Gold",
+        "B) City of the Lion",
+        "C) Island of Flowers",
+        "D) Port of Pearls"
+      ],
+      "ans": "B) City of the Lion",
+      "exp": "Malay prince Sang Nila Utama named the island Singapura after spotting a majestic lion-like animal in the 13th century."
+    },
+    "fill": {
+      "q": "The term used for pedestrians illegally or carelessly crossing roads without using designated zebra crossings is called ______________.",
+      "ans": "jaywalking",
+      "hint": "Traffic violation punishable by fine"
+    },
+    "descriptive": {
+      "q": "How does Singapore balance strict civic laws (like jaywalking and cleanliness fines) with extraordinary economic prosperity?",
+      "ans": "Strict enforcement of rule-of-law creates an ultra-safe, spotless, and highly organized urban environment that attracts multinational corporations, world trade, and international tourism, ensuring immense efficiency and public discipline."
+    }
+  },
+  {
+    "page": 26,
+    "tbPage": 54,
+    "topic": "Singapore: Tamil Official Language & Cultural Harmony",
+    "summary": "Celebrates Singapore's rich multicultural matrix: ethnic harmony between Chinese, Malay, and Indian communities; Tamil recognized as one of 4 official constitutional languages.",
+    "mcq": {
+      "q": "Which Indian language holds the official status of a national language alongside English, Malay, and Mandarin in Singapore?",
+      "options": [
+        "A) Bengali",
+        "B) Tamil",
+        "C) Punjabi",
+        "D) Gujarati"
+      ],
+      "ans": "B) Tamil",
+      "exp": "Tamil has been an official language since Singapore's independence in 1965, used on currency, road signs, parliament, and schools."
+    },
+    "fill": {
+      "q": "Ethnic Indians constitute approximately ______________ percent of Singapore's resident population.",
+      "ans": "9 / 9%",
+      "hint": "Between 7% and 10%"
+    },
+    "descriptive": {
+      "q": "Why is the preservation of multilingualism in Singapore a benchmark for multicultural societies worldwide?",
+      "ans": "By according equal constitutional status to Tamil alongside English, Mandarin, and Malay, Singapore guarantees inclusive representation, preserves community cultural pride, and prevents racial disenfranchisement."
+    }
+  },
+  {
+    "page": 27,
+    "tbPage": 55,
+    "topic": "Indonesia: The Grand Island Archipelago",
+    "summary": "Surveys Indonesia, the world's largest island nation (17,000+ islands). Traces historical Hindu-Buddhist kingdoms (Mataram, Majapahit), and architectural wonders of Borobudur and Prambanan.",
+    "mcq": {
+      "q": "What is the largest Buddhist temple monument in the world, built in central Java, Indonesia during the 8th-9th century?",
+      "options": [
+        "A) Angkor Wat",
+        "B) Borobudur",
+        "C) Shwedagon Pagoda",
+        "D) Wat Arun"
+      ],
+      "ans": "B) Borobudur",
+      "exp": "Borobudur is a stepped pyramidal stupa featuring 504 Buddha statues and 2,672 intricate narrative relief panels."
+    },
+    "fill": {
+      "q": "The largest Hindu temple complex in Indonesia dedicated to the Trimurti (Brahma, Vishnu, Shiva) is ______________ in Java.",
+      "ans": "Prambanan",
+      "hint": "UNESCO World Heritage Hindu temple"
+    },
+    "descriptive": {
+      "q": "Describe how Indonesian national identity proudly weaves ancient Indian epics into its contemporary culture.",
+      "ans": "Indonesia's national coat of arms is the sacred bird Garuda; its premier national airline is Garuda Indonesia; and the shadow-puppet theater (Wayang Kulit) depicting the Mahabharata and Ramayana is cherished by citizens of all faiths."
+    }
+  },
+  {
+    "page": 28,
+    "tbPage": 56,
+    "topic": "The Pacific Ring of Fire: Volcanic & Tsunami Resilience",
+    "summary": "Investigates the geological volatility of Indonesia: located along the Pacific Ring of Fire where tectonic plates collide, creating hundreds of active volcanoes, frequent earthquakes, and tsunami risks.",
+    "mcq": {
+      "q": "Why is Indonesia subject to some of the world's most frequent volcanic eruptions and earthquakes?",
+      "options": [
+        "A) Due to heavy monsoon rain",
+        "B) Because it is situated directly on the Pacific 'Ring of Fire' where tectonic plates subduct",
+        "C) Because the islands are made of ice",
+        "D) Due to high ocean waves"
+      ],
+      "ans": "B) Because it is situated directly on the Pacific 'Ring of Fire' where tectonic plates subduct",
+      "exp": "The Indo-Australian, Eurasian, and Pacific plates continuously grind together underneath the Indonesian archipelago."
+    },
+    "fill": {
+      "q": "The cataclysmic ocean wave generated by undersea earthquakes or volcanic collapses is known in Japanese and worldwide as a ______________.",
+      "ans": "tsunami",
+      "hint": "Harbor wave"
+    },
+    "descriptive": {
+      "q": "What measures have Indian Ocean nations implemented since the devastating 2004 tsunami to protect coastal communities?",
+      "ans": "Countries established the Indian Ocean Tsunami Warning and Mitigation System (IOTWMS) featuring deep-ocean tsunami buoys (BART), seismic monitoring stations, coastal sirens, and automated community evacuation drills."
+    }
+  },
+  {
+    "page": 29,
+    "tbPage": 57,
+    "topic": "The Persian Gulf & Arabian Sea: Westward Maritime Horizons",
+    "summary": "Shifts to India's western maritime neighbourhood across the Arabian Sea: ancient maritime relations with Oman, the UAE, Kuwait, Bahrain, and the Persian Gulf dating back to the Bronze Age.",
+    "mcq": {
+      "q": "What ancient Mesopotamian cuneiform tablets name the Indus Valley civilization as 'Meluhha' and Oman as:",
+      "options": [
+        "A) Magan",
+        "B) Dilmun",
+        "C) Atlantis",
+        "D) Elam"
+      ],
+      "ans": "A) Magan",
+      "exp": "Bronze Age records describe Magan as the principal supplier of high-grade copper and diorite stone to Sumerian cities."
+    },
+    "fill": {
+      "q": "Ancient Indus Valley merchants sailed across the Arabian Sea in sturdy wooden ships known traditionally as ______________.",
+      "ans": "Dhows / Dhow",
+      "hint": "Lateen-rigged Arabian/Indian trading vessel"
+    },
+    "descriptive": {
+      "q": "Why has the Arabian Sea historically been a bridge of peace and trade rather than a barrier between India and West Asia?",
+      "ans": "Predictable monsoon winds allowed fast round-trip seasonal voyages. Merchants traded textiles, pepper, pearls, and frankincense without military navies disrupting peaceful commercial exchange."
+    }
+  },
+  {
+    "page": 30,
+    "tbPage": 58,
+    "topic": "Oman: The Land of Copper & Frankincense",
+    "summary": "Examines Oman's ancient trade role: rich copper ore mines in the Hajar mountains (ingots matching Harappan metallurgy), and the incense tree resin Frankincense traded worldwide for incense and medicine.",
+    "mcq": {
+      "q": "What valuable aromatic tree resin harvested in the Dhofar mountains of Oman was considered as precious as gold in the ancient world?",
+      "options": [
+        "A) Rubber",
+        "B) Frankincense (Luban)",
+        "C) Maple syrup",
+        "D) Pine tar"
+      ],
+      "ans": "B) Frankincense (Luban)",
+      "exp": "Frankincense was burned in temples of Egypt, Rome, Greece, and India, creating legendary wealth for southern Arabian kingdoms."
+    },
+    "fill": {
+      "q": "Archaeologists have verified that ancient 5,000-year-old copper ingots found at Harappan sites matched the metallurgical signature of mines in ______________.",
+      "ans": "Oman / Magan",
+      "hint": "Sultanate on the Arabian Peninsula"
+    },
+    "descriptive": {
+      "q": "How does the traditional maritime shipbuilding heritage of Sur in Oman illustrate centuries-old cultural ties with Indian shipbuilders?",
+      "ans": "Shipwrights in Sur crafted deep-sea Dhows using teak timber imported directly from the forests of Kerala, India, using coconut-coir stitched joints and design techniques shared across Indian Ocean shipyards."
+    }
+  },
+  {
+    "page": 31,
+    "tbPage": 59,
+    "topic": "Oman: India's Strategic Maritime Defence Partner",
+    "summary": "Explores modern Indo-Omani relations: Oman is India's oldest and closest defence partner in the Gulf; joint naval exercises (Naseem Al Bahr), and strategic access to the Port of Duqm for Indian naval logistics.",
+    "mcq": {
+      "q": "Which deep-water port in Oman grants logistics and maintenance access to the Indian Navy to support anti-piracy patrols in the western Indian Ocean?",
+      "options": [
+        "A) Port of Duqm",
+        "B) Port of Rotterdam",
+        "C) Port of Singapore",
+        "D) Port of Shanghai"
+      ],
+      "ans": "A) Port of Duqm",
+      "exp": "Duqm overlooks the Arabian Sea and Gulf of Oman, allowing rapid deployment for humanitarian aid and maritime security."
+    },
+    "fill": {
+      "q": "The bilateral naval combat exercise conducted regularly between the Indian Navy and Royal Navy of Oman is named 'Naseem Al ______________'.",
+      "ans": "Bahr",
+      "hint": "Arabic for 'Sea Breeze'"
+    },
+    "descriptive": {
+      "q": "Why is peace and security in the Strait of Hormuz and Arabian Sea vital for India's national energy security?",
+      "ans": "Over 60% of India's crude oil imports and large shipments of liquefied natural gas (LNG) pass through the Strait of Hormuz. Any military conflict or piracy threatens immediate blackouts and fuel price shocks across India."
+    }
+  },
+  {
+    "page": 32,
+    "tbPage": 60,
+    "topic": "Chapter Exercises, SAGAR Doctrine & Future Outlook",
+    "summary": "Synthesizes the chapter's core themes: India's doctrine of SAGAR (Security And Growth for All in the Region), distinguishing land vs. maritime borders, and evaluating cross-border student collaborations.",
+    "mcq": {
+      "q": "What does the diplomatic acronym 'SAGAR', championed by India for the Indian Ocean region, stand for?",
+      "options": [
+        "A) Solar And Green Agriculture Revolution",
+        "B) Security And Growth for All in the Region",
+        "C) Strategic Arms Guarding Arabian Routes",
+        "D) Satellite Alert Grid Across Radar"
+      ],
+      "ans": "B) Security And Growth for All in the Region",
+      "exp": "SAGAR is India's vision of cooperative regional economic development, marine conservation, and collective maritime security."
+    },
+    "fill": {
+      "q": "The timeless Indian philosophical ethos of 'Vasudhaiva Kutumbakam' proclaims that 'The Whole World is One ______________'.",
+      "ans": "Family / Universal Family",
+      "hint": "Deep civilizational message of universal unity"
+    },
+    "descriptive": {
+      "q": "As a student of Class 7, write a reflective paragraph on why learning about our neighbours' geography, history, and culture helps build a peaceful world.",
+      "ans": "Understanding our neighbours breaks down stereotypes and prejudices. When we recognize that children across our borders cherish similar stories, festivals, food, and environmental aspirations, we learn to resolve differences through mutual empathy and collaboration rather than conflict."
+    }
+  }
+]

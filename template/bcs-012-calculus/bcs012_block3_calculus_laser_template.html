@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BCS-012 Basic Mathematics • Block-3: Calculus • Master Laser Template</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       NEXTSEM PROFESSIONAL LASER PRINT WORKBOOK TEMPLATE
+       Target: BCA 1st Semester • BCS-012 Basic Mathematics • Block-3: Calculus
+       Optimized for: 600+ DPI Monochrome Laser Printers & Clean Screen Reading
+       Page Size: Exact A4 Portrait (210mm x 297mm)
+       Contrast: 100% Solid Black (#000000) Rules & Pure White Background
+       ========================================================================== */
+
+    @page {
+      size: A4 portrait;
+      margin: 8mm 8mm 8mm 8mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      background-color: #f1f5f9;
+      color: #000000;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13px;
+      line-height: 1.42;
+    }
+
+    /* Screen Top Toolbar */
+    .screen-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    }
+    .screen-toolbar h1 {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: #334155;
+    }
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    /* Outer Wrapper */
+    .sheets-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 24px 0 60px 0;
+    }
+
+    /* Strict A4 Page */
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      height: auto;
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      padding: 10mm 12mm 10mm 12mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    @media print {
+      body {
+        background: transparent;
+      }
+      .screen-toolbar {
+        display: none !important;
+      }
+      .sheets-wrapper {
+        padding: 0;
+        gap: 0;
+      }
+      .a4-page {
+        box-shadow: none !important;
+        margin: 0 !important;
+        width: 100% !important;
+        min-height: 297mm !important;
+        height: auto !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        padding: 4mm 6mm 6mm 6mm !important;
+      }
+    }
+
+    /* Header Block */
+    .master-header {
+      border: 2px solid #000000;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+    .top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid #000000;
+      padding-bottom: 5px;
+      margin-bottom: 5px;
+    }
+    .course-badge {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border: 1.5px solid #000000;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #f8fafc;
+    }
+    .platform-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .block-title {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      text-transform: uppercase;
+    }
+    .unit-tag {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #000000;
+    }
+
+    /* Content Layout */
+    .page-content {
+      flex-grow: 1;
+    }
+
+    /* Note & Concept Boxes */
+    .laser-box {
+      border: 1.8px solid #000000;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      background: #ffffff;
+    }
+    .laser-box.thick {
+      border-width: 2.2px;
+    }
+    .laser-box.callout {
+      border-left: 5px solid #000000;
+    }
+    .box-title {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      border-bottom: 1.5px dashed #000000;
+      padding-bottom: 3px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .box-title .pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border: 1.2px solid #000000;
+      border-radius: 12px;
+      background: #f1f5f9;
+    }
+
+    /* Grids */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    /* Math Formula Display (Laser Crisp Fractions) */
+    .formula-card {
+      border: 1.8px solid #000000;
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin: 5px 0;
+      text-align: center;
+      background: #fafafa;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      padding: 0 3px;
+      font-size: 0.9em;
+    }
+    .frac .num {
+      border-bottom: 1.4px solid #000000;
+      padding-bottom: 1px;
+    }
+    .frac .den {
+      padding-top: 1px;
+    }
+
+    /* Problem Worksheet Grid (Interactive Student Workspace) */
+    .worksheet-item {
+      border: 1.6px solid #000000;
+      border-radius: 5px;
+      padding: 7px 9px;
+      margin-bottom: 8px;
+      background: #ffffff;
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 12.5px;
+      border-bottom: 1px solid #000000;
+      padding-bottom: 3px;
+      margin-bottom: 5px;
+    }
+    .q-marks {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .workspace-area {
+      min-height: 52px;
+      border: 1px dashed #718096;
+      border-radius: 4px;
+      margin-top: 5px;
+      background: #ffffff;
+      position: relative;
+    }
+    .workspace-label {
+      position: absolute;
+      top: 3px;
+      right: 5px;
+      font-size: 9.5px;
+      color: #718096;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+    }
+
+    /* Sharp Tables */
+    table.laser-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0;
+      font-size: 12px;
+    }
+    table.laser-table th, table.laser-table td {
+      border: 1.4px solid #000000;
+      padding: 4px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.laser-table th {
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 10.5px;
+      background: #f1f5f9;
+    }
+
+    /* Bullet lists */
+    ul.laser-list {
+      list-style-type: none;
+      padding-left: 2px;
+    }
+    ul.laser-list li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 3px;
+      font-size: 12.5px;
+    }
+    ul.laser-list li::before {
+      content: "▪";
+      position: absolute;
+      left: 2px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    /* Footer */
+    .master-footer {
+      border-top: 1.8px solid #000000;
+      padding-top: 5px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .footer-left {
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .footer-center {
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen Floating Toolbar for Quick Printing -->
+  <div class="screen-toolbar">
+    <h1>
+      <span>📐</span>
+      <span>BCA 1st Sem • BCS-012 Basic Mathematics • Block-3: Calculus Master Template</span>
+    </h1>
+    <div class="btn-group">
+      <button class="btn" onclick="window.print()">
+        <span>🖨️ Print / Save as PDF</span>
+      </button>
+      <button class="btn btn-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <span>⬆️ Top</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="sheets-wrapper">
+
+    <!-- ====================================================================
+         PAGE 1: UNIT 1 - DIFFERENTIAL CALCULUS (LIMITS, DERIVATIVES, RULES)
+         ==================================================================== -->
+    <div class="a4-page">
+      <div>
+        <div class="master-header">
+          <div class="top-meta">
+            <span class="course-badge">IGNOU BCA • 1st Semester • BCS-012</span>
+            <span class="platform-tag">worksheet.nextsem.online</span>
+          </div>
+          <div class="title-row">
+            <div>
+              <div class="block-title">Block-3: Calculus</div>
+              <div style="font-size: 12px; font-weight: 600;">Unit 1: Differential Calculus (Limits, Continuity & Derivatives)</div>
+            </div>
+            <div class="unit-tag">SHEET 01 / 04</div>
+          </div>
+        </div>
+
+        <div class="page-content">
+          <!-- Concept 1: Limits & Continuity -->
+          <div class="laser-box thick">
+            <div class="box-title">
+              <span>1. Fundamental Limits & Continuity Criteria</span>
+              <span class="pill">Core Exam Weightage</span>
+            </div>
+            <div class="two-col" style="margin-bottom: 2px;">
+              <div>
+                <p><b>Condition for Existence of Limit at x = a:</b></p>
+                <div class="formula-card">LHL = RHL = Finite Value &nbsp;&rarr;&nbsp; lim<sub>x&rarr;a<sup>-</sup></sub> f(x) = lim<sub>x&rarr;a<sup>+</sup></sub> f(x)</div>
+                <p style="font-size: 12px; margin-top: 3px;"><b>Continuity at x = a:</b> f(x) is continuous if and only if:</p>
+                <div class="formula-card">lim<sub>x&rarr;a</sub> f(x) = f(a) &nbsp;&nbsp; [Limit equals Function Value]</div>
+              </div>
+              <div>
+                <b>Standard Standard Algebraic & Trig Limits:</b>
+                <ul class="laser-list" style="margin-top: 4px;">
+                  <li>lim<sub>x&rarr;a</sub> <span class="frac"><span class="num">x<sup>n</sup> - a<sup>n</sup></span><span class="den">x - a</span></span> = n &middot; a<sup>n-1</sup></li>
+                  <li>lim<sub>&theta;&rarr;0</sub> <span class="frac"><span class="num">sin &theta;</span><span class="den">&theta;</span></span> = 1 &nbsp;|&nbsp; lim<sub>&theta;&rarr;0</sub> <span class="frac"><span class="num">tan &theta;</span><span class="den">&theta;</span></span> = 1</li>
+                  <li>lim<sub>x&rarr;0</sub> <span class="frac"><span class="num">e<sup>x</sup> - 1</span><span class="den">x</span></span> = 1 &nbsp;|&nbsp; lim<sub>x&rarr;0</sub> <span class="frac"><span class="num">log(1+x)</span><span class="den">x</span></span> = 1</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Concept 2: Derivatives by First Principle & Standard Table -->
+          <div class="laser-box">
+            <div class="box-title">
+              <span>2. Derivative from First Principle & Master Differentiation Rules</span>
+              <span class="pill">Formulas</span>
+            </div>
+            <div class="formula-card" style="font-size: 13.5px; margin: 4px 0;">
+              f&prime;(x) = <span class="frac"><span class="num">dy</span><span class="den">dx</span></span> = lim<sub>h&rarr;0</sub> <span class="frac"><span class="num">f(x + h) - f(x)</span><span class="den">h</span></span>
+            </div>
+            <table class="laser-table">
+              <thead>
+                <tr>
+                  <th>Function f(x)</th>
+                  <th>Derivative f&prime;(x)</th>
+                  <th>Operational Rule</th>
+                  <th>Formula</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>x<sup>n</sup></b></td>
+                  <td>n &middot; x<sup>n-1</sup></td>
+                  <td><b>Product Rule (u &middot; v)</b></td>
+                  <td><span class="frac"><span class="num">d</span><span class="den">dx</span></span>(uv) = u &middot; v&prime; + v &middot; u&prime;</td>
+                </tr>
+                <tr>
+                  <td><b>e<sup>ax</sup></b></td>
+                  <td>a &middot; e<sup>ax</sup></td>
+                  <td><b>Quotient Rule (u / v)</b></td>
+                  <td><span class="frac"><span class="num">d</span><span class="den">dx</span></span><span class="frac"><span class="num">u</span><span class="den">v</span></span> = <span class="frac"><span class="num">v &middot; u&prime; - u &middot; v&prime;</span><span class="den">v<sup>2</sup></span></span></td>
+                </tr>
+                <tr>
+                  <td><b>ln(x) / log<sub>e</sub>(x)</b></td>
+                  <td><span class="frac"><span class="num">1</span><span class="den">x</span></span> &nbsp; (x &gt; 0)</td>
+                  <td><b>Chain Rule (Function of Function)</b></td>
+                  <td><span class="frac"><span class="num">dy</span><span class="den">dx</span></span> = <span class="frac"><span class="num">dy</span><span class="den">du</span></span> &middot; <span class="frac"><span class="num">du</span><span class="den">dx</span></span></td>
+                </tr>
+                <tr>
+                  <td><b>sin(x) / cos(x)</b></td>
+                  <td>cos(x) / -sin(x)</td>
+                  <td><b>Parametric Form x=f(t), y=g(t)</b></td>
+                  <td><span class="frac"><span class="num">dy</span><span class="den">dx</span></span> = <span class="frac"><span class="num">dy/dt</span><span class="den">dx/dt</span></span> &nbsp; (dx/dt &ne; 0)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Worksheet Section for Students -->
+          <div class="laser-box callout">
+            <div class="box-title">
+              <span>3. Check Your Progress • Practice Problems</span>
+              <span class="pill">Student Solve Workspace</span>
+            </div>
+            
+            <div class="worksheet-item">
+              <div class="q-header">
+                <span>Q1. If y = x<sup>x</sup> + (sin x)<sup>cos x</sup>, find <span class="frac"><span class="num">dy</span><span class="den">dx</span></span> using logarithmic differentiation.</span>
+                <span class="q-marks">[5 Marks]</span>
+              </div>
+              <div class="workspace-area">
+                <span class="workspace-label">Working Space</span>
+              </div>
+            </div>
+
+            <div class="worksheet-item" style="margin-bottom: 0;">
+              <div class="q-header">
+                <span>Q2. Find <span class="frac"><span class="num">dy</span><span class="den">dx</span></span> if x = a(cos &theta; + &theta; sin &theta;) and y = a(sin &theta; - &theta; cos &theta;).</span>
+                <span class="q-marks">[5 Marks]</span>
+              </div>
+              <div class="workspace-area">
+                <span class="workspace-label">Working Space</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="master-footer">
+        <div class="footer-left">BCS-012 Master Worksheet Template</div>
+        <div class="footer-center">Laser Monochrome 600+ DPI Profile • NextSem Education Hub</div>
+        <div class="footer-right">Sheet 1 of 4</div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         PAGE 2: UNIT 2 - APPLICATIONS OF DIFFERENTIAL CALCULUS
+         ==================================================================== -->
+    <div class="a4-page">
+      <div>
+        <div class="master-header">
+          <div class="top-meta">
+            <span class="course-badge">IGNOU BCA • 1st Semester • BCS-012</span>
+            <span class="platform-tag">worksheet.nextsem.online</span>
+          </div>
+          <div class="title-row">
+            <div>
+              <div class="block-title">Block-3: Calculus</div>
+              <div style="font-size: 12px; font-weight: 600;">Unit 2: Simple Applications of Differential Calculus (Rate of Change, Maxima & Minima)</div>
+            </div>
+            <div class="unit-tag">SHEET 02 / 04</div>
+          </div>
+        </div>
+
+        <div class="page-content">
+          <!-- Concept 1: Rate of Change -->
+          <div class="two-col">
+            <div class="laser-box thick">
+              <div class="box-title">
+                <span>1. Rate of Change of Quantities</span>
+                <span class="pill">Application</span>
+              </div>
+              <p>If y = f(x), then <span class="frac"><span class="num">dy</span><span class="den">dx</span></span> represents the instantaneous rate of change of y with respect to x.</p>
+              <div class="formula-card">
+                <span class="frac"><span class="num">dy</span><span class="den">dt</span></span> = <span class="frac"><span class="num">dy</span><span class="den">dx</span></span> &middot; <span class="frac"><span class="num">dx</span><span class="den">dt</span></span> &nbsp; [Related Rates]
+              </div>
+              <ul class="laser-list">
+                <li><b>Circular Ripple:</b> Area A = &pi;r<sup>2</sup> &rarr; <span class="frac"><span class="num">dA</span><span class="den">dt</span></span> = 2&pi;r &middot; <span class="frac"><span class="num">dr</span><span class="den">dt</span></span></li>
+                <li><b>Spherical Balloon:</b> Volume V = <span class="frac"><span class="num">4</span><span class="den">3</span></span>&pi;r<sup>3</sup> &rarr; <span class="frac"><span class="num">dV</span><span class="den">dt</span></span> = 4&pi;r<sup>2</sup> &middot; <span class="frac"><span class="num">dr</span><span class="den">dt</span></span></li>
+              </ul>
+            </div>
+
+            <div class="laser-box thick">
+              <div class="box-title">
+                <span>2. Increasing & Decreasing Functions</span>
+                <span class="pill">Interval Test</span>
+              </div>
+              <p>Let f be continuous on [a,b] and differentiable on (a,b):</p>
+              <ul class="laser-list" style="margin-top: 4px;">
+                <li><b>Strictly Increasing:</b> f&prime;(x) &gt; 0 for all x &isin; (a,b).</li>
+                <li><b>Strictly Decreasing:</b> f&prime;(x) &lt; 0 for all x &isin; (a,b).</li>
+                <li><b>Constant Function:</b> f&prime;(x) = 0 for all x &isin; (a,b).</li>
+                <li><b>Critical Points:</b> Points where f&prime;(x) = 0 or f&prime;(x) does not exist.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Concept 2: Maxima & Minima Algorithm -->
+          <div class="laser-box callout">
+            <div class="box-title">
+              <span>3. Step-by-Step Second Derivative Test for Maxima & Minima</span>
+              <span class="pill">Sure-Shot Algorithm</span>
+            </div>
+            <div class="three-col" style="margin-bottom:0;">
+              <div style="border: 1.2px solid #000; border-radius: 4px; padding: 6px; text-align: center;">
+                <b>Step 1: First Derivative</b>
+                <p style="font-size: 11.5px; margin-top: 2px;">Find f&prime;(x) and set f&prime;(x) = 0 to get critical numbers c<sub>1</sub>, c<sub>2</sub>.</p>
+              </div>
+              <div style="border: 1.2px solid #000; border-radius: 4px; padding: 6px; text-align: center;">
+                <b>Step 2: Second Derivative</b>
+                <p style="font-size: 11.5px; margin-top: 2px;">Compute f&Prime;(x) = <span class="frac"><span class="num">d<sup>2</sup>y</span><span class="den">dx<sup>2</sup></span></span> and evaluate at x = c.</p>
+              </div>
+              <div style="border: 1.2px solid #000; border-radius: 4px; padding: 6px; text-align: center;">
+                <b>Step 3: Decision Rule</b>
+                <p style="font-size: 11px; margin-top: 2px;">f&Prime;(c) &lt; 0 &rarr; <b>Local Maximum</b><br>f&Prime;(c) &gt; 0 &rarr; <b>Local Minimum</b><br>f&Prime;(c) = 0 &rarr; <b>Test Inconclusive</b></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Practice Worksheet -->
+          <div class="laser-box">
+            <div class="box-title">
+              <span>4. Applied Calculus Worksheet Problems</span>
+              <span class="pill">Student Solve Workspace</span>
+            </div>
+
+            <div class="worksheet-item">
+              <div class="q-header">
+                <span>Q1. Find two positive numbers whose sum is 16 and the sum of whose squares is minimum.</span>
+                <span class="q-marks">[5 Marks]</span>
+              </div>
+              <div class="workspace-area">
+                <span class="workspace-label">Working Space</span>
+              </div>
+            </div>
+
+            <div class="worksheet-item" style="margin-bottom: 0;">
+              <div class="q-header">
+                <span>Q2. The radius of a circular ripple is increasing at 3 m/s. How fast is the area increasing when r = 10 m?</span>
+                <span class="q-marks">[5 Marks]</span>
+              </div>
+              <div class="workspace-area">
+                <span class="workspace-label">Working Space</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="master-footer">
+        <div class="footer-left">BCS-012 Master Worksheet Template</div>
+        <div class="footer-center">Laser Monochrome 600+ DPI Profile • NextSem Education Hub</div>
+        <div class="footer-right">Sheet 2 of 4</div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         PAGE 3: UNIT 3 - INTEGRATION (RULES, SUBSTITUTION, PARTS, PARTIAL)
+         ==================================================================== -->
+    <div class="a4-page">
+      <div>
+        <div class="master-header">
+          <div class="top-meta">
+            <span class="course-badge">IGNOU BCA • 1st Semester • BCS-012</span>
+            <span class="platform-tag">worksheet.nextsem.online</span>
+          </div>
+          <div class="title-row">
+            <div>
+              <div class="block-title">Block-3: Calculus</div>
+              <div style="font-size: 12px; font-weight: 600;">Unit 3: Integration (Indefinite Integrals, Substitution & Parts)</div>
+            </div>
+            <div class="unit-tag">SHEET 03 / 04</div>
+          </div>
+        </div>
+
+        <div class="page-content">
+          <!-- Core Integration Techniques -->
+          <div class="laser-box thick">
+            <div class="box-title">
+              <span>1. Master Methods of Integration</span>
+              <span class="pill">Core Methods</span>
+            </div>
+            <div class="two-col" style="margin-bottom:0;">
+              <div>
+                <b>A. Method of Substitution:</b>
+                <p style="font-size: 12px;">When integrand contains function & its derivative:</p>
+                <div class="formula-card">&int; f(g(x)) &middot; g&prime;(x) dx = &int; f(u) du &nbsp; [Put u = g(x)]</div>
+                <b>B. Integration of Rational Functions:</b>
+                <p style="font-size: 12px;">Resolve into Partial Fractions: <span class="frac"><span class="num">px + q</span><span class="den">(x-a)(x-b)</span></span> = <span class="frac"><span class="num">A</span><span class="den">x-a</span></span> + <span class="frac"><span class="num">B</span><span class="den">x-b</span></span></p>
+              </div>
+              <div>
+                <b>C. Integration by Parts (ILATE Rule):</b>
+                <p style="font-size: 12px;">Priority: <b>I</b>nverse, <b>L</b>ogarithmic, <b>A</b>lgebraic, <b>T</b>rigonometric, <b>E</b>xponential.</p>
+                <div class="formula-card">&int; u &middot; v dx = u &int; v dx - &int; [ u&prime; &int; v dx ] dx</div>
+                <p style="font-size: 11.5px;">Example: &int; x &middot; e<sup>x</sup> dx = x &middot; e<sup>x</sup> - &int; 1 &middot; e<sup>x</sup> dx = x e<sup>x</sup> - e<sup>x</sup> + C</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Master Standard Integrals Table -->
+          <div class="laser-box">
+            <div class="box-title">
+              <span>2. Indefinite Integrals Quick Reference Table</span>
+              <span class="pill">Cheat Sheet</span>
+            </div>
+            <table class="laser-table">
+              <thead>
+                <tr>
+                  <th style="width: 25%;">Integrand</th>
+                  <th style="width: 25%;">Integral (+ C)</th>
+                  <th style="width: 25%;">Integrand</th>
+                  <th style="width: 25%;">Integral (+ C)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>&int; x<sup>n</sup> dx</b> (n &ne; -1)</td>
+                  <td><span class="frac"><span class="num">x<sup>n+1</sup></span><span class="den">n+1</span></span></td>
+                  <td><b>&int; <span class="frac"><span class="num">1</span><span class="den">x</span></span> dx</b></td>
+                  <td>ln|x|</td>
+                </tr>
+                <tr>
+                  <td><b>&int; e<sup>ax</sup> dx</b></td>
+                  <td><span class="frac"><span class="num">1</span><span class="den">a</span></span> e<sup>ax</sup></td>
+                  <td><b>&int; a<sup>x</sup> dx</b></td>
+                  <td><span class="frac"><span class="num">a<sup>x</sup></span><span class="den">ln a</span></span></td>
+                </tr>
+                <tr>
+                  <td><b>&int; sin(ax) dx</b></td>
+                  <td>- <span class="frac"><span class="num">1</span><span class="den">a</span></span> cos(ax)</td>
+                  <td><b>&int; cos(ax) dx</b></td>
+                  <td><span class="frac"><span class="num">1</span><span class="den">a</span></span> sin(ax)</td>
+                </tr>
+                <tr>
+                  <td><b>&int; <span class="frac"><span class="num">1</span><span class="den">a<sup>2</sup> + x<sup>2</sup></span></span> dx</b></td>
+                  <td><span class="frac"><span class="num">1</span><span class="den">a</span></span> tan<sup>-1</sup><span class="frac"><span class="num">x</span><span class="den">a</span></span></td>
+                  <td><b>&int; <span class="frac"><span class="num">1</span><span class="den">&radic;(a<sup>2</sup> - x<sup>2</sup>)</span></span> dx</b></td>
+                  <td>sin<sup>-1</sup><span class="frac"><span class="num">x</span><span class="den">a</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Practice Problems -->
+          <div class="laser-box callout">
+            <div class="box-title">
+              <span>3. Check Your Progress • Integral Calculus Workspace</span>
+              <span class="pill">Student Solve Workspace</span>
+            </div>
+
+            <div class="worksheet-item">
+              <div class="q-header">
+                <span>Q1. Evaluate: &int; x &middot; ln(x) dx by using integration by parts.</span>
+                <span class="q-marks">[5 Marks]</span>
+              </div>
+              <div class="workspace-area">
+                <span class="workspace-label">Working Space</span>
+              </div>
+            </div>
+
+            <div class="worksheet-item" style="margin-bottom:0;">
+              <div class="q-header">
+                <span>Q2. Evaluate: &int; <span class="frac"><span class="num">2x + 1</span><span class="den">(x + 1)(x + 2)</span></span> dx using partial fractions.</span>
+                <span class="q-marks">[5 Marks]</span>
+              </div>
+              <div class="workspace-area">
+                <span class="workspace-label">Working Space</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="master-footer">
+        <div class="footer-left">BCS-012 Master Worksheet Template</div>
+        <div class="footer-center">Laser Monochrome 600+ DPI Profile • NextSem Education Hub</div>
+        <div class="footer-right">Sheet 3 of 4</div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         PAGE 4: UNIT 4 - APPLICATIONS OF INTEGRAL CALCULUS (DEFINITE & AREA)
+         ==================================================================== -->
+    <div class="a4-page">
+      <div>
+        <div class="master-header">
+          <div class="top-meta">
+            <span class="course-badge">IGNOU BCA • 1st Semester • BCS-012</span>
+            <span class="platform-tag">worksheet.nextsem.online</span>
+          </div>
+          <div class="title-row">
+            <div>
+              <div class="block-title">Block-3: Calculus</div>
+              <div style="font-size: 12px; font-weight: 600;">Unit 4: Applications of Integral Calculus (Definite Integrals, Area & Arc Length)</div>
+            </div>
+            <div class="unit-tag">SHEET 04 / 04</div>
+          </div>
+        </div>
+
+        <div class="page-content">
+          <!-- Definite Integrals & Properties -->
+          <div class="laser-box thick">
+            <div class="box-title">
+              <span>1. Fundamental Theorem of Calculus & Definite Properties</span>
+              <span class="pill">Theory & Properties</span>
+            </div>
+            <div class="two-col" style="margin-bottom:0;">
+              <div>
+                <p><b>Fundamental Theorem:</b> If F&prime;(x) = f(x), then:</p>
+                <div class="formula-card">&int;<sub>a</sub><sup>b</sup> f(x) dx = [ F(x) ]<sub>a</sub><sup>b</sup> = F(b) - F(a)</div>
+                <p style="font-size:12px;"><b>Area Under Curve y = f(x):</b> Area A = &int;<sub>a</sub><sup>b</sup> y dx</p>
+                <p style="font-size:12px;"><b>Area Between Curves y<sub>1</sub> &amp; y<sub>2</sub>:</b> A = &int;<sub>a</sub><sup>b</sup> [y<sub>upper</sub> - y<sub>lower</sub>] dx</p>
+              </div>
+              <div>
+                <b>Crucial Definite Integral Properties:</b>
+                <ul class="laser-list" style="margin-top:2px;">
+                  <li>&int;<sub>a</sub><sup>b</sup> f(x) dx = - &int;<sub>b</sub><sup>a</sup> f(x) dx</li>
+                  <li>&int;<sub>a</sub><sup>b</sup> f(x) dx = &int;<sub>a</sub><sup>c</sup> f(x) dx + &int;<sub>c</sub><sup>b</sup> f(x) dx</li>
+                  <li><b>Odd Function:</b> f(-x) = -f(x) &rarr; <b>&int;<sub>-a</sub><sup>a</sup> f(x) dx = 0</b></li>
+                  <li><b>Even Function:</b> f(-x) = f(x) &rarr; <b>&int;<sub>-a</sub><sup>a</sup> f(x) dx = 2 &int;<sub>0</sub><sup>a</sup> f(x) dx</b></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Arc Length & Applied Geometry -->
+          <div class="two-col">
+            <div class="laser-box">
+              <div class="box-title">
+                <span>2. Length of a Plane Curve (Arc Length)</span>
+                <span class="pill">Length Formula</span>
+              </div>
+              <p>Length of curve y = f(x) from x = a to x = b:</p>
+              <div class="formula-card">L = &int;<sub>a</sub><sup>b</sup> &radic;[ 1 + (<span class="frac"><span class="num">dy</span><span class="den">dx</span></span>)<sup>2</sup> ] dx</div>
+              <p style="font-size:11.5px;">For parametric curve x = f(t), y = g(t):<br>L = &int;<sub>t<sub>1</sub></sub><sup>t<sub>2</sub></sup> &radic;[ (<span class="frac"><span class="num">dx</span><span class="den">dt</span></span>)<sup>2</sup> + (<span class="frac"><span class="num">dy</span><span class="den">dt</span></span>)<sup>2</sup> ] dt</p>
+            </div>
+
+            <div class="laser-box">
+              <div class="box-title">
+                <span>3. Block-3 Complete Exam Checklist</span>
+                <span class="pill">Revision Plan</span>
+              </div>
+              <ul class="laser-list">
+                <li>Check Left-Hand &amp; Right-Hand limits for piecewise functions.</li>
+                <li>Apply logarithmic differentiation when variable raised to power variable.</li>
+                <li>Confirm critical points and evaluate f&Prime;(x) sign for optimization.</li>
+                <li>Use definite integral symmetry (Odd/Even) to evaluate limits quickly.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Final Practice Problems -->
+          <div class="laser-box callout">
+            <div class="box-title">
+              <span>4. Final Exam Assessment Problems</span>
+              <span class="pill">Student Solve Workspace</span>
+            </div>
+
+            <div class="worksheet-item">
+              <div class="q-header">
+                <span>Q1. Find the area enclosed by the parabola y = x<sup>2</sup> and the straight line y = 4.</span>
+                <span class="q-marks">[5 Marks]</span>
+              </div>
+              <div class="workspace-area">
+                <span class="workspace-label">Working Space</span>
+              </div>
+            </div>
+
+            <div class="worksheet-item" style="margin-bottom:0;">
+              <div class="q-header">
+                <span>Q2. Evaluate the definite integral: &int;<sub>-&pi;/2</sub><sup>&pi;/2</sup> sin<sup>5</sup>(x) &middot; cos<sup>4</sup>(x) dx using properties.</span>
+                <span class="q-marks">[5 Marks]</span>
+              </div>
+              <div class="workspace-area">
+                <span class="workspace-label">Working Space</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="master-footer">
+        <div class="footer-left">BCS-012 Master Worksheet Template</div>
+        <div class="footer-center">Laser Monochrome 600+ DPI Profile • NextSem Education Hub</div>
+        <div class="footer-right">Sheet 4 of 4 • Block-3 Complete</div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Class 11 Accountancy Notes • Rectification of Errors (T.S. Grewal Pattern)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800;900&family=Nunito:wght@700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #cbd5e1;
+    font-family: 'Nunito', 'Baloo 2', sans-serif;
+    color: #0f172a;
+    line-height: 1.3;
+  }
+  .sheet-a4 {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto 12mm auto;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+  }
+  @media print {
+    body { background: #ffffff; }
+    .sheet-a4 { margin: 0; box-shadow: none; }
+  }
+
+  /* Half Worksheet / Note: EXACT 145.5mm */
+  .half-note {
+    width: 210mm;
+    height: 145.5mm;
+    padding: 6mm 10mm 4mm 10mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    background: #ffffff;
+  }
+
+  /* Center Cut Divider */
+  .cut-divider {
+    height: 6mm;
+    width: 210mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 2px dashed #334155;
+    border-bottom: 2px dashed #334155;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 8.5pt;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    user-select: none;
+  }
+
+  /* Header Band */
+  .header-band {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3px 10px;
+    border-radius: 6px;
+    border: 2px solid #0f172a;
+    margin-bottom: 4px;
+    background: #eff6ff;
+  }
+  .hw-band { background: #f0fdf4; }
+
+  .badge-tag {
+    background: #1e3a8a;
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 10pt;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .hw-badge { background: #065f46; }
+
+  .title-cluster { flex: 1; text-align: center; padding: 0 8px; }
+  .main-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 12.5pt;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.1;
+  }
+  .sub-title { font-size: 8.5pt; font-weight: 700; color: #334155; }
+  .edition-tag { font-size: 8pt; font-weight: 800; color: #1e40af; }
+
+  /* Concept Box */
+  .concept-box {
+    border: 2px solid #0f172a;
+    border-radius: 8px;
+    padding: 6px 10px;
+    background: #ffffff;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .golden-rule {
+    background: #fefce8;
+    border: 1.5px solid #eab308;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 8.5pt;
+    font-weight: 800;
+    color: #854d0e;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .types-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 4px 0;
+  }
+  .type-card {
+    border: 1.5px solid #0f172a;
+    border-radius: 6px;
+    padding: 4px;
+    background: #f8fafc;
+    text-align: center;
+  }
+  .type-name { font-size: 8.5pt; font-weight: 900; color: #1e3a8a; }
+  .type-desc { font-size: 7pt; color: #475569; margin-top: 1px; }
+
+  /* Step-by-Step Rectification Formula Table */
+  .formula-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8pt;
+    margin: 3px 0;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .formula-table th {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 3px 6px;
+    font-weight: 800;
+    border: 1px solid #0f172a;
+    font-family: 'Nunito', sans-serif;
+  }
+  .formula-table td {
+    border: 1px solid #cbd5e1;
+    padding: 3px 6px;
+  }
+  .formula-table tr:nth-child(even) { background: #f8fafc; }
+  .step-head { font-weight: 800; color: #1e40af; font-family: 'Nunito', sans-serif; }
+
+  .example-card {
+    background: #f1f5f9;
+    border: 1.5px solid #64748b;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 8pt;
+  }
+  .ex-title { font-weight: 900; color: #0f172a; margin-bottom: 2px; }
+  .ex-grid { display: grid; grid-template-columns: 1.2fr 1.2fr 1.6fr; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; }
+
+  .footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8pt;
+    font-weight: 800;
+    color: #475569;
+    padding-top: 2px;
+    border-top: 1.5px solid #cbd5e1;
+  }
+  .page-indicator {
+    font-weight: 900;
+    color: #0f172a;
+    background: #e2e8f0;
+    padding: 1px 7px;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+
+<!-- SHEET 1: CONCEPT, 4 TYPES OF ERRORS & THE 3-STEP RECTIFICATION METHOD -->
+<div class="sheet-a4">
+  <!-- TOP HALF: FUNDAMENTALS & TYPES OF ERRORS -->
+  <div class="half-note">
+    <div>
+      <div class="header-band">
+        <span class="badge-tag">NOTES • PART 1</span>
+        <div class="title-cluster">
+          <div class="main-title">Rectification of Errors (अशुद्धियों का शोधन)</div>
+          <div class="sub-title">Class 11 Accountancy • Meaning, Objectives & Classification of Errors</div>
+        </div>
+        <div class="edition-tag">T.S. GREWAL PATTERN</div>
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <div class="golden-rule">
+        <span>💡</span>
+        <span><strong>Core Principle:</strong> In Accounting, mistakes are NEVER corrected by erasing, overwriting, or tearing pages! They are strictly rectified by passing a reverse / balancing <strong>Rectifying Journal Entry</strong>.</span>
+      </div>
+
+      <div style="font-size:8.5pt; font-weight:800; color:#0f172a; margin-top:2px;">
+        📌 The 4 Fundamental Types of Accounting Errors:
+      </div>
+
+      <div class="types-grid">
+        <div class="type-card">
+          <div class="type-name">1. Error of Omission</div>
+          <div class="type-desc">Transaction completely or partially omitted from being recorded in books.</div>
+        </div>
+        <div class="type-card">
+          <div class="type-name">2. Error of Commission</div>
+          <div class="type-desc">Wrong amount, wrong side, wrong subsidiary book, or incorrect casting/totaling.</div>
+        </div>
+        <div class="type-card">
+          <div class="type-name">3. Error of Principle</div>
+          <div class="type-desc">Violating fundamental GAAP (e.g. treating Capital item as Revenue expense).</div>
+        </div>
+        <div class="type-card">
+          <div class="type-name">4. Compensating Error</div>
+          <div class="type-desc">When two or more independent errors cancel each other out in the Trial Balance.</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="ex-title">🔍 Quick Illustration: Error of Principle</div>
+        <div>Furniture purchased for ₹ 10,000 wrongly entered in Purchases Book.</div>
+        <div style="margin-top:2px; color:#1e40af; font-weight:800;">
+          Rectifying Entry: <strong>Furniture A/c Dr. ₹ 10,000 &nbsp; To Purchases A/c ₹ 10,000</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-row">
+      <span>NextSem Accountancy Revision Master • T.S. Grewal & CBSE Curriculum</span>
+      <span class="page-indicator">Notes Sheet 1 of 2 (Top Half)</span>
+    </div>
+  </div>
+
+  <div class="cut-divider">
+    <span>✂ - - - - - - - - - - - - - - - CUT HERE FOR 2 SEPARATE REVISION CARDS (यहाँ से काटें) - - - - - - - - - - - - - - - ✂</span>
+  </div>
+
+  <!-- BOTTOM HALF: THE GOLDEN 3-STEP RECTIFICATION FORMULA WITH WORKED EXAMPLES -->
+  <div class="half-note">
+    <div>
+      <div class="header-band hw-band">
+        <span class="badge-tag hw-badge">NOTES • PART 2</span>
+        <div class="title-cluster">
+          <div class="main-title">The 3-Step Golden Rectification Technique</div>
+          <div class="sub-title">How to solve any Two-Sided Error in 30 Seconds with 100% Accuracy</div>
+        </div>
+        <div class="edition-tag" style="color:#065f46;">UNIVERSAL FORMULA</div>
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <div style="font-size:8.5pt; font-weight:800; color:#065f46;">
+        ⚡ Step-by-Step Mathematical Algorithm:
+      </div>
+
+      <table class="formula-table">
+        <thead>
+          <tr>
+            <th style="width:30%;">Step 1: What SHOULD be?</th>
+            <th style="width:30%;">Step 2: What WAS done?</th>
+            <th style="width:40%;">Step 3: RECTIFY (Cancel & Correct)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="step-head">Correct Entry:</span><br>Mohan Dr. 5,000<br>&nbsp;&nbsp;To Sales A/c 5,000</td>
+            <td><span class="step-head">Wrong Entry Passed:</span><br>Purchases Dr. 5,000<br>&nbsp;&nbsp;To Mohan 5,000</td>
+            <td><span class="step-head" style="color:#dc2626;">Rectifying Entry:</span><br><strong>Mohan Dr. ₹ 10,000<br>&nbsp;&nbsp;To Sales A/c ₹ 5,000<br>&nbsp;&nbsp;To Purchases A/c ₹ 5,000</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="example-card" style="background:#fef2f2; border-color:#f87171;">
+        <div class="ex-title" style="color:#991b1b;">💡 Analysis of Mohan's Rectification:</div>
+        <div style="font-size:7.5pt; color:#7f1d1d; line-height:1.3;">
+          1. <strong>Mohan</strong> had to be debited by 5,000 but was credited by 5,000. To fix this, debit Mohan with double amount (₹ 10,000).<br>
+          2. <strong>Sales A/c</strong> was never credited, so credit Sales with ₹ 5,000.<br>
+          3. <strong>Purchases A/c</strong> was wrongly debited, so cancel it by crediting Purchases with ₹ 5,000.
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-row">
+      <span>Golden Technique: Reverse the wrong entry and combine with the correct entry!</span>
+      <span class="page-indicator">Notes Sheet 1 of 2 (Bottom Half)</span>
+    </div>
+  </div>
+</div>
+
+<!-- SHEET 2: ONE-SIDED ERRORS, SUSPENSE ACCOUNT & IMPACT ON TRIAL BALANCE -->
+<div class="sheet-a4">
+  <!-- TOP HALF: SUSPENSE ACCOUNT & ONE-SIDED ERRORS -->
+  <div class="half-note">
+    <div>
+      <div class="header-band">
+        <span class="badge-tag">NOTES • PART 3</span>
+        <div class="title-cluster">
+          <div class="main-title">Suspense Account & One-Sided Errors</div>
+          <div class="sub-title">Errors Disclosed by Trial Balance vs Errors Not Affecting Trial Balance</div>
+        </div>
+        <div class="edition-tag">T.S. GREWAL PATTERN</div>
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <div class="golden-rule">
+        <span>⚖️</span>
+        <span><strong>Suspense Account Rule:</strong> Opened temporarily when the Trial Balance does not balance. Once all errors are detected and rectified, the Suspense Account automatically closes (Balance becomes Zero).</span>
+      </div>
+
+      <div class="ex-grid" style="margin:4px 0; grid-template-columns: 1fr 1fr; gap:10px;">
+        <div class="type-card" style="text-align:left; padding:6px;">
+          <div class="type-name" style="color:#dc2626;">❌ Errors that AFFECT Trial Balance</div>
+          <div class="type-desc" style="font-size:7.5pt;">
+            • Casting errors (Undercasting / Overcasting)<br>
+            • Posting to the wrong side of an account<br>
+            • Posting wrong amount to one account<br>
+            • Omission of posting from book to ledger<br>
+            <em>👉 Rectified via <strong>Suspense Account</strong></em>
+          </div>
+        </div>
+        <div class="type-card" style="text-align:left; padding:6px;">
+          <div class="type-name" style="color:#16a34a;">✅ Errors that DO NOT AFFECT Trial Balance</div>
+          <div class="type-desc" style="font-size:7.5pt;">
+            • Complete omission of a transaction<br>
+            • Error of Principle (Machine debited to Purchases)<br>
+            • Posting to wrong account on correct side<br>
+            • Compensating Errors<br>
+            <em>👉 Trial balance still matches!</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="ex-title">🔍 Example: Casting Error</div>
+        <div>Sales Return Book was undercast (short-totalled) by ₹ 1,000.</div>
+        <div style="margin-top:2px; color:#1e40af; font-weight:800;">
+          Rectifying Entry: <strong>Sales Return A/c Dr. ₹ 1,000 &nbsp; To Suspense A/c ₹ 1,000</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-row">
+      <span>Suspense Account is shown in Balance Sheet (Asset if Debit, Liability if Credit)</span>
+      <span class="page-indicator">Notes Sheet 2 of 2 (Top Half)</span>
+    </div>
+  </div>
+
+  <div class="cut-divider">
+    <span>✂ - - - - - - - - - - - - - - - CUT HERE FOR 2 SEPARATE REVISION CARDS (यहाँ से काटें) - - - - - - - - - - - - - - - ✂</span>
+  </div>
+
+  <!-- BOTTOM HALF: MASTER CHEAT SHEET (BEFORE TB vs AFTER TB vs NEXT YEAR) -->
+  <div class="half-note">
+    <div>
+      <div class="header-band hw-band">
+        <span class="badge-tag hw-badge">NOTES • PART 4</span>
+        <div class="title-cluster">
+          <div class="main-title">Rectification Timing & Master Cheat Sheet</div>
+          <div class="sub-title">Before Trial Balance • After Trial Balance (Suspense) • In Next Accounting Year</div>
+        </div>
+        <div class="edition-tag" style="color:#065f46;">EXAM CHEAT SHEET</div>
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <table class="formula-table" style="font-family:'Nunito', sans-serif;">
+        <thead>
+          <tr>
+            <th>Stage / Timing</th>
+            <th>How to Rectify?</th>
+            <th>Is Suspense Account Used?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Before Trial Balance</strong></td>
+            <td>One-sided: Explanatory note in ledger.<br>Two-sided: Journal Entry.</td>
+            <td><strong style="color:#dc2626;">NO</strong> (Suspense A/c does not exist yet)</td>
+          </tr>
+          <tr>
+            <td><strong>2. After Trial Balance</strong></td>
+            <td>All one-sided and two-sided errors rectified through Journal Entries.</td>
+            <td><strong style="color:#16a34a;">YES</strong> (Via Suspense Account for one-sided)</td>
+          </tr>
+          <tr>
+            <td><strong>3. Next Accounting Year</strong></td>
+            <td>Nominal accounts replaced with <strong>P&amp;L Adjustment A/c</strong> to protect current profit.</td>
+            <td><strong>YES</strong> (P&amp;L Adj. A/c replaces Expenses &amp; Incomes)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="example-card" style="background:#eff6ff; border-color:#3b82f6;">
+        <div class="ex-title" style="color:#1e40af;">🎯 3 Golden Tips for 100% Marks in Exam:</div>
+        <div style="font-size:7.5pt; color:#1e293b; line-height:1.35;">
+          1. <strong>Identify Debit vs Credit first</strong>: Did the error affect one account or two accounts?<br>
+          2. <strong>Capital vs Revenue Check</strong>: Repair of building before installation is Capital; repair of old machine after use is Revenue.<br>
+          3. <strong>Undercasting means debit the same side</strong>; <strong>Overcasting means reverse (credit) the side</strong>!
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-row">
+      <span>NextSem Education • High-Yield Revision Notes for T.S. Grewal Class 11 Accountancy</span>
+      <span class="page-indicator">Notes Sheet 2 of 2 (Bottom Half)</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

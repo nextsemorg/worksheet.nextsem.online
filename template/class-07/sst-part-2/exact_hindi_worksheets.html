@@ -1,0 +1,4148 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>Class 7 Social Science Part-2 Hindi Worksheet In-Situ</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: 636pt 826.8pt;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #e2e8f0;
+    font-family: 'Noto Sans Devanagari', 'Nunito', -apple-system, sans-serif;
+    color: #0f172a;
+    line-height: 1.35;
+  }
+
+  /* Exact Page Container matching textbook PDF dimensions */
+  .worksheet-canvas {
+    width: 636pt;
+    height: 826.8pt;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 0 0 20pt 0;
+    page-break-after: always;
+    page-break-inside: avoid;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+  }
+
+  /* TOP NAVY HEADER - EXACT TO WORKSHEET_CH-2 */
+  .top-navy-header {
+    height: 64pt;
+    background: #0a3861; /* Exact rgb(0.04, 0.22, 0.38) from worksheet_engine */
+    padding: 10pt 36pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #ffffff;
+  }
+  .header-title {
+    font-size: 14pt;
+    font-weight: 800;
+    color: #ffffff;
+    font-family: 'Nunito', sans-serif;
+    letter-spacing: 0.5px;
+  }
+  .header-sub {
+    font-size: 9.5pt;
+    color: #b8e0ff;
+    margin-top: 3pt;
+  }
+  .ws-number {
+    font-size: 12pt;
+    font-weight: 800;
+    color: #4dd8ff;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  /* SUB-HEADER BANNER: TOPIC */
+  .topic-strip {
+    margin: 12pt 36pt 8pt 36pt;
+    background: #ebf5ff; /* rgb(0.92, 0.96, 1) */
+    border-radius: 4pt;
+    padding: 5pt 10pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .topic-tag {
+    font-size: 10pt;
+    font-weight: 800;
+    color: #054d8c;
+    font-family: 'Nunito', sans-serif;
+  }
+  .topic-name {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #054d8c;
+    font-family: 'Baloo 2', sans-serif;
+  }
+
+  /* SUMMARY + DIAGRAM ROW */
+  .summary-and-image-row {
+    margin: 0 36pt 8pt 36pt;
+    display: grid;
+    grid-template-columns: 1fr 180pt;
+    gap: 12pt;
+    align-items: stretch;
+  }
+  .summary-block {
+    background: #f8fafc;
+    border: 1pt solid #e2e8f0;
+    border-radius: 6pt;
+    padding: 7pt 10pt;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .block-title {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 3pt;
+  }
+  .summary-desc {
+    margin: 0;
+    font-size: 8.8pt;
+    line-height: 1.4;
+    color: #334155;
+  }
+
+  .diagram-block {
+    border: 1.5pt solid #cbd5e1;
+    border-radius: 6pt;
+    overflow: hidden;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+  }
+  .diagram-img {
+    width: 100%;
+    height: 94pt;
+    object-fit: cover;
+    display: block;
+  }
+  .caption-text {
+    font-size: 6.8pt;
+    color: #475569;
+    background: #f8fafc;
+    padding: 2pt 4pt;
+    text-align: center;
+    border-top: 1pt solid #e2e8f0;
+    font-style: italic;
+  }
+
+  /* SECTIONS */
+  .section-box {
+    margin: 0 36pt 8pt 36pt;
+  }
+  .sec-header {
+    height: 18pt;
+    border-radius: 3pt;
+    display: flex;
+    align-items: center;
+    padding: 0 8pt;
+    font-size: 8.5pt;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+    margin-bottom: 5pt;
+  }
+  .header-blue {
+    background: #d9edf7; /* rgb(0.85, 0.93, 0.98) */
+    color: #0d5999;
+  }
+  .header-yellow {
+    background: #faefdb; /* rgb(0.98, 0.94, 0.86) */
+    color: #99590d;
+  }
+  .header-green {
+    background: #e6f5e6; /* rgb(0.9, 0.96, 0.9) */
+    color: #1a7333;
+  }
+
+  .question-title {
+    font-size: 9pt;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.35;
+    margin-bottom: 4pt;
+  }
+
+  /* MCQ GRID */
+  .mcq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4pt 14pt;
+    margin-top: 3pt;
+  }
+  .mcq-option {
+    display: flex;
+    align-items: center;
+    gap: 6pt;
+    font-size: 8.2pt;
+    color: #262626;
+  }
+  .square-check {
+    width: 10pt;
+    height: 10pt;
+    border: 1pt solid #666666;
+    display: inline-block;
+    border-radius: 1pt;
+    flex-shrink: 0;
+  }
+
+  /* FILL IN THE BLANK */
+  .hint-line {
+    font-size: 7.5pt;
+    color: #737373;
+    font-style: italic;
+    margin-bottom: 4pt;
+  }
+  .ans-fill-line {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #404040;
+    margin-top: 2pt;
+  }
+
+  /* DESCRIPTIVE LINES */
+  .response-note {
+    font-size: 8pt;
+    font-style: italic;
+    color: #666666;
+    margin: 2pt 0 4pt 0;
+  }
+  .ruled-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 14pt;
+    margin-top: 6pt;
+  }
+  .rule-line {
+    width: 100%;
+    height: 0.5pt;
+    background: #b3bfcc;
+  }
+
+  /* EVALUATION FOOTER BOX */
+  .eval-footer-box {
+    margin: auto 36pt 8pt 36pt;
+    background: #f5f7fa;
+    border: 1pt solid #ccd9e6;
+    border-radius: 4pt;
+    padding: 6pt 10pt;
+    display: grid;
+    grid-template-columns: 1fr 90pt;
+    gap: 12pt;
+    align-items: center;
+  }
+  .eval-heading {
+    font-size: 7.8pt;
+    font-weight: 800;
+    color: #335980;
+    margin-bottom: 3pt;
+  }
+  .eval-row {
+    font-size: 7.2pt;
+    color: #333333;
+    line-height: 1.35;
+    margin-bottom: 1pt;
+  }
+
+  .score-badge {
+    border: 1pt solid #99b3cc;
+    background: #ffffff;
+    border-radius: 4pt;
+    padding: 3pt 6pt;
+    text-align: center;
+  }
+  .score-label {
+    font-size: 6.5pt;
+    font-weight: 800;
+    color: #4d6680;
+  }
+  .score-display {
+    font-size: 11pt;
+    font-weight: 900;
+    color: #1a66b3;
+    font-family: 'Nunito', sans-serif;
+    margin: 1pt 0;
+  }
+  .sign-line {
+    font-size: 6.5pt;
+    color: #64748b;
+  }
+
+  /* BOTTOM BRANDING STRIP */
+  .bottom-footer-bar {
+    margin: 0 36pt;
+    padding-top: 4pt;
+    border-top: 1pt solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7pt;
+    color: #808080;
+  }
+  .page-count-stamp {
+    font-weight: 700;
+    color: #4d4d4d;
+  }
+</style>
+</head>
+<body>
+
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 29 (Unit Page 1)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #1</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">1. भारत के पड़ोस की रूपरेखा एवं हिंद महासागर</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">भारत की अनूठी भौगोलिक स्थिति, तीन ओर समुद्र और उत्तर में हिमालय इसे हिंद महासागर में केंद्रीय शक्ति बनाते हैं। विश्व का 50% से अधिक समुद्री तेल व कंटेनर व्यापार इसी महासागर से गुजरता है।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_ocean_map.png" class="diagram-img" alt="मानचित्र 1.1: हिंद महासागर, अरब सागर व बंगाल की खाड़ी में भारत की सामरिक स्थिति" />
+          <div class="caption-text">मानचित्र 1.1: हिंद महासागर, अरब सागर व बंगाल की खाड़ी में भारत की सामरिक स्थिति</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> विश्व का कौन सा महासागर एकमात्र ऐसा महासागर है जिसका नाम किसी देश (भारत) के नाम पर रखा गया है?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) प्रशांत महासागर</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) हिंद महासागर (Indian Ocean)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) अटलांटिक महासागर</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) आर्कटिक महासागर</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> हिंद महासागर विश्व के कुल कंटेनर व्यापार और तेल पारगमन का ________________ प्रतिशत से अधिक वहन करता है।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: पाठ्यपुस्तक पृष्ठ 29 के अनुसार]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> भारत को 'प्रायद्वीप' (Peninsula) क्यों कहा जाता है? हिंद महासागर में इसकी स्थिति अंतरराष्ट्रीय व्यापार में क्यों महत्वपूर्ण है?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) हिंद महासागर (Indian Ocean)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> 50%</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> भारत तीन ओर से जल (पूर्व में बंगाल की खाड़ी, पश्चिम में अरब सागर, दक्षिण में हिंद महासागर) से घिरा है, जिससे यह पूर्व और पश्चिम के व्यापारिक जलमार्गों का मुख्य केंद्र बन जाता है।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 2 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 30 (Unit Page 2)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #2</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">2. स्थलीय सीमाएँ एवं पड़ोसी देश</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">भारत 7 देशों के साथ स्थलीय सीमाएँ साझा करता है: उत्तर-पश्चिम में पाकिस्तान व अफगानिस्तान, उत्तर में चीन, नेपाल व भूटान, तथा पूर्व में म्यांमार व बांग्लादेश।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_ocean_map.png" class="diagram-img" alt="मानचित्र 1.2: भारत की 15,106.7 किमी स्थलीय सीमा व प्रमुख सीमावर्ती राज्य" />
+          <div class="caption-text">मानचित्र 1.2: भारत की 15,106.7 किमी स्थलीय सीमा व प्रमुख सीमावर्ती राज्य</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> भारत की सबसे लंबी अंतरराष्ट्रीय स्थलीय सीमा किस पड़ोसी देश के साथ लगती है?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) चीन (China)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) पाकिस्तान (Pakistan)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) बांग्लादेश (Bangladesh - 4,096.7 किमी)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) म्यांमार (Myanmar)</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> भारत के उत्तर-पश्चिम में स्थित दो पड़ोसी देश पाकिस्तान और ________________ हैं।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: डूरंड रेखा व वाखान गलियारे के समीप]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> भारत की अंतरराष्ट्रीय सीमाओं की सुरक्षा और पड़ोसी देशों से शांतिपूर्ण संबंध बनाए रखने के क्या लाभ हैं?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> C) बांग्लादेश (Bangladesh - 4,096.7 किमी)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> अफगानिस्तान (Afghanistan)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> शांतिपूर्ण सीमाएं सीमापार व्यापार को बढ़ावा देती हैं, सुरक्षा खर्च घटाती हैं और सीमावर्ती क्षेत्रों के लोगों का सामाजिक-आर्थिक विकास सुनिश्चित करती हैं।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 4 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 31 (Unit Page 3)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #3</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">3. समुद्री पड़ोसी: श्रीलंका और मालदीव</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">भारत के दो प्रमुख समुद्री पड़ोसी श्रीलंका और मालदीव हैं। श्रीलंका पाक जलडमरूमध्य (Palk Strait) और मन्नार की खाड़ी द्वारा भारत से अलग होता है।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_maritime_island.png" class="diagram-img" alt="मानचित्र 1.3: पाक जलडमरूमध्य, आदम का पुल एवं मालदीव प्रवाल द्वीप समूह" />
+          <div class="caption-text">मानचित्र 1.3: पाक जलडमरूमध्य, आदम का पुल एवं मालदीव प्रवाल द्वीप समूह</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> भारत और श्रीलंका को अलग करने वाले संकीर्ण समुद्री जलमार्ग को क्या कहा जाता है?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) मलक्का जलडमरूमध्य</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) पाक जलडमरूमध्य (Palk Strait)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) जिब्राल्टर जलडमरूमध्य</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) स्वेज नहर</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> मालदीव हिंद महासागर में स्थित छोटे-छोटे ________________ (Coral Atolls) से बना एक द्वीप राष्ट्र है।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: समुद्री मूंगा चट्टानें]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> भारत की 'पड़ोसी प्रथम' (Neighbourhood First) नीति में श्रीलंका और मालदीव का क्या महत्व है?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) पाक जलडमरूमध्य (Palk Strait)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> प्रवाल द्वीपों</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> दोनों देश हिंद महासागर में समुद्री सुरक्षा, समुद्री डाकुओं से रक्षा, खोज व बचाव अभियान और व्यापारिक नौवहन की सुरक्षा में भारत के रणनीतिक साझेदार हैं।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 6 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 32 (Unit Page 4)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #4</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">4. सागर विजन (SAGAR) एवं ब्लू इकोनॉमी</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">सागर (SAGAR - Security and Growth for All in the Region) भारत की हिंद महासागर नीति है जो समुद्री सुरक्षा, पर्यावरण संरक्षण और सतत समुद्री अर्थव्यवस्था (Blue Economy) पर बल देती है।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_ocean_map.png" class="diagram-img" alt="चित्र 1.4: सागर विजन - समुद्री सुरक्षा, आपदा राहत एवं आर्थिक सहयोग" />
+          <div class="caption-text">चित्र 1.4: सागर विजन - समुद्री सुरक्षा, आपदा राहत एवं आर्थिक सहयोग</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> भारत के 'सागर' (SAGAR) विजन का पूरा नाम क्या है?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) Sea Action for Green Agriculture Region</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) Security and Growth for All in the Region</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) South Asian Geographic Association Report</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) Shipping and Global Aviation Route</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> समुद्री संसाधनों, मत्स्य पालन और पवन ऊर्जा के सतत उपयोग को ________________ इकोनॉमी कहा जाता है।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: समुद्र का रंग]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> सुनामी या चक्रवात जैसी समुद्री प्राकृतिक आपदाओं के समय भारत अपने पड़ोसियों की सहायता कैसे करता है?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) Security and Growth for All in the Region</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> ब्लू (Blue Economy / नीली अर्थव्यवस्था)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> भारतीय नौसेना व तटरक्षक बल तुरंत राहत सामग्री, चिकित्सा दल, पेयजल और अस्थायी आश्रय प्रदान कर 'प्रथम उत्तरदाता' (First Responder) की भूमिका निभाते हैं।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 8 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 33 (Unit Page 5)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #5</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">5. भारत और चीन: प्राचीन सभ्यतागत संबंध</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">भारत और चीन विश्व की दो सबसे पुरानी निरंतर जीवित सभ्यताएँ हैं। सदियों से हिमालय के दर्रों से बौद्ध भिक्षु, विद्वान और व्यापारी दोनों देशों के बीच ज्ञान का आदान-प्रदान करते रहे।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_silk_route.png" class="diagram-img" alt="चित्र 2.1: प्राचीन सिल्क रूट, हिमालयी दर्रे और नालंदा महाविहार" />
+          <div class="caption-text">चित्र 2.1: प्राचीन सिल्क रूट, हिमालयी दर्रे और नालंदा महाविहार</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> प्राचीन काल में नालंदा विश्वविद्यालय में बौद्ध धर्म ग्रंथों का अध्ययन करने आए प्रसिद्ध चीनी यात्री कौन थे?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) मार्को पोलो</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) ह्वेन त्सांग (Xuanzang) व फाह्यान</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) इब्न बतूता</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) वास्को डि गामा</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> भारत से चीन में ________________ धर्म का प्रसार पहली शताब्दी ईस्वी में सिल्क रूट के माध्यम से हुआ।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: महात्मा बुद्ध की शिक्षाएँ]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> नालंदा महाविहार ने भारत-चीन सांस्कृतिक संबंधों को कैसे समृद्ध किया?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) ह्वेन त्सांग (Xuanzang) व फाह्यान</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> बौद्ध (Buddhism)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> नालंदा में चीनी विद्वानों ने वर्षों रहकर बौद्ध दर्शन, तर्कशास्त्र और आयुर्वेद का अध्ययन किया और इन पांडुलिपियों को पूर्व एशिया में प्रचारित किया।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 10 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 34 (Unit Page 6)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #6</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">6. रेशम मार्ग (SILK ROUTE) और व्यापारिक संपर्क</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">प्राचीन रेशम मार्ग चीन से मध्य एशिया, भारत और यूरोप को जोड़ता था। भारत से मसाले, सूती वस्त्र, औषधियाँ और रत्न चीन जाते थे तथा चीन से रेशम व मिट्टी के बर्तन आते थे।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_silk_route.png" class="diagram-img" alt="चित्र 2.2: सिल्क रूट के व्यापारिक कारवां और पर्वतीय व्यापार मार्ग" />
+          <div class="caption-text">चित्र 2.2: सिल्क रूट के व्यापारिक कारवां और पर्वतीय व्यापार मार्ग</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> प्राचीन सिल्क रूट के जरिए मुख्य रूप से चीन से किस मूल्यवान वस्तु का निर्यात पश्चिमी देशों और भारत को होता था?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) सूती वस्त्र</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) रेशम (Silk) और चीनी मिट्टी के बर्तन</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) काली मिर्च</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) सोना</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> भारत के प्रसिद्ध मसाले, विशेषकर ________________, प्राचीन रेशम और समुद्री मार्गों से दुनिया भर में भेजे जाते थे।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: काला सोना कहा जाने वाला मसाला]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> रेशम मार्ग केवल वस्तुओं का नहीं, बल्कि विचारों का भी मार्ग था—इस कथन की व्याख्या कीजिए।
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) रेशम (Silk) और चीनी मिट्टी के बर्तन</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> काली मिर्च (Black Pepper / यवनप्रिय)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> व्यापारियों के साथ-साथ धर्मप्रचारक, खगोलविद और वैद्य भी यात्रा करते थे, जिससे दर्शन, गणित, भाषा और कला का आदान-प्रदान हुआ।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 12 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 35 (Unit Page 7)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #7</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">7. पंचशील सिद्धांत एवं आधुनिक कूटनीति</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">1954 में भारत और चीन के बीच शांतिपूर्ण सह-अस्तित्व के पांच सिद्धांत (पंचशील) तय किए गए: संप्रभुता का सम्मान, अनाक्रमण, आंतरिक मामलों में अहस्तक्षेप, समानता और शांतिपूर्ण सह-अस्तित्व।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_silk_route.png" class="diagram-img" alt="चित्र 2.3: पंचशील स्तंभ - शांतिपूर्ण सह-अस्तित्व के पांच शाश्वत सिद्धांत" />
+          <div class="caption-text">चित्र 2.3: पंचशील स्तंभ - शांतिपूर्ण सह-अस्तित्व के पांच शाश्वत सिद्धांत</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> 1954 में हस्ताक्षरित 'पंचशील' समझौते में कितने मूल सिद्धांत शामिल थे?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) 3 सिद्धांत</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) 5 सिद्धांत (Five Principles)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) 7 सिद्धांत</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) 10 सिद्धांत</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> पंचशील का एक प्रमुख सिद्धांत एक-दूसरे की क्षेत्रीय अखंडता और ________________ का पारस्परिक सम्मान करना है।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: स्वतंत्र शासन का अधिकार]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> वर्तमान विश्व में अंतरराष्ट्रीय विवादों को सुलझाने में पंचशील सिद्धांत आज भी क्यों प्रासंगिक हैं?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) 5 सिद्धांत (Five Principles)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> संप्रभुता (Sovereignty)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> यह सिद्धांत युद्ध के स्थान पर संवाद, किसी भी देश के अंदरूनी मामलों में दखल न देने और आपसी समानता पर बल देते हैं, जो वैश्विक शांति हेतु अनिवार्य हैं।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 14 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 36 (Unit Page 8)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #8</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">8. भारत-चीन आधुनिक आर्थिक संबंध एवं सीमांत चुनौतियाँ</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">आज भारत और चीन दुनिया की दो सबसे बड़ी आबादी और तेजी से बढ़ती अर्थव्यवस्थाएं हैं। दोनों के बीच विशाल द्विपक्षीय व्यापार है, साथ ही वास्तविक नियंत्रण रेखा (LAC) पर सीमा विवादों को सुलझाने के कूटनीतिक प्रयास जारी हैं।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_silk_route.png" class="diagram-img" alt="चित्र 2.4: वास्तविक नियंत्रण रेखा (LAC) एवं द्विपक्षीय व्यापार संतुलन" />
+          <div class="caption-text">चित्र 2.4: वास्तविक नियंत्रण रेखा (LAC) एवं द्विपक्षीय व्यापार संतुलन</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> भारत और चीन के बीच की विवादित सीमा रेखा को सामान्यतः किस नाम से जाना जाता है?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) रेडक्लिफ रेखा</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) वास्तविक नियंत्रण रेखा (LAC - Line of Actual Control)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) डूरंड रेखा</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) 38वीं समानांतर</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> भारत और चीन दोनों ब्रिक्स (BRICS) और शंघाई सहयोग संगठन (________________) के सक्रिय सदस्य हैं।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: यूरेशियाई राजनीतिक व आर्थिक मंच]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> भारत अपने घरेलू विनिर्माण को बढ़ावा देने के लिए 'आत्मनिर्भर भारत' और 'मेक इन इंडिया' पर क्यों जोर दे रहा है?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) वास्तविक नियंत्रण रेखा (LAC - Line of Actual Control)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> SCO (Shanghai Cooperation Organisation)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> चीन से अत्यधिक इलेक्ट्रॉनिक व कच्चे माल के आयात पर निर्भरता कम करने, स्थानीय रोजगार पैदा करने और आपूर्ति श्रृंखला को सुरक्षित बनाने के लिए यह आवश्यक है।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 16 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 37 (Unit Page 9)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #9</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">9. भारत और पाकिस्तान: साझा सिंधु घाटी विरासत</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">भारत और पाकिस्तान की जड़ें प्राचीन सिंधु-सरस्वती सभ्यता (हड़प्पा, मोहनजोदड़ो, लोथल) से जुड़ी हैं। दोनों देशों में भाषा, संगीत, खान-पान और पारिवारिक परंपराओं की गहरी समानता है।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_indus_border.png" class="diagram-img" alt="चित्र 3.1: सिंधु-सरस्वती सभ्यता के प्रमुख नगर एवं साझा पुरातात्विक धरोहर" />
+          <div class="caption-text">चित्र 3.1: सिंधु-सरस्वती सभ्यता के प्रमुख नगर एवं साझा पुरातात्विक धरोहर</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> सिंधु घाटी सभ्यता का प्रसिद्ध स्थल 'मोहनजोदड़ो' वर्तमान में किस देश में स्थित है?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) भारत</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) पाकिस्तान (सिंध प्रांत)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) अफगानिस्तान</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) नेपाल</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> 1947 में भारत के विभाजन के समय खींची गई सीमा रेखा को ________________ रेखा कहा जाता है।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: सर सिरिल रेडक्लिफ के नाम पर]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> विभाजन के बावजूद भारत और पाकिस्तान की जनता के बीच सांस्कृतिक समानताएं किन क्षेत्रों में दिखाई देती हैं?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) पाकिस्तान (सिंध प्रांत)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> रेडक्लिफ (Radcliffe Line)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> शास्त्रीय संगीत, गज़ल, पंजाबी व उर्दू साहित्य, सिनेमा, पहनावा (कुर्ता-सलवार) और क्रिकेट के प्रति साझा उत्साह दोनों देशों की साझी सांस्कृतिक डोर है।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 18 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 38 (Unit Page 10)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #10</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">10. सिंधु जल संधि (INDUS WATERS TREATY 1960)</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">1960 में विश्व बैंक की मध्यस्थता से सिंधु जल संधि हुई। इसके तहत पूर्वी नदियाँ (रावी, ब्यास, सतलुज) भारत को और पश्चिमी नदियाँ (सिंधु, झेलम, चिनाब) पाकिस्तान को आवंटित की गईं।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_indus_border.png" class="diagram-img" alt="मानचित्र 3.2: सिंधु नदी तंत्र की 6 प्रमुख नदियाँ व जल आवंटन ढांचा" />
+          <div class="caption-text">मानचित्र 3.2: सिंधु नदी तंत्र की 6 प्रमुख नदियाँ व जल आवंटन ढांचा</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> 1960 की सिंधु जल संधि में भारत को किन तीन पूर्वी नदियों के जल का अनन्य अधिकार मिला?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) सिंधु, झेलम, चिनाब</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) रावी, ब्यास और सतलुज</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) गंगा, यमुना, गोदावरी</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) नर्मदा, ताप्ती, कावेरी</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> सिंधु जल संधि 1960 में भारत और पाकिस्तान के बीच ________________ बैंक की मध्यस्थता से संपन्न हुई थी।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: अंतरराष्ट्रीय वित्तीय संस्था]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> सिंधु जल संधि को दुनिया की सबसे सफल सीमापार जल संधियों में से एक क्यों माना जाता है?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) रावी, ब्यास और सतलुज</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> विश्व (World Bank)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> युद्धों और तनाव के बावजूद यह संधि 60 से अधिक वर्षों से निरंतर काम कर रही है और दोनों देशों के किसानों की सिंचाई व खाद्य सुरक्षा की रीढ़ बनी हुई है।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 20 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 39 (Unit Page 11)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #11</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">11. करतारपुर साहिब गलियारा: आस्था का सेतु</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">2019 में खोला गया करतारपुर साहिब गलियारा भारत के पंजाब (डेरा बाबा नानक) को पाकिस्तान स्थित गुरुद्वारा दरबार साहिब करतारपुर से जोड़ता है, जहाँ गुरु नानक देव जी ने अंतिम वर्ष बिताए थे।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_indus_border.png" class="diagram-img" alt="चित्र 3.3: करतारपुर साहिब कॉरिडोर - रावी नदी पार वीजा-मुक्त तीर्थ स्थल" />
+          <div class="caption-text">चित्र 3.3: करतारपुर साहिब कॉरिडोर - रावी नदी पार वीजा-मुक्त तीर्थ स्थल</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> करतारपुर साहिब गुरुद्वारा किस सिख गुरु की स्मृति और कर्मस्थली से जुड़ा है?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) गुरु गोबिंद सिंह जी</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) गुरु नानक देव जी (सिख धर्म के प्रथम गुरु)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) गुरु तेग बहादुर जी</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) गुरु अर्जन देव जी</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> करतारपुर साहिब गलियारा भारत के पंजाब में डेरा बाबा नानक से ________________ नदी पार कर पाकिस्तान जाता है।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: पंजाब की पांच नदियों में से एक]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> करतारपुर साहिब गलियारा कैसे साबित करता है कि धार्मिक और जन-जन के संपर्क शांति स्थापित करने में सहायक हो सकते हैं?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) गुरु नानक देव जी (सिख धर्म के प्रथम गुरु)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> रावी (Ravi River)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> यह गलियारा राजनीतिक तनावों के बीच भी लाखों श्रद्धालुओं को वीजा-मुक्त दर्शन का अवसर देता है, जिससे दोनों तरफ के परिवारों और लोगों में भाईचारा बढ़ता है।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 22 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 40 (Unit Page 12)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #12</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">12. नियंत्रण रेखा (LOC) एवं शांति बहाली के प्रयास</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">जम्मू-कश्मीर में भारत और पाकिस्तान के बीच की वास्तविक सीमा को नियंत्रण रेखा (Line of Control - LoC) कहा जाता है। 1972 के शिमला समझौते के तहत द्विपक्षीय बातचीत से सभी विवाद सुलझाने पर सहमति बनी थी।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_indus_border.png" class="diagram-img" alt="चित्र 3.4: 1972 शिमला समझौता एवं नियंत्रण रेखा (LoC) निगरानी तंत्र" />
+          <div class="caption-text">चित्र 3.4: 1972 शिमला समझौता एवं नियंत्रण रेखा (LoC) निगरानी तंत्र</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> 1971 के युद्ध के बाद 1972 में भारत और पाकिस्तान के बीच कौन सा ऐतिहासिक समझौता हुआ था?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) ताशकंद समझौता</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) शिमला समझौता (Simla Agreement 1972)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) लाहौर घोषणा</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) दिल्ली पैक्ट</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> जम्मू-कश्मीर में दोनों देशों की सेनाओं के बीच की विभाजन रेखा को संक्षेप में ________________ कहा जाता है।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: सीजफायर लाइन का 1972 का नाम]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> सीमापार आतंकवाद और शांति प्रक्रिया एक साथ क्यों नहीं चल सकते?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) शिमला समझौता (Simla Agreement 1972)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> LoC (Line of Control / नियंत्रण रेखा)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> सार्थक बातचीत के लिए परस्पर विश्वास और हिंसा-मुक्त वातावरण पहली शर्त है; आतंकवाद निर्दोष लोगों के जीवन और शांति प्रयासों को नष्ट कर देता है।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 24 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 41 (Unit Page 13)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #13</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">13. भारत और बांग्लादेश: ऐतिहासिक मुक्ति संग्राम 1971</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">1971 में बांग्लादेश मुक्ति संग्राम में भारत ने बंगाली जनता के आत्मनिर्णय का समर्थन किया। दोनों देश साझा इतिहास, रवींद्रनाथ टैगोर के राष्ट्रगान और 54 साझा नदियों से जुड़े हैं।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_rivers_bengal.png" class="diagram-img" alt="चित्र 4.1: 1971 मुक्ति संग्राम एवं 'आमार शोनार बांला' - साझा सांस्कृतिक चेतना" />
+          <div class="caption-text">चित्र 4.1: 1971 मुक्ति संग्राम एवं 'आमार शोनार बांला' - साझा सांस्कृतिक चेतना</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> भारत और बांग्लादेश दोनों देशों के राष्ट्रगान की रचना किस महान कवि व नोबेल पुरस्कार विजेता ने की?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) बंकिम चंद्र चटर्जी</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) रवींद्रनाथ टैगोर (Rabindranath Tagore)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) काजी नजरुल इस्लाम</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) सुब्रमण्यम भारती</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> भारत और बांग्लादेश के बीच सीमा पर स्थित सुंदरवन विश्व का सबसे बड़ा ________________ डेल्टा है।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: सुंदरी वृक्षों और रॉयल बंगाल टाइगर का घर]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> 1971 में बांग्लादेश के जन्म में भारत की मानवीय और कूटनीतिक भूमिका का संक्षेप में उल्लेख करें।
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) रवींद्रनाथ टैगोर (Rabindranath Tagore)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> मैंग्रोव (Mangrove / गंगा-ब्रह्मपुत्र डेल्टा)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> भारत ने एक करोड़ शरणार्थियों को आश्रय दिया और मुक्ति वाहिनी का समर्थन कर अत्याचार समाप्त कराया, जिससे एक संप्रभु लोकतांत्रिक राष्ट्र का उदय हुआ।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 26 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 42 (Unit Page 14)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #14</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">14. भारत-बांग्लादेश भूमि सीमा समझौता (LBA 2015)</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">2015 में दोनों देशों ने ऐतिहासिक भूमि सीमा समझौता (LBA) लागू कर 162 अंतःक्षेत्रों (Enclaves/छिटमहल) का विनिमय किया, जिससे दशकों से नागरिकता विहीन 50,000+ लोगों को पूर्ण अधिकार मिले।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_rivers_bengal.png" class="diagram-img" alt="चित्र 4.2: 100वां संविधान संशोधन 2015 - एंक्लेव विनिमय एवं सीमांकन" />
+          <div class="caption-text">चित्र 4.2: 100वां संविधान संशोधन 2015 - एंक्लेव विनिमय एवं सीमांकन</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> भारत और बांग्लादेश के बीच अंतःक्षेत्रों (Enclaves) के विनिमय के लिए भारत में कौन सा संविधान संशोधन पारित किया गया?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) 42वां संशोधन</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) 100वां संविधान संशोधन (2015)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) 101वां संशोधन</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) 86वां संशोधन</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> भूमि सीमा समझौते के बाद अंतःक्षेत्रों में रहने वाले लोगों को अपनी इच्छानुसार देश की ________________ चुनने की आजादी मिली।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: नागरिक अधिकार]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> भारत-बांग्लादेश भूमि सीमा समझौते को शांतिपूर्ण कूटनीति का वैश्विक उदाहरण क्यों माना जाता है?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) 100वां संविधान संशोधन (2015)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> नागरिकता (Citizenship)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> बिना किसी संघर्ष या हिंसा के दोनों संप्रभु देशों ने बातचीत से जटिल सीमा विवाद सुलझाया और हजारों लोगों को कानूनी पहचान व बुनियादी सुविधाएं प्रदान कीं।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 28 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 43 (Unit Page 15)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #15</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">15. भारत और नेपाल: 'रोटी-बेटी का संबंध' व खुली सीमा</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">भारत और नेपाल के बीच 1950 की शांति व मित्रता संधि के तहत 1,751 किमी लंबी खुली सीमा है, जहाँ दोनों देशों के नागरिक बिना पासपोर्ट-वीजा के आ-जा सकते हैं, काम कर सकते हैं और संपत्ति रख सकते हैं।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_rivers_bengal.png" class="diagram-img" alt="चित्र 4.3: पशुपतिनाथ - काशी विश्वनाथ तीर्थ गलियारा एवं खुली सीमा मैत्री" />
+          <div class="caption-text">चित्र 4.3: पशुपतिनाथ - काशी विश्वनाथ तीर्थ गलियारा एवं खुली सीमा मैत्री</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> भारत और नेपाल के नागरिकों के बीच गहरे वैवाहिक, सामाजिक और सांस्कृतिक संबंधों को किस लोकोक्ति से जाना जाता है?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) दूध-दही का नाता</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) रोटी-बेटी का संबंध (Roti-Beti Sambandh)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) गंगा-यमुना का संगम</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) हिमालयी सखा</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> काठमांडू स्थित ________________ मंदिर और वाराणसी का काशी विश्वनाथ दोनों देशों के बीच प्राचीन शैव तीर्थ संपर्क के प्रतीक हैं।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: बागमती नदी के तट पर प्रसिद्ध शिव मंदिर]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> नेपाल जैसे भू-आबद्ध (Landlocked) देश के लिए भारतीय बंदरगाहों (कोलकाता और विशाखापत्तनम) का क्या महत्व है?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) रोटी-बेटी का संबंध (Roti-Beti Sambandh)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> पशुपतिनाथ (Pashupatinath Temple)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> नेपाल का समुद्र से सीधा संपर्क न होने के कारण उसका अधिकांश अंतरराष्ट्रीय व्यापार भारतीय बंदरगाहों और रेल-सड़क मार्गों से होकर ही सुगम होता है।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 30 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 44 (Unit Page 16)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #16</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">16. हिमालयी पर्यावरण एवं जलविद्युत सहयोग</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">नेपाल की नदियाँ (कोसी, गंडक, कर्णाली/घाघरा) गंगा नदी प्रणाली का मुख्य स्रोत हैं। भारत और नेपाल बाढ़ नियंत्रण, सिंचाई परियोजनाओं और स्वच्छ पनबिजली उत्पादन में मिलकर काम करते हैं।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_rivers_bengal.png" class="diagram-img" alt="चित्र 4.4: हिमालयी जलग्रहण क्षेत्र, पंचेश्वर बहुउद्देशीय परियोजना एवं बाढ़ प्रबंधन" />
+          <div class="caption-text">चित्र 4.4: हिमालयी जलग्रहण क्षेत्र, पंचेश्वर बहुउद्देशीय परियोजना एवं बाढ़ प्रबंधन</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> बिहार का शोक कहलाने वाली कोसी नदी किस देश के हिमालयी ग्लेशियरों से निकलकर भारत में प्रवेश करती है?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) भूटान</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) नेपाल (Nepal)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) म्यांमार</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) बांग्लादेश</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> नेपाल में तेज बहने वाली पहाड़ी नदियों से ________________ ऊर्जा (Hydroelectricity) उत्पादन की अपार संभावना है।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: पानी से बनने वाली बिजली]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> हिमालय के ग्लेशियरों के पिघलने और जलवायु परिवर्तन से निपटने के लिए भारत और नेपाल को संयुक्त प्रयास क्यों करने चाहिए?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) नेपाल (Nepal)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> जलविद्युत (Clean Hydro Power)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> ग्लेशियर पिघलने से दोनों देशों में अचानक बाढ़ (GLOF), जल संकट और भूस्खलन का खतरा बढ़ता है; मौसम डेटा साझा करना जीवन रक्षा के लिए आवश्यक है।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 32 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 45 (Unit Page 17)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #17</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">17. भूटान (ड्रुक्युल): शांति और प्रकृति का देश</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">भूटान को स्थानीय भाषा में 'ड्रुक्युल' (लैंड ऑफ द थंडर ड्रैगन) कहा जाता है। यह विश्व का एकमात्र देश है जिसने आर्थिक वृद्धि (GDP) की जगह 'सकल राष्ट्रीय प्रसन्नता' (Gross National Happiness - GNH) को विकास का पैमाना बनाया।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_bhutan_gnh.png" class="diagram-img" alt="चित्र 5.1: पारो तख्तसांग (टाइगर्स नेस्ट) एवं सकल राष्ट्रीय प्रसन्नता के 4 स्तंभ" />
+          <div class="caption-text">चित्र 5.1: पारो तख्तसांग (टाइगर्स नेस्ट) एवं सकल राष्ट्रीय प्रसन्नता के 4 स्तंभ</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> भूटान अपने देश के विकास को GDP के बजाय किस अनूठे सूचकांक से मापता है?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) सकल घरेलू उत्पाद (GDP)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) सकल राष्ट्रीय प्रसन्नता (Gross National Happiness - GNH)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) मानव विकास सूचकांक (HDI)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) विदेशी मुद्रा भंडार</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> भूटान के संविधान के अनुसार देश के कुल क्षेत्रफल का कम से कम ________________ प्रतिशत भाग सदैव वनों से आच्छादित रहना अनिवार्य है।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: आधे से अधिक भाग]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> भूटान विश्व का पहला 'कार्बन-नेगेटिव' (Carbon-Negative) देश कैसे बना?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) सकल राष्ट्रीय प्रसन्नता (Gross National Happiness - GNH)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> 60% (वर्तमान में 70%+ वन हैं)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> भूटान जितना कार्बन डाइऑक्साइड उत्सर्जित करता है, उसके विशाल वन उससे कहीं अधिक कार्बन सोख लेते हैं, जिससे पर्यावरण प्रदूषण शून्य से भी नीचे रहता है।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 34 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 46 (Unit Page 18)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #18</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">18. भारत-भूटान मित्रता संधि एवं सुरक्षा</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">1949 की भारत-भूटान संधि (2007 में अद्यतन) दोनों देशों के अटूट विश्वास का आधार है। भारत भूटान का सबसे बड़ा व्यापारिक साझेदार है और उसकी सुरक्षा व विदेश नीति में घनिष्ठ मित्र है।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_bhutan_gnh.png" class="diagram-img" alt="चित्र 5.2: 1949 भारत-भूटान मैत्री संधि एवं थिम्पू-नई दिल्ली सामरिक साझेदारी" />
+          <div class="caption-text">चित्र 5.2: 1949 भारत-भूटान मैत्री संधि एवं थिम्पू-नई दिल्ली सामरिक साझेदारी</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> भूटान की राजधानी का नाम क्या है?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) पारो</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) थिम्पू (Thimphu)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) पुनाखा</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) गेलेफू</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> भूटान की मुद्रा का नाम ________________ (Ngultrum) है, जो भारतीय रुपये के सममूल्य पर बंधी हुई है।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: भूटानी मुद्रा]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> डोकलाम गतिरोध (2017) के दौरान भारत द्वारा भूटान के क्षेत्रीय हितों की रक्षा कैसे की गई?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) थिम्पू (Thimphu)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> न्गुलत्रुम (Ngultrum)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> भारत ने भूटान के साथ अपनी सुरक्षा प्रतिबद्धता निभाते हुए त्रिसंगम क्षेत्र में यथास्थिति बनाए रखी और भूटान की क्षेत्रीय संप्रभुता का समर्थन किया।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 36 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 47 (Unit Page 19)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #19</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">19. ताला व चूखा जलविद्युत परियोजनाएं</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">भारत की सहायता से भूटान में चूखा (Chhukha), ताला (Tala) और मांगदेछू (Mangdechhu) जैसी विशाल पनबिजली परियोजनाएं बनाई गई हैं। यह स्वच्छ बिजली भारत को निर्यात होती है जो भूटान की आय का मुख्य स्रोत है।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_bhutan_gnh.png" class="diagram-img" alt="चित्र 5.3: वांगचू नदी पर चूखा व ताला जलविद्युत बांध - हरित ऊर्जा का संगम" />
+          <div class="caption-text">चित्र 5.3: वांगचू नदी पर चूखा व ताला जलविद्युत बांध - हरित ऊर्जा का संगम</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> भूटान में भारत के सहयोग से निर्मित 'चूखा' और 'ताला' परियोजनाएं किस प्रकार की ऊर्जा का उत्पादन करती हैं?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) सौर ऊर्जा</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) जलविद्युत ऊर्जा (Hydroelectric Power)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) कोयला थर्मल ऊर्जा</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) परमाणु ऊर्जा</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> भूटान द्वारा भारत को निर्यात की जाने वाली अतिरिक्त बिजली से भारत के ________________ क्षेत्रों को स्वच्छ ऊर्जा मिलती है।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: पश्चिम बंगाल, बिहार, असम ग्रिड]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> जलविद्युत साझेदारी भारत और भूटान दोनों के लिए किस प्रकार परस्पर लाभकारी है?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) जलविद्युत ऊर्जा (Hydroelectric Power)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> पूर्वी व उत्तरी (Eastern & Northern Grids)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> भूटान को राष्ट्रीय राजस्व और विकास हेतु धन मिलता है तथा भारत को अपने उद्योगों व शहरों के लिए प्रदूषण-मुक्त हरित बिजली प्राप्त होती है।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 38 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 48 (Unit Page 20)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #20</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">20. बौद्ध धर्म एवं सांस्कृतिक एकता</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">भूटान में महायान (वज्रयान) बौद्ध धर्म प्रमुख है। 8वीं शताब्दी में भारतीय गुरु पद्मसंभव (गुरु रिनपोछे) ने भूटान में बौद्ध धर्म की नींव रखी थी।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_bhutan_gnh.png" class="diagram-img" alt="चित्र 5.4: गुरु पद्मसंभव (गुरु रिनपोछे) एवं भूटान के ऐतिहासिक द्ज़ोंग (Dzongs)" />
+          <div class="caption-text">चित्र 5.4: गुरु पद्मसंभव (गुरु रिनपोछे) एवं भूटान के ऐतिहासिक द्ज़ोंग (Dzongs)</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> 8वीं शताब्दी में नालंदा से भूटान जाकर बौद्ध धर्म की स्थापना करने वाले महान भारतीय बौद्ध संत कौन थे?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) आदि शंकराचार्य</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) गुरु पद्मसंभव / गुरु रिनपोछे</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) स्वामी विवेकानंद</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) चैतन्य महाप्रभु</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> भूटान के पारंपरिक किलेनुमा मठों और प्रशासनिक भवनों को स्थानीय भाषा में ________________ कहा जाता है।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: पुनाखा द्ज़ोंग, थिम्पू द्ज़ोंग]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> भूटान के लोग अपने पर्यावरण और वन्यजीवों को धार्मिक आस्था से क्यों जोड़ते हैं?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) गुरु पद्मसंभव / गुरु रिनपोछे</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> द्ज़ोंग (Dzong)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> बौद्ध धर्म के अनुसार सभी जीव-जंतुओं और वनों में जीवन का वास है; जीवों पर दया और प्रकृति की रक्षा करना उनके धार्मिक संस्कारों का मूल हिस्सा है।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 40 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 49 (Unit Page 21)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #21</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">21. म्यांमार: दक्षिण-पूर्व एशिया का प्रवेश द्वार</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">म्यांमार (बर्मा) भारत के चार पूर्वोत्तर राज्यों (अरुणाचल प्रदेश, नागालैंड, मणिपुर, मिजोरम) से 1,643 किमी सीमा साझा करता है। यह भारत की 'एक्ट ईस्ट' नीति का प्रमुख द्वार है।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_myanmar_afghan.png" class="diagram-img" alt="चित्र 6.1: भारत-म्यांमार सीमा एवं आसियान (ASEAN) का प्रवेश द्वार" />
+          <div class="caption-text">चित्र 6.1: भारत-म्यांमार सीमा एवं आसियान (ASEAN) का प्रवेश द्वार</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> भारत के कितने पूर्वोत्तर राज्य म्यांमार के साथ अंतरराष्ट्रीय स्थलीय सीमा साझा करते हैं?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) 2 राज्य</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) 4 राज्य (अरुणाचल, नागालैंड, मणिपुर, मिजोरम)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) 6 राज्य</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) 7 राज्य</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> म्यांमार दक्षिण-पूर्व एशियाई राष्ट्रों के संगठन (________________) का सदस्य है, जो भारत को आसियान से जोड़ता है।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: दक्षिण-पूर्व एशियाई देशों का समूह]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> भारत के पूर्वोत्तर राज्यों के आर्थिक विकास के लिए म्यांमार के साथ शांति और सड़क संपर्क क्यों आवश्यक है?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) 4 राज्य (अरुणाचल, नागालैंड, मणिपुर, मिजोरम)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> आसियान (ASEAN)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> पूर्वोत्तर राज्यों को समुद्र और दक्षिण-पूर्व एशिया के विशाल बाजारों तक पहुंचने के लिए म्यांमार से होकर सबसे छोटा और सुलभ स्थलीय मार्ग मिलता है।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 42 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 50 (Unit Page 22)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #22</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">22. कलादान मल्टीमॉडल ट्रांजिट ट्रांसपोर्ट प्रोजेक्ट</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">यह परियोजना कोलकाता बंदरगाह को म्यांमार के सित्तवे बंदरगाह (समुद्री मार्ग), फिर कलादान नदी (जलमार्ग) और अंत में मिजोरम के जोरीिनपुई (सड़क मार्ग) से जोड़ती है।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_myanmar_afghan.png" class="diagram-img" alt="मानचित्र 6.2: कलादान मल्टीमॉडल प्रोजेक्ट - सित्तवे बंदरगाह से मिजोरम कनेक्टिविटी" />
+          <div class="caption-text">मानचित्र 6.2: कलादान मल्टीमॉडल प्रोजेक्ट - सित्तवे बंदरगाह से मिजोरम कनेक्टिविटी</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> कलादान मल्टीमॉडल परियोजना के तहत म्यांमार के किस गहरे पानी के बंदरगाह का विकास भारत द्वारा किया गया है?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) यांगून बंदरगाह</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) सित्तवे बंदरगाह (Sittwe Port)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) चटगांव बंदरगाह</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) कोलंबो बंदरगाह</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> कलादान परियोजना भारत के मिजोरम राज्य को सिलीगुड़ी गलियारे (चिकन नेक) पर निर्भरता घटाकर सीधा ________________ मार्ग प्रदान करती है।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: जल और थल का संयोजन]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> कलादान मल्टीमॉडल प्रोजेक्ट भारत के लिए सामरिक रूप से क्यों महत्वपूर्ण है?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) सित्तवे बंदरगाह (Sittwe Port)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> समुद्री व नदी (Multimodal Transit)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> यह कोलकाता से मिजोरम की दूरी को सैकड़ों किलोमीटर कम करता है और संकीर्ण सिलीगुड़ी गलियारे पर वैकल्पिक सुरक्षित मार्ग उपलब्ध कराता है।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 44 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 51 (Unit Page 23)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #23</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">23. अफगानिस्तान: ऐतिहासिक कंदहार व काबुल संपर्क</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">अफगानिस्तान और भारत का संबंध महाभारत काल (गांधार), मौर्य काल (अशोक के शिलालेख) और बौद्ध काल (बामियान की बुद्ध प्रतिमाएं) से है। भारत काबुल में संसद भवन और सलमा बांध बना चुका है।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_myanmar_afghan.png" class="diagram-img" alt="चित्र 6.3: बामियान घाटी, काबुल संसद भवन एवं भारत-अफगान मैत्री बांध (सलमा बांध)" />
+          <div class="caption-text">चित्र 6.3: बामियान घाटी, काबुल संसद भवन एवं भारत-अफगान मैत्री बांध (सलमा बांध)</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> भारत द्वारा अफगानिस्तान के हेरात प्रांत में निर्मित प्रसिद्ध मैत्री बांध का ऐतिहासिक नाम क्या है?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) तरबेला बांध</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) सलमा बांध (Salma Dam / Afghan-India Friendship Dam)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) मंगला बांध</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) काजकी बांध</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> प्राचीन काल में गांधार क्षेत्र अपनी अनूठी ________________ मूर्तिकला शैली के लिए विश्व प्रसिद्ध था।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: ग्रीक-बौद्ध संगम कला]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> कठिन राजनीतिक परिस्थितियों में भी भारत ने अफगानिस्तान की जनता को मानवीय सहायता (गेहूं, दवाइयां, टीके) क्यों भेजी?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) सलमा बांध (Salma Dam / Afghan-India Friendship Dam)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> गांधार बौद्ध (Gandhara Art)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> भारत अफगानिस्तान की आम जनता को ऐतिहासिक मित्र मानता है और भुखमरी व स्वास्थ्य संकट के समय मानवीय आधार पर मदद करना अपनी परंपरा समझता है।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 46 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 52 (Unit Page 24)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #24</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">24. चाबहार बंदरगाह एवं अंतरराष्ट्रीय उत्तर-दक्षिण गलियारा (INSTC)</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">पाकिस्तान द्वारा जमीनी मार्ग रोके जाने पर भारत ने ईरान के चाबहार बंदरगाह के माध्यम से अफगानिस्तान और मध्य एशिया तक सीधा समुद्री व रेल व्यापार गलियारा स्थापित किया।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_myanmar_afghan.png" class="diagram-img" alt="मानचित्र 6.4: चाबहार बंदरगाह, जरांज-डेलाराम सड़क एवं मध्य एशिया संपर्क" />
+          <div class="caption-text">मानचित्र 6.4: चाबहार बंदरगाह, जरांज-डेलाराम सड़क एवं मध्य एशिया संपर्क</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> भारत ने अफगानिस्तान और मध्य एशिया तक सीधी व्यापारिक पहुंच के लिए ईरान के किस बंदरगाह का विकास किया?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) बंदर अब्बास</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) चाबहार बंदरगाह (Chabahar Port)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) ग्वादर बंदरगाह</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) बसरा</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> भारत द्वारा अफगानिस्तान में निर्मित ________________-डेलाराम राजमार्ग चाबहार बंदरगाह से काबुल को जोड़ता है।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: सीमावर्ती अफगान शहर]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> चाबहार बंदरगाह भारत और मध्य एशियाई देशों (कजाकिस्तान, उज्बेकिस्तान) के व्यापार के लिए क्यों 'गेम-चेंजर' है?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) चाबहार बंदरगाह (Chabahar Port)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> जरांज (Zaranj-Delaram Highway)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> यह कम लागत और कम समय में भारतीय सामानों को मध्य एशिया के ऊर्जा समृद्ध देशों तक पहुँचाने का वैकल्पिक मार्ग प्रदान करता है।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 48 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 53 (Unit Page 25)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #25</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">25. श्रीलंका: रामसेतु, बौद्ध धर्म एवं साझा महाकाव्य</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">श्रीलंका और भारत का संबंध रामायण काल (अशोक वाटिका, रामसेतु) से है। तीसरी शताब्दी ईसा पूर्व में सम्राट अशोक ने अपने पुत्र महेंद्र और पुत्री संघमित्रा को बौद्ध धर्म के प्रचार हेतु अनुराधापुर भेजा था।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_maritime_island.png" class="diagram-img" alt="चित्र 7.1: आदम का पुल (रामसेतु) एवं अनुराधापुर स्थित बोधिवृक्ष की शाखा" />
+          <div class="caption-text">चित्र 7.1: आदम का पुल (रामसेतु) एवं अनुराधापुर स्थित बोधिवृक्ष की शाखा</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> सम्राट अशोक ने बोधगया के पवित्र बोधिवृक्ष की शाखा देकर अपने पुत्र महेंद्र और पुत्री संघमित्रा को किस द्वीप राष्ट्र भेजा था?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) जावा</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) श्रीलंका (सिंहल द्वीप)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) सुमात्रा</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) मालदीव</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> धनुषकोडी (भारत) और तलाईमन्नार (श्रीलंका) के बीच चूना पत्थर की द्वीपीय श्रृंखला को ________________ कहा जाता है।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: प्राचीन पौराणिक सेतु]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> श्रीलंका के सांस्कृतिक इतिहास में पाली भाषा और बौद्ध त्रिपिटक के संरक्षण का क्या महत्व है?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) श्रीलंका (सिंहल द्वीप)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> रामसेतु (Adam's Bridge)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> भगवान बुद्ध के मूल उपदेशों (त्रिपिटक) को पहली बार श्रीलंका के आलोविहार में ताड़पत्रों पर लिपिबद्ध किया गया था, जिससे थेरवाद बौद्ध धर्म सुरक्षित रहा।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 50 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 54 (Unit Page 26)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #26</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">26. आर्थिक संकट में भारत का 'पड़ोसी प्रथम' सहयोग</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">2022 में जब श्रीलंका गंभीर आर्थिक व विदेशी मुद्रा संकट में घिरा, तो भारत ने 4 अरब डॉलर से अधिक की ऋण सहायता, ईंधन, खाद्यान्न और जीवनरक्षक दवाइयां देकर मानवीय सहायता की मिसाल पेश की।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_maritime_island.png" class="diagram-img" alt="चित्र 7.2: ऑपरेशन सहायता - श्रीलंका को 4 अरब डॉलर की त्वरित वित्तीय व मानवीय मदद" />
+          <div class="caption-text">चित्र 7.2: ऑपरेशन सहायता - श्रीलंका को 4 अरब डॉलर की त्वरित वित्तीय व मानवीय मदद</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> 2022 के आर्थिक संकट के दौरान भारत ने श्रीलंका को लगभग कितनी वित्तीय और ऋण सहायता प्रदान की?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) 500 मिलियन डॉलर</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) 4 अरब डॉलर (Over $4 Billion USD)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) 10 अरब डॉलर</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) 1 अरब डॉलर</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> संकट के समय सबसे पहले पड़ोसी देश की मदद के लिए आगे आने की नीति को भारत की '________________ प्रथम' नीति कहा जाता है।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: पड़ोसियों को प्राथमिकता]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> मछुआरों से जुड़ी समस्याओं को भारत और श्रीलंका मानवीय दृष्टिकोण से कैसे सुलझा रहे हैं?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) 4 अरब डॉलर (Over $4 Billion USD)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> पड़ोसी (Neighbourhood First Policy)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> दोनों देश नियमित संयुक्त कार्य समूह की बैठकें करते हैं और अनजाने में अंतरराष्ट्रीय समुद्री सीमा पार करने वाले मछुआरों को सजा के बजाय रिहा करने की नीति अपनाते हैं।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 52 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 55 (Unit Page 27)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #27</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">27. मालदीव: प्रवाल एटोल एवं जलवायु संकट</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">मालदीव 1,192 प्रवाल द्वीपों से बना राष्ट्र है जो समुद्र तल से औसतन केवल 1.5 मीटर ऊंचा है। जलवायु परिवर्तन और समुद्र का बढ़ता जलस्तर इसके अस्तित्व के लिए सबसे बड़ा खतरा है।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_maritime_island.png" class="diagram-img" alt="चित्र 7.3: मालदीव के एटोल (Atolls) एवं जलवायु परिवर्तन से बढ़ता जलस्तर खतरा" />
+          <div class="caption-text">चित्र 7.3: मालदीव के एटोल (Atolls) एवं जलवायु परिवर्तन से बढ़ता जलस्तर खतरा</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> मालदीव की राजधानी का नाम क्या है जो दुनिया के सबसे घनी आबादी वाले द्वीपीय शहरों में से एक है?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) कोलंबो</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) माले (Malé)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) डिकिया</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) पोर्ट लुइस</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> मालदीव के द्वीप मूंगा जीवों के अवशेषों से बने ________________ (Coral Reefs) पर आधारित हैं।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: समुद्री रीफ]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> ग्लोबल वार्मिंग और समुद्र के जलस्तर में वृद्धि से मालदीव जैसे छोटे द्वीपीय देशों के अस्तित्व पर क्या खतरा मंडरा रहा है?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) माले (Malé)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> प्रवाल भित्तियों</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> यदि वैश्विक तापमान वृद्धि नहीं थमी, तो इस सदी के अंत तक कई निचले द्वीप पूरी तरह जलमग्न हो सकते हैं, जिससे लोगों को जलवायु शरणार्थी बनना पड़ेगा।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 54 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 56 (Unit Page 28)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #28</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">28. ऑपरेशन कैक्टस एवं 'ऑपरेशन नीर'</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">1988 में भाड़े के सैनिकों द्वारा तख्तापलट के प्रयास को भारतीय सेना ने 'ऑपरेशन कैक्टस' से विफल किया। 2014 में जब माले के जलसंयंत्र में आग लगी, तो भारत ने नौसेना जहाजों और विमानों से 'ऑपरेशन नीर' चलाकर तुरंत पेयजल पहुँचाया।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_maritime_island.png" class="diagram-img" alt="चित्र 7.4: ऑपरेशन कैक्टस (1988) एवं ऑपरेशन नीर (2014) - विश्वास की साझेदारी" />
+          <div class="caption-text">चित्र 7.4: ऑपरेशन कैक्टस (1988) एवं ऑपरेशन नीर (2014) - विश्वास की साझेदारी</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> 2014 में माले (मालदीव) में गंभीर पेयजल संकट होने पर भारत द्वारा संचालित वायु व नौसेना राहत मिशन का नाम क्या था?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) ऑपरेशन राहत</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) ऑपरेशन नीर (Operation Neer)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) ऑपरेशन मेघदूत</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) ऑपरेशन मैत्री</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> 1988 में मालदीव के वैध राष्ट्रपति की सुरक्षा हेतु भारतीय पैराशूट रेजीमेंट द्वारा चलाए गए त्वरित अभियान का नाम ऑपरेशन ________________ था।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: कांटेदार रेगिस्तानी पौधा]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> ऑपरेशन कैक्टस और ऑपरेशन नीर भारत को हिंद महासागर में 'विश्वसनीय सुरक्षा प्रदाता' (Net Security Provider) के रूप में कैसे स्थापित करते हैं?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) ऑपरेशन नीर (Operation Neer)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> कैक्टस (Operation Cactus)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> भारत ने बिना किसी क्षेत्रीय विस्तार की मंशा के पड़ोसी देश की संप्रभुता और जनता की रक्षा की तथा संकट समाप्त होते ही अपनी सेनाएं तुरंत वापस बुला लीं।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 56 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 57 (Unit Page 29)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #29</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">29. सार्क (SAARC) की स्थापना एवं उद्देश्य</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">1985 में ढाका में दक्षिण एशियाई क्षेत्रीय सहयोग संगठन (SAARC) की स्थापना हुई। इसके 8 सदस्य देश हैं: भारत, पाकिस्तान, बांग्लादेश, नेपाल, भूटान, श्रीलंका, मालदीव और अफगानिस्तान (2007 में शामिल)।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_saarc_peace.png" class="diagram-img" alt="चित्र 8.1: सार्क के 8 सदस्य देश एवं काठमांडू स्थित सार्क सचिवालय" />
+          <div class="caption-text">चित्र 8.1: सार्क के 8 सदस्य देश एवं काठमांडू स्थित सार्क सचिवालय</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> सार्क (SAARC) का स्थायी सचिवालय किस शहर में स्थित है?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) नई दिल्ली</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) काठमांडू (नेपाल)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) ढाका</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) कोलंबो</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> सार्क के कुल सदस्य देशों की संख्या ________________ है।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: अंतिम सदस्य 2007 में अफगानिस्तान बना]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> सार्क चार्टर के मुख्य उद्देश्य क्या हैं?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) काठमांडू (नेपाल)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> 8 (आठ)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> दक्षिण एशिया की जनता के जीवन स्तर में सुधार करना, आर्थिक वृद्धि में तेजी लाना, सामूहिक आत्मनिर्भरता बढ़ाना और आपसी समझ व सद्भाव को मजबूत करना।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 58 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 58 (Unit Page 30)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #30</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">30. साफ्टा (SAFTA) एवं क्षेत्रीय व्यापार की चुनौतियाँ</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">सार्क देशों के बीच व्यापार बाधाएं घटाने हेतु साफ्टा (South Asian Free Trade Area - SAFTA) समझौता किया गया। हालांकि राजनीतिक तनावों के कारण दक्षिण एशिया में अंतःक्षेत्रीय व्यापार केवल 5% के आसपास ही रह गया है।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_saarc_peace.png" class="diagram-img" alt="चित्र 8.2: साफ्टा (SAFTA) मुक्त व्यापार क्षेत्र एवं बिम्सटेक (BIMSTEC) विकल्प" />
+          <div class="caption-text">चित्र 8.2: साफ्टा (SAFTA) मुक्त व्यापार क्षेत्र एवं बिम्सटेक (BIMSTEC) विकल्प</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> सार्क देशों के बीच सीमा शुल्क घटाने और मुक्त व्यापार को प्रोत्साहित करने वाले समझौते का नाम क्या है?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) नाफ्टा</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) साफ्टा (SAFTA - South Asian Free Trade Area)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) आसियान</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) यूरोपीय संघ</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> सार्क के धीमे कामकाज के कारण भारत ने बंगाल की खाड़ी के देशों के समूह ________________ (BIMSTEC) पर विशेष ध्यान दिया है।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: Bay of Bengal Initiative]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> यूरोपीय संघ (EU) या आसियान (ASEAN) की तुलना में सार्क देशों के बीच आपसी व्यापार इतना कम क्यों है?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) साफ्टा (SAFTA - South Asian Free Trade Area)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> बिम्सटेक (BIMSTEC)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> सीमाओं पर राजनीतिक अविश्वास, बुनियादी ढाँचे (सड़क, रेल, बंदरगाह) की कमी, जटिल कस्टम प्रक्रियाएं और गैर-टैरिफ बाधाएं व्यापार के मार्ग में बड़ी रुकावट हैं।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 60 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 59 (Unit Page 31)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #31</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">31. दक्षिण एशिया उपग्रह (SOUTH ASIA SATELLITE)</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">2017 में भारत (ISRO) ने 'दक्षिण एशिया उपग्रह' (GSAT-9) लॉन्च कर अपने पड़ोसियों को उपहार स्वरूप दिया। यह उपग्रह संचार, टेली-मेडिसिन, मौसम पूर्वानुमान और आपदा चेतावनी में निःशुल्क सेवाएं देता है।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_saarc_peace.png" class="diagram-img" alt="चित्र 8.3: इसरो (ISRO) का जीएसएटी-9 - अंतरिक्ष कूटनीति एवं आपदा प्रबंधन उपहार" />
+          <div class="caption-text">चित्र 8.3: इसरो (ISRO) का जीएसएटी-9 - अंतरिक्ष कूटनीति एवं आपदा प्रबंधन उपहार</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> 2017 में भारत की अंतरिक्ष एजेंसी इसरो द्वारा पड़ोसी देशों के लिए प्रक्षेपित विशेष उपग्रह का नाम क्या है?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) आर्यभट्ट</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) दक्षिण एशिया उपग्रह (GSAT-9 / South Asia Satellite)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) चंद्रयान</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) मंगलयान</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> दक्षिण एशिया उपग्रह दुर्गम पर्वतीय और द्वीपीय क्षेत्रों में टेली-एजुकेशन और टेली-________________ (चिकित्सा) सेवाएं प्रदान करता है।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: दूरस्थ डॉक्टरी परामर्श]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> प्राकृतिक आपदाओं (चक्रवात, भूकंप, बाढ़) के दौरान दक्षिण एशिया उपग्रह किस प्रकार जीवन रक्षा में मददगार बनता है?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) दक्षिण एशिया उपग्रह (GSAT-9 / South Asia Satellite)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> मेडिसिन (Tele-Medicine)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> यह आपदा से पहले सटीक मौसमी चेतावनी देता है, जमीन के संचार टॉवर नष्ट होने पर आपातकालीन उपग्रह कनेक्टिविटी बनाए रखता है और राहत कार्यों का समन्वय करता है।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 62 of 64</span>
+      </div>
+    </div>
+    
+    <div class="worksheet-canvas">
+      <!-- 1. TOP HEADER BANNER (Exact Navy Banner as worksheet_ch-2.pdf) -->
+      <header class="top-navy-header">
+        <div class="header-left">
+          <div class="header-title">STUDYGUIDE WORKBOOK SHEET</div>
+          <div class="header-sub">Class 7 Social Science (Part-2) • Chapter 2: भारत और उसके पड़ोसी • Sheet for Page 60 (Unit Page 32)</div>
+        </div>
+        <div class="header-right">
+          <div class="ws-number">WORKSHEET #32</div>
+        </div>
+      </header>
+
+      <!-- 2. SUB-HEADER BANNER: TOPIC NAME -->
+      <div class="topic-strip">
+        <span class="topic-tag">TOPIC:</span>
+        <span class="topic-name">32. निष्कर्ष: 'वसुधैव कुटुंबकम्' एवं साझा भविष्य</span>
+      </div>
+
+      <!-- 3. SUMMARY BOX + VISUAL IMAGE EMBEDDED -->
+      <div class="summary-and-image-row">
+        <div class="summary-block">
+          <div class="block-title">Core Concepts on Previous Page (पूर्व पृष्ठ का मुख्य सार):</div>
+          <p class="summary-desc">दक्षिण एशिया की 2 अरब आबादी साझी हवा, साझा मानसून, साझी नदियाँ और साझी सांस्कृतिक विरासत की हकदार है। गरीबी, अशिक्षा और जलवायु परिवर्तन से मिलकर लड़ना ही इस क्षेत्र के उज्ज्वल भविष्य का एकमात्र मार्ग है।</p>
+        </div>
+        <div class="diagram-block">
+          <img src="file:///C:/Users/Manoj/nextsemorg/worksheet.nextsem.online/template/class-07/sst-part-2/img/visual_saarc_peace.png" class="diagram-img" alt="चित्र 8.4: 'वसुधैव कुटुंबकम्' - साझा शांति, सतत विकास एवं 21वीं सदी की समृद्धि" />
+          <div class="caption-text">चित्र 8.4: 'वसुधैव कुटुंबकम्' - साझा शांति, सतत विकास एवं 21वीं सदी की समृद्धि</div>
+        </div>
+      </div>
+
+      <!-- 4. SECTION A: MULTIPLE CHOICE QUESTION (MCQ) -->
+      <section class="section-box sec-a">
+        <div class="sec-header header-blue">
+          <span>SECTION A: MULTIPLE CHOICE QUESTION (Tick the Correct Option / सही विकल्प चुनें)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q1.</strong> प्राचीन भारतीय उपनिषद का कौन सा महान आदर्श वाक्य 'समस्त विश्व एक परिवार है' की भावना व्यक्त करता है?
+        </div>
+        <div class="mcq-grid">
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">A) सत्यमेव जयते</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">B) वसुधैव कुटुंबकम् (Vasudhaiva Kutumbakam)</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">C) तमसो मा ज्योतिर्गमय</span>
+            </div>
+          
+            <div class="mcq-option">
+              <span class="square-check"></span>
+              <span class="opt-text">D) सर्वे भवन्तु सुखिनः</span>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. SECTION B: FILL IN THE BLANK -->
+      <section class="section-box sec-b">
+        <div class="sec-header header-yellow">
+          <span>SECTION B: FILL IN THE BLANK (Active Recall / रिक्त स्थान पूर्ति)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q2.</strong> दक्षिण एशिया के सामने सबसे बड़ी साझी चुनौतियां गरीबी, अशिक्षा और ________________ परिवर्तन का प्रभाव हैं।
+        </div>
+        <div class="hint-line">
+          <em>[Hint: मौसम व पर्यावरण संकट]</em>
+        </div>
+        <div class="ans-fill-line">
+          <strong>Your Answer (उत्तर):</strong> __________________________________________________________________
+        </div>
+      </section>
+
+      <!-- 6. SECTION C: DESCRIPTIVE & CRITICAL THINKING QUESTION -->
+      <section class="section-box sec-c">
+        <div class="sec-header header-green">
+          <span>SECTION C: DESCRIPTIVE &amp; CRITICAL THINKING QUESTION (विश्लेषणात्मक प्रश्न)</span>
+        </div>
+        <div class="question-title">
+          <strong>Q3.</strong> कक्षा 7 के एक जागरूक विद्यार्थी के रूप में आप पड़ोसी देशों के बच्चों के साथ मित्रता और सद्भाव को कैसे बढ़ावा दे सकते हैं?
+        </div>
+        <div class="response-note">
+          Student Response Space (Write your answer in 2–4 sentences / अपने शब्दों में उत्तर लिखें):
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER / SELF EVALUATION & SCORE BOX -->
+      <footer class="eval-footer-box">
+        <div class="eval-content">
+          <div class="eval-heading">TEACHER / SELF EVALUATION &amp; MODEL KEY (मूल्यांकन व उत्तर कुंजी):</div>
+          <div class="eval-row">• <strong>Q1 Correct Option:</strong> B) वसुधैव कुटुंबकम् (Vasudhaiva Kutumbakam)</div>
+          <div class="eval-row">• <strong>Q2 Official Fill Answer:</strong> जलवायु (Climate Change)</div>
+          <div class="eval-row">• <strong>Q3 Key Insight:</strong> पड़ोसी देशों के इतिहास व साहित्य को आदर से समझना, सांस्कृतिक व खेल आदान-प्रदान में भाग लेना और सोशल मीडिया पर शांति व भाईचारे का संदेश प्रसारित करना।</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">GRADE / SCORE</div>
+          <div class="score-display">___ / 10</div>
+          <div class="sign-line">Sign: _________</div>
+        </div>
+      </footer>
+
+      <!-- 8. BOTTOM FOOTER STRIP -->
+      <div class="bottom-footer-bar">
+        <span>NCERT StudyGuide by Nextsem • Aligned with NEP 2026 Curriculum • Page-by-Page In-Situ Workbook Edition</span>
+        <span class="page-count-stamp">Page 64 of 64</span>
+      </div>
+    </div>
+    
+</body>
+</html>

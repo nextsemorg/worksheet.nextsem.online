@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>Mission Buniyaad - Day 1 Bridge Course Worksheet (A4 Portrait - 2 Vertical Stacks)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+
+    @page {
+      size: A4 portrait; /* 210mm x 297mm */
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* A4 Portrait Sheet: 210mm width x 297mm height */
+    .a4-sheet {
+      width: 210mm;
+      height: 297mm;
+      page-break-after: always;
+      display: flex;
+      flex-direction: column; /* Stack vertically: Top Worksheet + Bottom Worksheet */
+      position: relative;
+      background: #ffffff;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    /* Horizontal Center Cut Line: Across the width at 148.5mm from top */
+    .horizontal-cut-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 148.5mm;
+      height: 0;
+      border-top: 1.5px dashed #94a3b8;
+      z-index: 50;
+    }
+
+    .cut-badge-horizontal {
+      position: absolute;
+      left: 50%;
+      top: 148.5mm;
+      transform: translate(-50%, -50%);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 2px 12px;
+      font-size: 8px;
+      color: #64748b;
+      font-weight: 700;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      z-index: 60;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    /* Half-A4 Worksheet Card (210mm wide x 148.5mm high) */
+    .worksheet-card {
+      width: 210mm;
+      height: 148.5mm;
+      padding: 6mm 8mm 5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    /* Header styling */
+    .ws-header {
+      border-bottom: 1.5px solid #0f172a;
+      padding-bottom: 3px;
+      margin-bottom: 3px;
+    }
+
+    .ws-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2px;
+    }
+
+    .org-brand {
+      font-size: 11px;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .type-badge {
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 1.5px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .type-cw {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .type-hw {
+      background: #ea580c;
+      color: #ffffff;
+    }
+
+    .ws-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .ws-main-title {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .ws-target-level {
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    /* Student info bar */
+    .student-bar {
+      display: grid;
+      grid-template-columns: 2.2fr 1fr 1fr 1fr;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 2.5px 8px;
+      font-size: 8px;
+      margin-bottom: 4px;
+      align-items: center;
+    }
+
+    .sb-item {
+      display: flex;
+      gap: 3px;
+      align-items: baseline;
+    }
+
+    .sb-label {
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .sb-line {
+      flex: 1;
+      border-bottom: 1px dotted #94a3b8;
+      height: 8px;
+    }
+
+    /* 3-Column Wide Grid for Activities to maximize horizontal space */
+    .activities-3col {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1.15fr;
+      gap: 6px;
+      margin-bottom: 3px;
+      flex: 1;
+    }
+
+    .activity-col-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 6px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .act-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 3px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 2px;
+    }
+
+    .act-num-tag {
+      font-size: 8px;
+      font-weight: 800;
+      color: #ffffff;
+      background: #0f172a;
+      border-radius: 3px;
+      padding: 1px 4px;
+      margin-right: 3px;
+    }
+
+    .act-title {
+      font-size: 9px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .act-time {
+      font-size: 7.5px;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 1px 4px;
+      border-radius: 999px;
+    }
+
+    /* 4-Line Handwriting for English */
+    .four-line-container {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .four-line-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .letter-sample {
+      width: 20px;
+      height: 20px;
+      border: 1.2px solid #0f172a;
+      border-radius: 3px;
+      background: #f8fafc;
+      font-size: 11px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0f172a;
+      flex-shrink: 0;
+    }
+
+    .four-line-track {
+      flex: 1;
+      height: 18px;
+      position: relative;
+      border-top: 1px solid #ef4444;    /* Top red line */
+      border-bottom: 1px solid #ef4444; /* Bottom red line */
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 5px,
+        #3b82f6 5.5px,
+        #3b82f6 6.5px,
+        transparent 7px,
+        transparent 11px,
+        #3b82f6 11.5px,
+        #3b82f6 12.5px,
+        transparent 13px
+      );
+    }
+
+    .guidance-dots {
+      position: absolute;
+      left: 6px;
+      top: 1px;
+      font-size: 9.5px;
+      color: #94a3b8;
+      letter-spacing: 12px;
+      font-family: 'Plus Jakarta Sans', monospace;
+      font-weight: 700;
+      opacity: 0.7;
+    }
+
+    /* Hindi Word Match Matrix */
+    .hindi-pairs-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .hindi-pair-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 2.5px 5px;
+      background: #fcfcfc;
+    }
+
+    .hindi-word {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .hindi-meaning {
+      font-size: 8px;
+      color: #64748b;
+    }
+
+    .write-slot {
+      width: 32px;
+      height: 14px;
+      border-bottom: 1.5px solid #0f172a;
+    }
+
+    /* Math boxes */
+    .math-cells-vert {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+
+    .math-cell {
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 2.5px;
+      text-align: center;
+      background: #fafafa;
+    }
+
+    .math-objs {
+      font-size: 9.5px;
+      letter-spacing: 1px;
+      margin-bottom: 1px;
+    }
+
+    .math-prompt {
+      font-size: 7.5px;
+      color: #475569;
+      margin-bottom: 1px;
+    }
+
+    .ans-box {
+      width: 20px;
+      height: 16px;
+      margin: 0 auto;
+      border: 1.5px solid #0f172a;
+      border-radius: 3px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 8.5px;
+    }
+
+    /* Footer stamp */
+    .ws-footer {
+      border-top: 1px solid #cbd5e1;
+      padding-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 7.5px;
+      color: #64748b;
+    }
+
+    .rating-stars {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      color: #f59e0b;
+      font-size: 8.5px;
+    }
+
+    .teacher-sign-box {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .sign-line {
+      width: 45px;
+      border-bottom: 1px solid #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================
+       SHEET 1: A4 PORTRAIT (VERTICAL STACK)
+       TOP: DAY 1 CLASSWORK (1 HOUR)
+       BOTTOM: DAY 1 HOMEWORK PART 1 (HOUR 1 OF 2)
+       ========================================== -->
+  <div class="a4-sheet">
+    <!-- Horizontal Cut Line at mid-height (148.5mm) -->
+    <div class="horizontal-cut-line"></div>
+    <div class="cut-badge-horizontal">✂ कैंची से यहाँ से सीधा काटें (Horizontal Cut Along Center)</div>
+
+    <!-- 1. TOP HALF: DAY 1 CLASSWORK (1 HOUR) -->
+    <div class="worksheet-card">
+      <div>
+        <div class="ws-header">
+          <div class="ws-top-meta">
+            <span class="org-brand">📚 NEXTSEM FOUNDATION • सेतु अभ्यास (BRIDGE COURSE)</span>
+            <span class="type-badge type-cw">Day 1 • Classwork (1 Hour)</span>
+          </div>
+          <div class="ws-title-row">
+            <h1 class="ws-main-title">स्तर-1: बुनियादी जांच, अक्षर-ध्वनि व संख्या नींव</h1>
+            <span class="ws-target-level">For: Class 2, 3, 4, 5 (Foundational Recovery)</span>
+          </div>
+        </div>
+
+        <div class="student-bar">
+          <div class="sb-item"><span class="sb-label">नाम:</span><div class="sb-line"></div></div>
+          <div class="sb-item"><span class="sb-label">कक्षा:</span><div class="sb-line"></div></div>
+          <div class="sb-item"><span class="sb-label">दिनांक:</span><div class="sb-line"></div></div>
+          <div class="sb-item"><span class="sb-label">समय:</span><span>60 Min</span></div>
+        </div>
+
+        <!-- 3 Activity Columns side by side for wide layout -->
+        <div class="activities-3col">
+          <!-- Col 1: English Phonics -->
+          <div class="activity-col-box">
+            <div class="act-head">
+              <div><span class="act-num-tag">1</span><span class="act-title">English: Phonics &amp; Tracing</span></div>
+              <span class="act-time">20 Min</span>
+            </div>
+            <div class="four-line-container">
+              <div class="four-line-row">
+                <div class="letter-sample">Aa</div>
+                <div class="four-line-track"><span class="guidance-dots">Aa . . . Aa . . . Aa</span></div>
+              </div>
+              <div class="four-line-row">
+                <div class="letter-sample">Bb</div>
+                <div class="four-line-track"><span class="guidance-dots">Bb . . . Bb . . . Bb</span></div>
+              </div>
+              <div class="four-line-row">
+                <div class="letter-sample">Cc</div>
+                <div class="four-line-track"><span class="guidance-dots">Cc . . . Cc . . . Cc</span></div>
+              </div>
+            </div>
+            <div style="font-size:7px;color:#475569;margin-top:2px;">
+              Sound: Aa says 'ऐ' (Apple), Bb says 'ब' (Ball)
+            </div>
+          </div>
+
+          <!-- Col 2: Hindi 2-Akshar -->
+          <div class="activity-col-box">
+            <div class="act-head">
+              <div><span class="act-num-tag">2</span><span class="act-title">हिंदी: दो अक्षर शब्द जोड़</span></div>
+              <span class="act-time">20 Min</span>
+            </div>
+            <div class="hindi-pairs-grid">
+              <div class="hindi-pair-row">
+                <span class="hindi-word">घ + र =</span>
+                <div class="write-slot"></div>
+                <span class="hindi-meaning">🏠</span>
+              </div>
+              <div class="hindi-pair-row">
+                <span class="hindi-word">ज + ल =</span>
+                <div class="write-slot"></div>
+                <span class="hindi-meaning">💧</span>
+              </div>
+              <div class="hindi-pair-row">
+                <span class="hindi-word">ब + स =</span>
+                <div class="write-slot"></div>
+                <span class="hindi-meaning">🚌</span>
+              </div>
+              <div class="hindi-pair-row">
+                <span class="hindi-word">फ + ल =</span>
+                <div class="write-slot"></div>
+                <span class="hindi-meaning">🍎</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Col 3: Maths Counting & Number Sense -->
+          <div class="activity-col-box">
+            <div class="act-head">
+              <div><span class="act-num-tag">3</span><span class="act-title">गणित: गिनें व 1 जोड़ें (+1)</span></div>
+              <span class="act-time">20 Min</span>
+            </div>
+            <div class="math-cells-vert">
+              <div class="math-cell">
+                <div class="math-objs">⭐⭐⭐</div>
+                <div class="math-prompt">कुल कितने?</div>
+                <div class="ans-box">3</div>
+              </div>
+              <div class="math-cell">
+                <div class="math-objs">🍎🍎🍎🍎</div>
+                <div class="math-prompt">गिनकर लिखें:</div>
+                <div class="ans-box"></div>
+              </div>
+              <div class="math-cell">
+                <div class="math-objs">🍬🍬🍬🍬🍬</div>
+                <div class="math-prompt">गिनकर लिखें:</div>
+                <div class="ans-box"></div>
+              </div>
+              <div class="math-cell">
+                <div class="math-objs">✏️✏️✏️✏️</div>
+                <div class="math-prompt">4 + 1 = ?</div>
+                <div class="ans-box"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ws-footer">
+        <div class="rating-stars">
+          <span>शिक्षक स्टार:</span>
+          <span>★ ★ ★ ★ ★</span>
+        </div>
+        <div class="teacher-sign-box">
+          <span>हस्ताक्षर:</span>
+          <div class="sign-line"></div>
+        </div>
+        <span>Nextsem Foundation • Day 1 Classwork (Top)</span>
+      </div>
+    </div>
+
+
+    <!-- 2. BOTTOM HALF: DAY 1 HOMEWORK PART 1 (HOUR 1 OF 2) -->
+    <div class="worksheet-card">
+      <div>
+        <div class="ws-header">
+          <div class="ws-top-meta">
+            <span class="org-brand">📚 NEXTSEM FOUNDATION • सेतु अभ्यास (BRIDGE COURSE)</span>
+            <span class="type-badge type-hw">Day 1 • Homework Part 1 (Hour 1)</span>
+          </div>
+          <div class="ws-title-row">
+            <h1 class="ws-main-title">गृहकार्य भाग-1: स्वतंत्र पठन, CVC शब्द व वाक्य पूर्ति</h1>
+            <span class="ws-target-level">घर पर अभिभावक के साथ 1 घंटा</span>
+          </div>
+        </div>
+
+        <div class="student-bar">
+          <div class="sb-item"><span class="sb-label">नाम:</span><div class="sb-line"></div></div>
+          <div class="sb-item"><span class="sb-label">कक्षा:</span><div class="sb-line"></div></div>
+          <div class="sb-item"><span class="sb-label">दिनांक:</span><div class="sb-line"></div></div>
+          <div class="sb-item"><span class="sb-label">समय:</span><span>60 Min</span></div>
+        </div>
+
+        <div class="activities-3col">
+          <!-- Col 1: English CVC Words -->
+          <div class="activity-col-box">
+            <div class="act-head">
+              <div><span class="act-num-tag">1</span><span class="act-title">English: 3-Letter Phonics Match</span></div>
+              <span class="act-time">30 Min</span>
+            </div>
+            <div class="hindi-pairs-grid">
+              <div class="hindi-pair-row">
+                <span style="font-size:10px;">🐱 CAT</span>
+                <span style="font-size:7.5px;color:#2563eb;">/k/ /æ/ /t/</span>
+                <div class="write-slot"></div>
+              </div>
+              <div class="hindi-pair-row">
+                <span style="font-size:10px;">☀️ SUN</span>
+                <span style="font-size:7.5px;color:#2563eb;">/s/ /ʌ/ /n/</span>
+                <div class="write-slot"></div>
+              </div>
+              <div class="hindi-pair-row">
+                <span style="font-size:10px;">🖊️ PEN</span>
+                <span style="font-size:7.5px;color:#2563eb;">/p/ /e/ /n/</span>
+                <div class="write-slot"></div>
+              </div>
+              <div class="hindi-pair-row">
+                <span style="font-size:10px;">🐶 DOG</span>
+                <span style="font-size:7.5px;color:#2563eb;">/d/ /ɒ/ /g/</span>
+                <div class="write-slot"></div>
+              </div>
+            </div>
+            <div style="font-size:7px;color:#ea580c;margin-top:2px;font-weight:700;">
+              Sight Words: [THE] • [IS] • [AND]
+            </div>
+          </div>
+
+          <!-- Col 2: Hindi Sentences -->
+          <div class="activity-col-box">
+            <div class="act-head">
+              <div><span class="act-num-tag">2</span><span class="act-title">हिंदी: सही शब्द भरकर वाक्य पढ़ें</span></div>
+              <span class="act-time">30 Min</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:3px;font-size:8px;">
+              <div style="background:#f8fafc;padding:2px 4px;border-radius:3px;border:1px solid #e2e8f0;">
+                1. अमन <span style="border-bottom:1px solid #0f172a;display:inline-block;width:30px;"></span> पर चढ़। (बस) 🚌
+              </div>
+              <div style="background:#f8fafc;padding:2px 4px;border-radius:3px;border:1px solid #e2e8f0;">
+                2. टब में <span style="border-bottom:1px solid #0f172a;display:inline-block;width:30px;"></span> भर। (जल) 💧
+              </div>
+              <div style="background:#f8fafc;padding:2px 4px;border-radius:3px;border:1px solid #e2e8f0;">
+                3. मीठे <span style="border-bottom:1px solid #0f172a;display:inline-block;width:30px;"></span> चख। (फल) 🍎
+              </div>
+              <div style="background:#f8fafc;padding:2px 4px;border-radius:3px;border:1px solid #e2e8f0;">
+                4. अब <span style="border-bottom:1px solid #0f172a;display:inline-block;width:30px;"></span> चल कर पढ़। (घर) 🏠
+              </div>
+            </div>
+          </div>
+
+          <!-- Col 3: Parent Checkpoint & Note -->
+          <div class="activity-col-box" style="background:#fffbeb;border-color:#fcd34d;">
+            <div class="act-head" style="border-color:#fef3c7;">
+              <div><span class="act-num-tag" style="background:#d97706;">3</span><span class="act-title" style="color:#92400e;">अभिभावक रिपोर्ट</span></div>
+              <span class="act-time" style="background:#fef3c7;color:#92400e;">पुष्टि</span>
+            </div>
+            <div style="font-size:7.5px;color:#78350f;display:flex;flex-direction:column;gap:4px;">
+              <div>• बच्चे ने बोल-बोल कर पढ़ा? <b>[हाँ / नहीं]</b></div>
+              <div>• पढ़ने में समय लगा: <b>[ ___ ] मिनट</b></div>
+              <div style="border-top:1px dashed #fcd34d;padding-top:2px;">
+                अभिभावक हस्ताक्षर:
+                <div style="border-bottom:1px solid #b45309;width:100%;height:10px;margin-top:2px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ws-footer">
+        <div class="rating-stars">
+          <span>अभिभावक स्टार:</span>
+          <span>★ ★ ★ ★ ★</span>
+        </div>
+        <div class="teacher-sign-box">
+          <span>अभिभावक साइन:</span>
+          <div class="sign-line"></div>
+        </div>
+        <span>Nextsem Foundation • Day 1 Homework Part 1 (Bottom)</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==========================================
+       SHEET 2: A4 PORTRAIT (VERTICAL STACK)
+       TOP: DAY 1 HOMEWORK PART 2 (2ND HOUR - MATHS & LOGIC)
+       BOTTOM: DAY 1 ACHIEVEMENT & DAY 2 PREVIEW
+       ========================================== -->
+  <div class="a4-sheet">
+    <div class="horizontal-cut-line"></div>
+    <div class="cut-badge-horizontal">✂ कैंची से यहाँ से सीधा काटें (Horizontal Cut Along Center)</div>
+
+    <!-- 1. TOP HALF: DAY 1 HOMEWORK PART 2 (MATHS & LOGIC DRILL - HOUR 2) -->
+    <div class="worksheet-card">
+      <div>
+        <div class="ws-header">
+          <div class="ws-top-meta">
+            <span class="org-brand">📚 NEXTSEM FOUNDATION • सेतु अभ्यास (BRIDGE COURSE)</span>
+            <span class="type-badge type-hw">Day 1 • Homework Part 2 (Hour 2)</span>
+          </div>
+          <div class="ws-title-row">
+            <h1 class="ws-main-title">गणित व तार्किक ड्रिल: संख्या संबंध व जोड़ नींव</h1>
+            <span class="ws-target-level">Number Sense &amp; Tens-Ones Concept</span>
+          </div>
+        </div>
+
+        <div class="student-bar">
+          <div class="sb-item"><span class="sb-label">नाम:</span><div class="sb-line"></div></div>
+          <div class="sb-item"><span class="sb-label">कक्षा:</span><div class="sb-line"></div></div>
+          <div class="sb-item"><span class="sb-label">दिनांक:</span><div class="sb-line"></div></div>
+          <div class="sb-item"><span class="sb-label">समय:</span><span>60 Min</span></div>
+        </div>
+
+        <div class="activities-3col">
+          <!-- Col 1: Tens and Ones Bundle -->
+          <div class="activity-col-box">
+            <div class="act-head">
+              <div><span class="act-num-tag">1</span><span class="act-title">10 का बंडल (दहाई) + इकाई</span></div>
+              <span class="act-time">20 Min</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:3px;font-size:8px;">
+              <div class="math-cell" style="display:flex;align-items:center;justify-content:space-between;padding:2px 4px;">
+                <span>📦 (10) + 🥢🥢</span>
+                <div class="ans-box">12</div>
+              </div>
+              <div class="math-cell" style="display:flex;align-items:center;justify-content:space-between;padding:2px 4px;">
+                <span>📦 (10) + 🥢🥢🥢</span>
+                <div class="ans-box"></div>
+              </div>
+              <div class="math-cell" style="display:flex;align-items:center;justify-content:space-between;padding:2px 4px;">
+                <span>📦 (10) + 🥢🥢🥢🥢</span>
+                <div class="ans-box"></div>
+              </div>
+              <div class="math-cell" style="display:flex;align-items:center;justify-content:space-between;padding:2px 4px;">
+                <span>📦 📦 (20) + 🥢</span>
+                <div class="ans-box"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Col 2: Speed Drills +1 and +2 -->
+          <div class="activity-col-box">
+            <div class="act-head">
+              <div><span class="act-num-tag">2</span><span class="act-title">तेज़ दिमाग जोड़ (Speed Math)</span></div>
+              <span class="act-time">20 Min</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;font-size:8px;">
+              <div class="math-cell">2 + 1 = <div class="ans-box">3</div></div>
+              <div class="math-cell">5 + 1 = <div class="ans-box"></div></div>
+              <div class="math-cell">8 + 1 = <div class="ans-box"></div></div>
+              <div class="math-cell">3 + 2 = <div class="ans-box">5</div></div>
+              <div class="math-cell">6 + 2 = <div class="ans-box"></div></div>
+              <div class="math-cell">7 + 2 = <div class="ans-box"></div></div>
+            </div>
+          </div>
+
+          <!-- Col 3: Comparison (Bigger/Smaller) -->
+          <div class="activity-col-box">
+            <div class="act-head">
+              <div><span class="act-num-tag">3</span><span class="act-title">बड़ी संख्या पर गोला (◯) लगाएं</span></div>
+              <span class="act-time">20 Min</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:3px;text-align:center;font-size:10px;font-weight:900;">
+              <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:3px;padding:3px;">
+                [ 4 ] &nbsp; vs &nbsp; [ 9 ]
+              </div>
+              <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:3px;padding:3px;">
+                [ 12 ] &nbsp; vs &nbsp; [ 7 ]
+              </div>
+              <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:3px;padding:3px;">
+                [ 15 ] &nbsp; vs &nbsp; [ 20 ]
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ws-footer">
+        <div class="rating-stars">
+          <span>होमवर्क स्टार:</span>
+          <span>★ ★ ★ ★ ★</span>
+        </div>
+        <div class="teacher-sign-box">
+          <span>जांच हस्ताक्षर:</span>
+          <div class="sign-line"></div>
+        </div>
+        <span>Nextsem Foundation • Day 1 Homework Part 2 (Top)</span>
+      </div>
+    </div>
+
+
+    <!-- 2. BOTTOM HALF: DAY 1 CREATIVE REWARD & DAY 2 PREVIEW -->
+    <div class="worksheet-card">
+      <div>
+        <div class="ws-header">
+          <div class="ws-top-meta">
+            <span class="org-brand">📚 NEXTSEM FOUNDATION • सेतु अभ्यास (BRIDGE COURSE)</span>
+            <span class="type-badge" style="background:#10b981;color:#fff;">Day 1 Mastery Badge</span>
+          </div>
+          <div class="ws-title-row">
+            <h1 class="ws-main-title">दैनिक उपलब्धि कार्ड व कल की तैयारी (Day 2 Sneak Peek)</h1>
+            <span class="ws-target-level">Self-Reflection &amp; Day 2 Readiness</span>
+          </div>
+        </div>
+
+        <div class="student-bar">
+          <div class="sb-item"><span class="sb-label">नाम:</span><div class="sb-line"></div></div>
+          <div class="sb-item"><span class="sb-label">कक्षा:</span><div class="sb-line"></div></div>
+          <div class="sb-item"><span class="sb-label">आज का स्कोर:</span><span>___ / 10</span></div>
+          <div class="sb-item"><span class="sb-label">मेडल:</span><span>🥇 Gold Star</span></div>
+        </div>
+
+        <div class="activities-3col">
+          <!-- Col 1: Motor Skills Coloring -->
+          <div class="activity-col-box">
+            <div class="act-head">
+              <div><span class="act-num-tag" style="background:#e11d48;">🎨</span><span class="act-title">रंग भरो: 1=लाल, 2=पीला</span></div>
+              <span class="act-time">15 Min</span>
+            </div>
+            <div style="border:1px dashed #cbd5e1;border-radius:4px;height:55px;display:flex;align-items:center;justify-content:center;background:#fafafa;">
+              <svg width="150" height="45" viewBox="0 0 180 60">
+                <path d="M 30,30 Q 70,5 110,30 Q 70,55 30,30 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" />
+                <polygon points="110,30 145,15 145,45" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" />
+                <circle cx="50" cy="25" r="3" fill="#0f172a" />
+                <text x="75" y="32" font-size="9" font-weight="bold" fill="#0f172a">1</text>
+                <text x="95" y="32" font-size="9" font-weight="bold" fill="#0f172a">2</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Col 2: Day 2 Peek -->
+          <div class="activity-col-box">
+            <div class="act-head">
+              <div><span class="act-num-tag" style="background:#0284c7;">कल</span><span class="act-title">Day-2 कल का लक्ष्य</span></div>
+              <span class="act-time">Readiness</span>
+            </div>
+            <div style="font-size:7.5px;color:#334155;line-height:1.4;">
+              <div>• <b>English:</b> Dd, Ee phonics + sight words.</div>
+              <div>• <b>हिंदी:</b> तीन अक्षर वाले सरल शब्द (क+ल+म).</div>
+              <div>• <b>गणित:</b> 1 से 20 तक सीधी गिनती।</div>
+            </div>
+          </div>
+
+          <!-- Col 3: Stamp & Certificate -->
+          <div class="activity-col-box" style="background:#fffbeb;border-color:#f59e0b;text-align:center;justify-content:center;">
+            <div style="font-size:14px;">🏆</div>
+            <div style="font-size:9px;font-weight:900;color:#92400e;">शाबाश! Day-1 मिशन पूरा!</div>
+            <div style="font-size:7px;color:#b45309;margin-top:2px;">
+              1 घंटा क्लासवर्क + 2 घंटा होमवर्क पूरा किया।
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ws-footer">
+        <div class="rating-stars">
+          <span>कुल रेटिंग:</span>
+          <span>★ ★ ★ ★ ★</span>
+        </div>
+        <div class="teacher-sign-box">
+          <span>प्रधानाध्यापक:</span>
+          <div class="sign-line"></div>
+        </div>
+        <span>Nextsem Foundation • Day 1 Mastery Badge (Bottom)</span>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

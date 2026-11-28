@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Video Studio • Master English Grammar 4 Topics (NextSem)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800;900&family=Nunito:wght@700;800;900&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #090d16;
+    color: #ffffff;
+    font-family: 'Nunito', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+    min-height: 100vh;
+  }
+
+  /* 16:9 Standard YouTube HD Container (1280x720) */
+  #videoStage {
+    width: 1280px;
+    height: 720px;
+    background: #0f172a;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 0 2px rgba(59, 130, 246, 0.4);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Slide Backgrounds & Themes */
+  .slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    padding: 44px 56px;
+    box-sizing: border-box;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+  }
+  .slide.active {
+    display: flex;
+    opacity: 1;
+  }
+
+  /* Top Banner */
+  .brand-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid rgba(255,255,255,0.12);
+    padding-bottom: 14px;
+    margin-bottom: 24px;
+  }
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: #60a5fa;
+    letter-spacing: 0.5px;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 900;
+    padding: 4px 14px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* Slide Titles */
+  .slide-header {
+    margin-bottom: 24px;
+  }
+  .slide-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .slide-subtitle {
+    font-size: 18px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-top: 4px;
+  }
+
+  /* Grid Layouts inside slides */
+  .content-grid {
+    flex: 1;
+    display: grid;
+    gap: 20px;
+  }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .feature-card {
+    background: rgba(30, 41, 59, 0.7);
+    border: 2px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+  }
+  .card-icon {
+    font-size: 34px;
+    margin-bottom: 10px;
+  }
+  .card-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: #38bdf8;
+    margin-bottom: 6px;
+  }
+  .card-desc {
+    font-size: 15px;
+    color: #cbd5e1;
+    line-height: 1.4;
+  }
+
+  /* Table styling for Verbs */
+  .verb-video-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .verb-video-table th {
+    background: #1e293b;
+    color: #38bdf8;
+    padding: 10px 16px;
+    text-align: left;
+    font-weight: 900;
+    border-bottom: 2px solid #334155;
+  }
+  .verb-video-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    color: #e2e8f0;
+    font-weight: 800;
+  }
+  .verb-video-table tr:nth-child(even) { background: rgba(255,255,255,0.03); }
+
+  /* Bottom Progress Timeline */
+  .stage-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+  }
+  #progressBar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #3b82f6, #ec4899);
+    transition: width 0.3s linear;
+  }
+
+  /* Control Panel Outside Stage */
+  .control-dock {
+    width: 1280px;
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1e293b;
+    padding: 16px 24px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+  }
+  .btn-group {
+    display: flex;
+    gap: 12px;
+  }
+  .btn {
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: 900;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: #2563eb; color: #ffffff; }
+  .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+  .btn-record { background: #dc2626; color: #ffffff; }
+  .btn-record:hover { background: #b91c1c; }
+  .btn-secondary { background: #334155; color: #ffffff; }
+  .btn-secondary:hover { background: #475569; }
+
+  /* Audio Narrator Synthesizer */
+  .voice-status {
+    font-size: 14px;
+    font-weight: 800;
+    color: #94a3b8;
+  }
+</style>
+</head>
+<body>
+
+  <!-- 16:9 YOUTUBE VIDEO CANVAS -->
+  <div id="videoStage">
+    
+    <!-- SLIDE 1: TITLE & INTRO -->
+    <div class="slide active" id="slide1" data-duration="7000" data-narration="Welcome to NextSem Grammar Masterclass. In this video, we will master 4 foundational English grammar topics with printable 2-up A4 worksheets: Punctuation Marks, Homophones, Formal Application Writing, and the Three Forms of Verbs. Let's begin!">
+      <div class="brand-bar">
+        <div class="brand-logo">🎓 NEXTSEM EDUCATION • WORKSHEET ACADEMY</div>
+        <div class="brand-badge">YouTube Masterclass</div>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+        <span style="font-size: 64px; margin-bottom: 8px;">📚</span>
+        <h1 style="font-family:'Baloo 2', sans-serif; font-size: 52px; font-weight: 900; line-height: 1.1; color: #f8fafc; max-width: 900px;">
+          Master English Grammar • 4 Core Topics in One Video
+        </h1>
+        <p style="font-size: 22px; font-weight: 700; color: #38bdf8; margin: 16px 0 24px 0;">
+          Punctuation Marks • Homophones • Brother's Marriage Application • Verb Forms (V1, V2, V3)
+        </p>
+        <div style="display:flex; gap:16px;">
+          <span style="background:rgba(59,130,246,0.2); border:1.5px solid #3b82f6; color:#93c5fd; padding:6px 16px; border-radius:20px; font-weight:800; font-size:14px;">📄 2-Up A4 Printable Format</span>
+          <span style="background:rgba(16,185,129,0.2); border:1.5px solid #10b981; color:#6ee7b7; padding:6px 16px; border-radius:20px; font-weight:800; font-size:14px;">🔒 Teacher Key: 24031989</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: TOPIC 1 - PUNCTUATION MARKS -->
+    <div class="slide" id="slide2" data-duration="8500" data-narration="Topic 1: Punctuation Marks and Capital Letters. A sentence always starts with a capital letter. Use a Full Stop at the end of a statement, a Comma to separate items in a list, a Question Mark for queries, and an Exclamation Mark to express excitement or strong emotions.">
+      <div class="brand-bar">
+        <div class="brand-logo">TOPIC 1 • PUNCTUATION MARKS</div>
+        <div class="brand-badge">Lesson 01</div>
+      </div>
+      <div class="slide-header">
+        <div class="slide-title">✍️ The 4 Major Punctuation Marks</div>
+        <div class="slide-subtitle">How to make your writing clear, readable, and grammatically perfect</div>
+      </div>
+      <div class="content-grid grid-4">
+        <div class="feature-card">
+          <div class="card-icon" style="color:#60a5fa;">.</div>
+          <div class="card-title">Full Stop ( . )</div>
+          <div class="card-desc">Marks the end of a complete statement or declarative sentence. <br><em>Example: "The sun rises."</em></div>
+        </div>
+        <div class="feature-card">
+          <div class="card-icon" style="color:#34d399;">,</div>
+          <div class="card-title">Comma ( , )</div>
+          <div class="card-desc">Creates a short pause and separates items in a list. <br><em>Example: "Apples, bananas, and milk."</em></div>
+        </div>
+        <div class="feature-card">
+          <div class="card-icon" style="color:#fbbf24;">?</div>
+          <div class="card-title">Question Mark ( ? )</div>
+          <div class="card-desc">Placed at the end of an interrogative question. <br><em>Example: "Where is your book?"</em></div>
+        </div>
+        <div class="feature-card">
+          <div class="card-icon" style="color:#f87171;">!</div>
+          <div class="card-title">Exclamation ( ! )</div>
+          <div class="card-desc">Expresses sudden joy, wonder, surprise or strong emotion. <br><em>Example: "Wow, beautiful!"</em></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: TOPIC 2 - HOMOPHONES -->
+    <div class="slide" id="slide3" data-duration="8500" data-narration="Topic 2: Homophones. Words that sound exactly the same, but have completely different spellings and meanings. For instance, Sun in the sky versus Son as a child, or Ocean Sea versus Look with your eyes. Pay careful attention to avoid spelling confusion!">
+      <div class="brand-bar">
+        <div class="brand-logo">TOPIC 2 • HOMOPHONES (समोच्चरित शब्द)</div>
+        <div class="brand-badge">Lesson 02</div>
+      </div>
+      <div class="slide-header">
+        <div class="slide-title">👂 Same Sound, Different Spellings & Meanings</div>
+        <div class="slide-subtitle">Common confusing pairs every student must master</div>
+      </div>
+      <div class="content-grid grid-2">
+        <div class="feature-card">
+          <div class="card-title">☀️ Sun vs. 👦 Son</div>
+          <div class="card-desc">
+            • <strong>Sun:</strong> The hot glowing star in the sky (The sun is bright).<br>
+            • <strong>Son:</strong> Male offspring/child (Rohan is his eldest son).
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="card-title">🌊 Sea vs. 👁️ See</div>
+          <div class="card-desc">
+            • <strong>Sea:</strong> Large body of salty ocean water (Ships sail on the sea).<br>
+            • <strong>See:</strong> To observe with your eyes (I see a rainbow).
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="card-title">📍 Here vs. 👂 Hear</div>
+          <div class="card-desc">
+            • <strong>Here:</strong> In or at this place (Please sit down here).<br>
+            • <strong>Hear:</strong> To perceive sound with ears (Can you hear the music?).
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="card-title">🕊️ Peace vs. 🍰 Piece</div>
+          <div class="card-desc">
+            • <strong>Peace:</strong> Calmness, silence, freedom from conflict.<br>
+            • <strong>Piece:</strong> A slice or portion (A piece of birthday cake).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: TOPIC 3 - APPLICATION FOR BROTHER'S MARRIAGE -->
+    <div class="slide" id="slide4" data-duration="9000" data-narration="Topic 3: Formal Application for Leave to Attend Elder Brother's Marriage. This is one of the most frequently asked questions in school exams. Notice the standard format: To, The Principal, School Name, Subject line, respectful salutation, 3 days duration, polite closing, and student roll number.">
+      <div class="brand-bar">
+        <div class="brand-logo">TOPIC 3 • FORMAL LETTER WRITING</div>
+        <div class="brand-badge">Lesson 03</div>
+      </div>
+      <div class="slide-header">
+        <div class="slide-title">📜 Application for Leave (Brother's Marriage)</div>
+        <div class="slide-subtitle">Standard CBSE / NCERT exam format with full marks template</div>
+      </div>
+      <div class="feature-card" style="font-family: monospace; font-size: 15px; line-height: 1.5; color: #e2e8f0; background: rgba(15, 23, 42, 0.9);">
+        <strong>To, The Principal</strong>, NextSem Model School, New Delhi.<br>
+        <strong>Subject:</strong> Application for 3 days' leave for brother's marriage.<br><br>
+        <strong>Respected Sir / Madam,</strong><br>
+        With due respect, I beg to state that my elder brother's marriage ceremony is scheduled to take place on 28th November. As there are major arrangements at home, I will not be able to attend school from 27th to 29th November.<br>
+        Kindly grant me leave for three days. I shall be highly obliged to you.<br><br>
+        <strong>Yours obediently</strong>, Name: [Your Name] | Class: 7-A | Roll No: 24
+      </div>
+    </div>
+
+    <!-- SLIDE 5: TOPIC 4 - THREE FORMS OF VERBS -->
+    <div class="slide" id="slide5" data-duration="8500" data-narration="Topic 4: Three Forms of Verbs. Every verb has three key states: Base V1 for simple present, V2 for simple past, and V3 past participle for perfect tenses. Memorizing irregular verbs like Go, Went, Gone and Write, Wrote, Written is vital for speaking and writing fluently.">
+      <div class="brand-bar">
+        <div class="brand-logo">TOPIC 4 • THREE FORMS OF VERBS</div>
+        <div class="brand-badge">Lesson 04</div>
+      </div>
+      <div class="slide-header">
+        <div class="slide-title">⚡ Verb Conjugation: V1, V2 and V3</div>
+        <div class="slide-subtitle">Mastering Present, Past, and Past Participle with Hindi Meanings</div>
+      </div>
+      <div class="feature-card" style="padding: 10px;">
+        <table class="verb-video-table">
+          <thead>
+            <tr>
+              <th>Base Form (V1) • Present</th>
+              <th>Past Form (V2) • Simple Past</th>
+              <th>Past Participle (V3) • Perfect</th>
+              <th>Hindi Meaning (अर्थ)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Go</td><td style="color:#60a5fa;">Went</td><td style="color:#34d399;">Gone</td><td>जाना</td></tr>
+            <tr><td>Eat</td><td style="color:#60a5fa;">Ate</td><td style="color:#34d399;">Eaten</td><td>खाना</td></tr>
+            <tr><td>Write</td><td style="color:#60a5fa;">Wrote</td><td style="color:#34d399;">Written</td><td>लिखना</td></tr>
+            <tr><td>Play</td><td style="color:#60a5fa;">Played</td><td style="color:#34d399;">Played</td><td>खेलना</td></tr>
+            <tr><td>See</td><td style="color:#60a5fa;">Saw</td><td style="color:#34d399;">Seen</td><td>देखना</td></tr>
+            <tr><td>Sing</td><td style="color:#60a5fa;">Sang</td><td style="color:#34d399;">Sung</td><td>गाना</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: OUTRO & WORKSHEET DOWNLOAD CALL TO ACTION -->
+    <div class="slide" id="slide6" data-duration="7500" data-narration="You have mastered all four grammar topics! Download the free high-contrast 2-Up A4 printable worksheets and access the protected Teacher Key with passcode 24031989 using the links in the video description. Don't forget to like, subscribe and share NextSem with your classmates!">
+      <div class="brand-bar">
+        <div class="brand-logo">🎓 NEXTSEM EDUCATION • WORKSHEET ACADEMY</div>
+        <div class="brand-badge">Free PDF Download</div>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+        <span style="font-size: 64px; margin-bottom: 8px;">🎉</span>
+        <h1 style="font-family:'Baloo 2', sans-serif; font-size: 46px; font-weight: 900; color: #f8fafc;">
+          Download Free 2-Up A4 Worksheets!
+        </h1>
+        <p style="font-size: 20px; font-weight: 700; color: #94a3b8; max-width: 800px; margin: 12px 0 24px 0;">
+          All 4 topics are available in laser-printable 2-Up A4 format (Top: Classwork, Bottom: Homework) with password-protected Teacher Keys.
+        </p>
+        <div style="background:#1e293b; border:2px solid #3b82f6; border-radius:12px; padding:16px 32px; font-size:18px; font-weight:900; color:#38bdf8;">
+          🔗 Link in Video Description • Teacher Passcode: <span style="color:#f43f5e; letter-spacing:1px;">24031989</span>
+        </div>
+        <div style="margin-top:20px; font-size:15px; color:#64748b; font-weight:800;">
+          👍 Like • 🔔 Subscribe • 💬 Share with Friends!
+        </div>
+      </div>
+    </div>
+
+    <!-- TIMELINE PROGRESS BAR -->
+    <div class="stage-footer">
+      <div id="progressBar"></div>
+    </div>
+  </div>
+
+  <!-- CONTROL DOCK -->
+  <div class="control-dock">
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="playPresentation()">▶️ Play Video</button>
+      <button class="btn btn-secondary" onclick="pausePresentation()">⏸️ Pause</button>
+      <button class="btn btn-secondary" onclick="prevSlide()">⏮️ Prev</button>
+      <button class="btn btn-secondary" onclick="nextSlide()">⏭️ Next</button>
+      <button class="btn btn-record" id="recBtn" onclick="toggleScreenRecord()">🎥 Start HD Recording (.webm)</button>
+    </div>
+    <div class="voice-status" id="voiceStatus">
+      🔊 Voiceover: Ready (Web Speech API Active)
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    let currentSlide = 0;
+    let isPlaying = false;
+    let timer = null;
+    let progressTimer = null;
+    let mediaRecorder = null;
+    let recordedChunks = [];
+
+    function showSlide(idx) {
+      slides.forEach((s, i) => {
+        s.classList.remove('active');
+        if (i === idx) s.classList.add('active');
+      });
+      currentSlide = idx;
+
+      // Speak narration using browser speech synthesizer
+      if ('speechSynthesis' in window && isPlaying) {
+        window.speechSynthesis.cancel();
+        const text = slides[idx].getAttribute('data-narration');
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = 0.95;
+        utter.pitch = 1.0;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function playPresentation() {
+      isPlaying = true;
+      showSlide(currentSlide);
+      runTimeline();
+    }
+
+    function runTimeline() {
+      if (!isPlaying) return;
+      const duration = parseInt(slides[currentSlide].getAttribute('data-duration') || 8000);
+      const bar = document.getElementById('progressBar');
+      bar.style.transition = 'none';
+      bar.style.width = '0%';
+      setTimeout(() => {
+        bar.style.transition = `width ${duration}ms linear`;
+        bar.style.width = '100%';
+      }, 50);
+
+      timer = setTimeout(() => {
+        if (currentSlide < slides.length - 1) {
+          currentSlide++;
+          showSlide(currentSlide);
+          runTimeline();
+        } else {
+          isPlaying = false;
+          document.getElementById('voiceStatus').innerText = '✅ Presentation Completed!';
+        }
+      }, duration);
+    }
+
+    function pausePresentation() {
+      isPlaying = false;
+      clearTimeout(timer);
+      if ('speechSynthesis' in window) window.speechSynthesis.pause();
+    }
+
+    function nextSlide() {
+      clearTimeout(timer);
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        showSlide(currentSlide);
+        if (isPlaying) runTimeline();
+      }
+    }
+
+    function prevSlide() {
+      clearTimeout(timer);
+      if (currentSlide > 0) {
+        currentSlide--;
+        showSlide(currentSlide);
+        if (isPlaying) runTimeline();
+      }
+    }
+
+    // Direct Canvas/Stream Recorder for uploading to YouTube
+    async function toggleScreenRecord() {
+      const recBtn = document.getElementById('recBtn');
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+        recBtn.innerText = '🎥 Start HD Recording (.webm)';
+        recBtn.style.background = '#dc2626';
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getDisplayMedia({
+          video: { displaySurface: "browser", width: 1280, height: 720, frameRate: 30 },
+          audio: true
+        });
+
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm; codecs=vp9' });
+
+        mediaRecorder.ondataavailable = e => {
+          if (e.data.size > 0) recordedChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(recordedChunks, { type: 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'NextSem_English_Grammar_4Topics_YouTube_Video.webm';
+          a.click();
+        };
+
+        mediaRecorder.start();
+        recBtn.innerText = '⏹️ Stop & Download Video';
+        recBtn.style.background = '#10b981';
+        currentSlide = 0;
+        playPresentation();
+      } catch (err) {
+        alert('Please allow screen selection to record the video: ' + err);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>NextSem आरंभिक शिक्षा - हिंदी स्वर एवं वर्णमाला अभ्यास पत्र (Day 1)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm 15mm;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Devanagari Sangam MN', 'Nirmala UI', 'Segoe UI', system-ui, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.4;
+      padding: 10px;
+    }
+    .page-container {
+      border: 3px dashed #ea580c;
+      border-radius: 16px;
+      padding: 18px;
+      min-height: 270mm;
+      position: relative;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #fed7aa;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .brand-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: #c2410c;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: #7c2d12;
+      font-weight: bold;
+    }
+    .student-info {
+      display: flex;
+      gap: 15px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .info-field {
+      border-bottom: 1.5px dotted #9a3412;
+      padding: 0 4px;
+      min-width: 100px;
+      display: inline-block;
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #7c2d12;
+      background: #ffedd5;
+      border-left: 4px solid #ea580c;
+      padding: 6px 10px;
+      border-radius: 4px;
+      margin: 12px 0 10px 0;
+    }
+    .letter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .letter-card {
+      border: 2px solid #fdba74;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      background: #ffffff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+    .big-letter {
+      font-size: 42px;
+      font-weight: 900;
+      color: #c2410c;
+      line-height: 1.1;
+    }
+    .trace-letter {
+      font-size: 38px;
+      font-weight: normal;
+      color: #fed7aa;
+      letter-spacing: 4px;
+      border-top: 1px dashed #fed7aa;
+      margin-top: 6px;
+      padding-top: 4px;
+    }
+    .object-word {
+      font-size: 13px;
+      font-weight: bold;
+      color: #431407;
+      margin-top: 2px;
+    }
+    .tracing-box {
+      border: 1px solid #fed7aa;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    .hindi-line-row {
+      height: 48px;
+      position: relative;
+      margin-bottom: 10px;
+      border-bottom: 2px solid #7c2d12; /* Hindi writing baseline */
+    }
+    .guide-letter {
+      position: absolute;
+      left: 10px;
+      top: -2px;
+      font-size: 32px;
+      font-weight: bold;
+      color: #7c2d12;
+    }
+    .dot-traces {
+      position: absolute;
+      left: 70px;
+      top: -2px;
+      font-size: 32px;
+      color: #fdba74;
+      letter-spacing: 34px;
+    }
+    .star-rating {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px dashed #fdba74;
+      font-size: 12px;
+      color: #7c2d12;
+      font-weight: bold;
+    }
+    .stars {
+      color: #ea580c;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-container">
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <div class="brand-title">NextSem बाल वाटिका (आरंभिक शिक्षा)</div>
+        <div class="brand-sub">हिंदी वर्णमाला &bull; स्वर पहचान और बिंदु मिलाओ (Day 1)</div>
+      </div>
+      <div class="student-info">
+        <div>नाम: <span class="info-field"></span></div>
+        <div>दिनांक: <span class="info-field"></span></div>
+      </div>
+    </div>
+
+    <!-- Section 1 -->
+    <div class="section-title">
+      १. चित्र देखकर पहचानें और स्वर पर पेंसिल फेरें
+    </div>
+
+    <div class="letter-grid">
+      <div class="letter-card">
+        <div class="big-letter">अ</div>
+        <div class="object-word"> अनार</div>
+        <div class="trace-letter">अ अ अ</div>
+      </div>
+      <div class="letter-card">
+        <div class="big-letter">आ</div>
+        <div class="object-word"> आम</div>
+        <div class="trace-letter">आ आ आ</div>
+      </div>
+      <div class="letter-card">
+        <div class="big-letter">इ</div>
+        <div class="object-word"> इमली</div>
+        <div class="trace-letter">इ इ इ</div>
+      </div>
+      <div class="letter-card">
+        <div class="big-letter">ई</div>
+        <div class="object-word"> ईख</div>
+        <div class="trace-letter">ई ई ई</div>
+      </div>
+    </div>
+
+    <!-- Section 2 -->
+    <div class="section-title">
+      २. सुंदर सुलेख अभ्यास (बिंदु से बिंदु मिलाएँ)
+    </div>
+
+    <div class="tracing-box">
+      <div class="hindi-line-row">
+        <span class="guide-letter">अ</span>
+        <span class="dot-traces">अ अ अ अ अ</span>
+      </div>
+
+      <div class="hindi-line-row">
+        <span class="guide-letter">आ</span>
+        <span class="dot-traces">आ आ आ आ आ</span>
+      </div>
+
+      <div class="hindi-line-row">
+        <span class="guide-letter">इ</span>
+        <span class="dot-traces">इ इ इ इ इ</span>
+      </div>
+
+      <div class="hindi-line-row">
+        <span class="guide-letter">ई</span>
+        <span class="dot-traces">ई ई ई ई ई</span>
+      </div>
+    </div>
+
+    <!-- Section 3 -->
+    <div class="section-title">
+      ३. सही अक्षर पर गोला लगाएँ
+    </div>
+    <div style="display: flex; justify-content: space-around; padding: 10px 0; font-size: 15px; font-weight: bold;">
+      <div style="border: 1px solid #fdba74; padding: 8px 18px; border-radius: 8px; text-align: center;">
+        <span style="font-size: 26px; display: block;">🥭</span>
+        <span style="letter-spacing: 10px; color: #c2410c;">आ &nbsp; अ &nbsp; इ</span>
+      </div>
+      <div style="border: 1px solid #fdba74; padding: 8px 18px; border-radius: 8px; text-align: center;">
+        <span style="font-size: 26px; display: block;">🫒</span>
+        <span style="letter-spacing: 10px; color: #c2410c;">इ &nbsp; ई &nbsp; आ</span>
+      </div>
+      <div style="border: 1px solid #fdba74; padding: 8px 18px; border-radius: 8px; text-align: center;">
+        <span style="font-size: 26px; display: block;">🍬</span>
+        <span style="letter-spacing: 10px; color: #c2410c;">ई &nbsp; अ &nbsp; इ</span>
+      </div>
+    </div>
+
+    <!-- Remark -->
+    <div class="star-rating">
+      <span>शिक्षक / अभिभावक टिप्पणी: बहुत अच्छा &bull; अच्छा &bull; पुनः प्रयास करें</span>
+      <div>स्टार: <span class="stars">★★★★★</span></div>
+    </div>
+
+  </div>
+
+</body>
+</html>

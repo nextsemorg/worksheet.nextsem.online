@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NextSem Early Learners - 2-Digit Addition (Tens &amp; Ones / No Regrouping)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm 15mm;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Comic Sans MS', 'Bubblegum Sans', 'Segoe UI', system-ui, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.4;
+      padding: 10px;
+    }
+    .page-container {
+      border: 3px dashed #2563eb;
+      border-radius: 16px;
+      padding: 18px;
+      min-height: 270mm;
+      position: relative;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #bfdbfe;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #1d4ed8;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: #1e40af;
+      font-weight: bold;
+    }
+    .student-info {
+      display: flex;
+      gap: 15px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .info-field {
+      border-bottom: 1.5px dotted #1d4ed8;
+      padding: 0 4px;
+      min-width: 100px;
+      display: inline-block;
+    }
+    .concept-box {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #1e3a8a;
+      background: #f8fafc;
+      border-left: 4px solid #2563eb;
+      padding: 6px 10px;
+      border-radius: 4px;
+      margin: 12px 0 10px 0;
+    }
+    .add-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .add-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 8px;
+      background: #ffffff;
+      text-align: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+    .column-table {
+      margin: 0 auto;
+      font-family: monospace;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .col-header {
+      font-size: 11px;
+      font-family: sans-serif;
+      color: #64748b;
+      font-weight: bold;
+      border-bottom: 1px dashed #cbd5e1;
+      padding-bottom: 2px;
+    }
+    .col-t { color: #dc2626; }
+    .col-o { color: #2563eb; }
+    .num-row {
+      letter-spacing: 12px;
+      text-align: right;
+      padding-right: 4px;
+    }
+    .add-line {
+      border-top: 2px solid #0f172a;
+      border-bottom: 2px solid #0f172a;
+      height: 38px;
+      margin-top: 4px;
+      background: #f8fafc;
+      border-radius: 4px;
+    }
+    .plus-sign {
+      color: #2563eb;
+      font-weight: 900;
+      float: left;
+      font-size: 20px;
+      line-height: 1.2;
+      margin-left: 2px;
+    }
+    .word-problems {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .problem-card {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px;
+      background: #f8fafc;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .star-rating {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px dashed #bfdbfe;
+      font-size: 12px;
+      color: #1e40af;
+      font-weight: bold;
+    }
+    .stars {
+      color: #f59e0b;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-container">
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <div class="brand-title">NextSem Early Learners</div>
+        <div class="brand-sub">Foundation Mathematics &bull; 2-Digit Addition (Tens &amp; Ones / No Carry)</div>
+      </div>
+      <div class="student-info">
+        <div>Name: <span class="info-field"></span></div>
+        <div>Date: <span class="info-field"></span></div>
+      </div>
+    </div>
+
+    <!-- Golden Rule Reminder -->
+    <div class="concept-box">
+      <div>
+        <b style="color: #1d4ed8; font-size: 13px;">💡 Golden Rule of Addition:</b>
+        <span style="font-size: 12px; color: #334155; margin-left: 4px;">
+          Always add the <b>Ones (O)</b> column first, then add the <b>Tens (T)</b> column!
+        </span>
+      </div>
+      <div style="font-size: 12px; font-weight: bold; color: #2563eb; background: #ffffff; padding: 4px 10px; border-radius: 6px; border: 1px solid #bfdbfe;">
+        T = Tens &bull; O = Ones
+      </div>
+    </div>
+
+    <!-- Section 1 -->
+    <div class="section-title">
+      1. Add the 2-Digit Numbers (Step 1: Add Ones &bull; Step 2: Add Tens)
+    </div>
+
+    <div class="add-grid">
+      <!-- Problem 1 -->
+      <div class="add-card">
+        <table class="column-table">
+          <tr class="col-header"><td class="col-t">T</td><td class="col-o">O</td></tr>
+          <tr class="num-row"><td>1</td><td>2</td></tr>
+          <tr class="num-row"><td><span class="plus-sign">+</span>2</td><td>3</td></tr>
+        </table>
+        <div class="add-line"></div>
+      </div>
+
+      <!-- Problem 2 -->
+      <div class="add-card">
+        <table class="column-table">
+          <tr class="col-header"><td class="col-t">T</td><td class="col-o">O</td></tr>
+          <tr class="num-row"><td>2</td><td>4</td></tr>
+          <tr class="num-row"><td><span class="plus-sign">+</span>1</td><td>5</td></tr>
+        </table>
+        <div class="add-line"></div>
+      </div>
+
+      <!-- Problem 3 -->
+      <div class="add-card">
+        <table class="column-table">
+          <tr class="col-header"><td class="col-t">T</td><td class="col-o">O</td></tr>
+          <tr class="num-row"><td>3</td><td>1</td></tr>
+          <tr class="num-row"><td><span class="plus-sign">+</span>2</td><td>6</td></tr>
+        </table>
+        <div class="add-line"></div>
+      </div>
+
+      <!-- Problem 4 -->
+      <div class="add-card">
+        <table class="column-table">
+          <tr class="col-header"><td class="col-t">T</td><td class="col-o">O</td></tr>
+          <tr class="num-row"><td>4</td><td>2</td></tr>
+          <tr class="num-row"><td><span class="plus-sign">+</span>3</td><td>5</td></tr>
+        </table>
+        <div class="add-line"></div>
+      </div>
+
+      <!-- Problem 5 -->
+      <div class="add-card">
+        <table class="column-table">
+          <tr class="col-header"><td class="col-t">T</td><td class="col-o">O</td></tr>
+          <tr class="num-row"><td>5</td><td>3</td></tr>
+          <tr class="num-row"><td><span class="plus-sign">+</span>2</td><td>4</td></tr>
+        </table>
+        <div class="add-line"></div>
+      </div>
+
+      <!-- Problem 6 -->
+      <div class="add-card">
+        <table class="column-table">
+          <tr class="col-header"><td class="col-t">T</td><td class="col-o">O</td></tr>
+          <tr class="num-row"><td>6</td><td>0</td></tr>
+          <tr class="num-row"><td><span class="plus-sign">+</span>2</td><td>8</td></tr>
+        </table>
+        <div class="add-line"></div>
+      </div>
+
+      <!-- Problem 7 -->
+      <div class="add-card">
+        <table class="column-table">
+          <tr class="col-header"><td class="col-t">T</td><td class="col-o">O</td></tr>
+          <tr class="num-row"><td>1</td><td>7</td></tr>
+          <tr class="num-row"><td><span class="plus-sign">+</span>3</td><td>1</td></tr>
+        </table>
+        <div class="add-line"></div>
+      </div>
+
+      <!-- Problem 8 -->
+      <div class="add-card">
+        <table class="column-table">
+          <tr class="col-header"><td class="col-t">T</td><td class="col-o">O</td></tr>
+          <tr class="num-row"><td>7</td><td>4</td></tr>
+          <tr class="num-row"><td><span class="plus-sign">+</span>2</td><td>2</td></tr>
+        </table>
+        <div class="add-line"></div>
+      </div>
+    </div>
+
+    <!-- Section 2 -->
+    <div class="section-title">
+      2. Real-Life Story Problems (Read &amp; Calculate)
+    </div>
+
+    <div class="word-problems">
+      <div class="problem-card">
+        <div>
+          <b>Rohan has 14 red apples 🍎.</b><br>
+          His mother gave him <b>12 green apples 🍏</b>.<br>
+          How many apples does Rohan have in total?
+        </div>
+        <div style="font-weight: 900; font-size: 16px; border: 2px dashed #2563eb; padding: 6px 12px; border-radius: 8px; background: #ffffff;">
+          14 + 12 = [ &nbsp; ]
+        </div>
+      </div>
+
+      <div class="problem-card">
+        <div>
+          <b>Pooja has 25 color pencils ✏️.</b><br>
+          She bought <b>13 more pencils ✏️</b>.<br>
+          How many pencils does Pooja have now?
+        </div>
+        <div style="font-weight: 900; font-size: 16px; border: 2px dashed #2563eb; padding: 6px 12px; border-radius: 8px; background: #ffffff;">
+          25 + 13 = [ &nbsp; ]
+        </div>
+      </div>
+    </div>
+
+    <!-- Remark -->
+    <div class="star-rating">
+      <span>Teacher Remark: Mastered Column Addition &bull; Very Good &bull; Keep Practicing</span>
+      <div>Stars: <span class="stars">★★★★★</span></div>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Class 2 English (Mridang) Worksheet Schema",
+  "description": "Schema for Class 2 English worksheets: phonics, sight words, reading comprehension, match the following, and handwriting line practice.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["page", "tbPage", "topic", "summary", "matchTheFollowing", "phonicsDrill", "mcq", "fill", "creativeWriting"],
+    "properties": {
+      "page": { "type": "integer" },
+      "tbPage": { "type": "integer" },
+      "topic": { "type": "string" },
+      "summary": { "type": "string" },
+      "matchTheFollowing": {
+        "type": "array",
+        "description": "Column A (Words/Pictures) to Column B (Rhymes/Meanings/Opposites)",
+        "items": {
+          "type": "object",
+          "properties": {
+            "colA": { "type": "string" },
+            "colB": { "type": "string" }
+          }
+        }
+      },
+      "phonicsDrill": {
+        "type": "object",
+        "properties": {
+          "sound": { "type": "string" },
+          "words": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "mcq": {
+        "type": "object",
+        "properties": {
+          "q": { "type": "string" },
+          "options": { "type": "array", "items": { "type": "string" } },
+          "ans": { "type": "string" },
+          "exp": { "type": "string" }
+        }
+      },
+      "fill": {
+        "type": "object",
+        "properties": {
+          "q": { "type": "string" },
+          "ans": { "type": "string" },
+          "hint": { "type": "string" }
+        }
+      },
+      "creativeWriting": {
+        "type": "object",
+        "description": "Ruled 4-line handwriting practice question",
+        "properties": {
+          "prompt": { "type": "string" },
+          "sampleAnswer": { "type": "string" }
+        }
+      }
+    }
+  }
+}
