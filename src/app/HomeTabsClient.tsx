@@ -5,14 +5,14 @@ import Image from "next/image";
 import {
   BookOpen,
   Sparkles,
-  ClipboardList,
-  ChevronRight,
   ChevronLeft,
-  Menu,
-  ExternalLink,
-  Target,
   LayoutGrid,
-  FileCheck
+  FileCheck,
+  SplitSquareVertical,
+  BarChart3,
+  Search,
+  School,
+  FileSpreadsheet
 } from "lucide-react";
 import NcertDirectPdfWorksheetEditor from "@/components/NcertDirectPdfWorksheetEditor";
 import UniversalWorkbookStudio from "@/components/UniversalWorkbookStudio";
@@ -26,15 +26,15 @@ export default function HomeTabsClient() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(true);
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[#090d16] text-slate-100 font-sans">
-      {/* Sidebar with Navigation */}
+    <div className="flex h-screen w-screen overflow-hidden bg-[#0a0e17] text-slate-100 font-sans">
+      {/* 1. Desktop & Tablet Sidebar (Hidden on mobile) */}
       <aside
         className={`${
           sidebarCollapsed ? "w-14" : "w-64"
-        } bg-[#0c1424] text-slate-300 flex flex-col justify-between shrink-0 transition-all duration-300 z-50 print:hidden select-none border-r border-[#1a2942]`}
+        } hidden md:flex bg-[#0c1424] text-slate-300 flex-col justify-between shrink-0 transition-all duration-300 z-50 select-none border-r border-[#1a2942]`}
       >
         <div className="flex flex-col">
-          {/* Logo & Collapse Toggle */}
+          {/* Logo & Toggle */}
           <div className="h-14 flex items-center justify-between px-2.5 border-b border-[#16233b]">
             {sidebarCollapsed ? (
               <button
@@ -98,38 +98,35 @@ export default function HomeTabsClient() {
                   ? "bg-[#162744] text-white shadow-inner font-bold border-l-4 border-emerald-400 pl-2"
                   : "text-slate-400 hover:text-white hover:bg-[#132038]"
               }`}
-              title="Worksheet Hub & Showcase"
             >
-              <LayoutGrid size={18} className="text-emerald-400" />
+              <LayoutGrid size={18} className="text-emerald-400 shrink-0" />
               {!sidebarCollapsed && <span>Worksheets Hub</span>}
             </button>
 
-            {/* 2. NCERT Split Studio */}
+            {/* 2. Split PDF Worksheet Studio */}
             <button
               onClick={() => setActiveView("ncert-split")}
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
                 activeView === "ncert-split"
-                  ? "bg-[#162744] text-white shadow-inner font-bold border-l-4 border-pink-400 pl-2"
+                  ? "bg-[#162744] text-white shadow-inner font-bold border-l-4 border-sky-400 pl-2"
                   : "text-slate-400 hover:text-white hover:bg-[#132038]"
               }`}
-              title="NCERT Split Worksheet Studio"
             >
-              <BookOpen size={18} className="text-pink-400" />
-              {!sidebarCollapsed && <span>NCERT Split Studio</span>}
+              <SplitSquareVertical size={18} className="text-sky-400 shrink-0" />
+              {!sidebarCollapsed && <span>Split Editor Studio</span>}
             </button>
 
-            {/* 3. AI Universal Workbook */}
+            {/* 3. Universal Studio */}
             <button
               onClick={() => setActiveView("universal")}
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
                 activeView === "universal"
-                  ? "bg-[#162744] text-white shadow-inner font-bold border-l-4 border-amber-400 pl-2"
+                  ? "bg-[#162744] text-white shadow-inner font-bold border-l-4 border-purple-400 pl-2"
                   : "text-slate-400 hover:text-white hover:bg-[#132038]"
               }`}
-              title="AI Universal Workbook"
             >
-              <Sparkles size={18} className="text-amber-400" />
-              {!sidebarCollapsed && <span>AI Workbook Creator</span>}
+              <FileCheck size={18} className="text-purple-400 shrink-0" />
+              {!sidebarCollapsed && <span>Universal Studio</span>}
             </button>
 
             {/* 4. Attendance Register */}
@@ -137,69 +134,90 @@ export default function HomeTabsClient() {
               onClick={() => setActiveView("attendance")}
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
                 activeView === "attendance"
-                  ? "bg-[#162744] text-white shadow-inner font-bold border-l-4 border-cyan-400 pl-2"
+                  ? "bg-[#162744] text-white shadow-inner font-bold border-l-4 border-amber-400 pl-2"
                   : "text-slate-400 hover:text-white hover:bg-[#132038]"
               }`}
-              title="Attendance Register"
             >
-              <ClipboardList size={18} className="text-cyan-400" />
-              {!sidebarCollapsed && <span>Attendance Register</span>}
+              <FileSpreadsheet size={18} className="text-amber-400 shrink-0" />
+              {!sidebarCollapsed && <span>Teacher Register</span>}
             </button>
           </div>
         </div>
 
-        {/* Footer Ecosystem Links */}
-        <div className="p-3 border-t border-[#1a2942]">
-          {!sidebarCollapsed ? (
-            <div className="bg-[#101b30] rounded-xl p-3 border border-[#1a2d4b]">
-              <span className="text-[11px] font-bold text-slate-200 block mb-1.5">
-                Connected Portals
-              </span>
-              <div className="flex gap-1.5 flex-wrap">
-                <a
-                  href="https://ncert.nextsem.online"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-[10px] font-semibold px-2 py-0.5 rounded bg-pink-600/30 text-pink-300 hover:bg-pink-600 hover:text-white transition-colors flex items-center gap-1"
-                >
-                  <span>NCERT StudyGuide</span>
-                  <ExternalLink size={9} />
-                </a>
-                <a
-                  href="https://pdf.nextsem.online"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-600/30 text-blue-300 hover:bg-blue-600 hover:text-white transition-colors flex items-center gap-1"
-                >
-                  <span>PDF Suite</span>
-                  <ExternalLink size={9} />
-                </a>
-              </div>
+        {/* Bottom Profile / Status */}
+        <div className="p-2 border-t border-[#16233b] flex items-center gap-2">
+          <div className="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-bold shrink-0">
+            NS
+          </div>
+          {!sidebarCollapsed && (
+            <div className="flex flex-col text-[11px] leading-tight overflow-hidden">
+              <span className="font-bold text-white truncate">NextSem Triad</span>
+              <span className="text-emerald-400">Online Synced</span>
             </div>
-          ) : (
-            <button
-              onClick={() => setSidebarCollapsed(false)}
-              className="w-full flex items-center justify-center p-2 rounded-lg text-slate-400 hover:text-white hover:bg-[#132038]"
-              title="Expand sidebar"
-            >
-              <ChevronRight size={18} />
-            </button>
           )}
         </div>
       </aside>
 
-      {/* Main Viewport */}
-      <main className="flex-1 flex flex-col h-full overflow-hidden">
-        {activeView === "hub" ? (
+      {/* 2. Main Content Viewport */}
+      <div className="flex-1 flex flex-col h-full overflow-hidden relative pb-16 md:pb-0">
+        {activeView === "hub" && (
           <WorksheetsHubView onOpenStudio={() => setActiveView("ncert-split")} />
-        ) : activeView === "ncert-split" ? (
-          <NcertDirectPdfWorksheetEditor />
-        ) : activeView === "universal" ? (
-          <UniversalWorkbookStudio />
-        ) : (
-          <AttendanceRegisterStudio />
         )}
-      </main>
+        {activeView === "ncert-split" && <NcertDirectPdfWorksheetEditor />}
+        {activeView === "universal" && <UniversalWorkbookStudio />}
+        {activeView === "attendance" && <AttendanceRegisterStudio />}
+
+        {/* 3. Mobile Bottom Navigation Dock (Stitch Pattern - Thumb Friendly) */}
+        <nav className="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-[#0c1424]/95 backdrop-blur-xl border-t border-[#1a2942] z-50 flex items-center justify-around px-2 shadow-[0_-4px_20px_rgba(0,0,0,0.5)]">
+          <button
+            onClick={() => setActiveView("hub")}
+            className={`flex flex-col items-center justify-center flex-1 h-full py-1 transition-all ${
+              activeView === "hub"
+                ? "text-emerald-400 font-bold scale-105"
+                : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            <LayoutGrid size={20} />
+            <span className="text-[10px] mt-1 font-medium tracking-wide">Home</span>
+          </button>
+
+          <button
+            onClick={() => setActiveView("ncert-split")}
+            className={`flex flex-col items-center justify-center flex-1 h-full py-1 transition-all ${
+              activeView === "ncert-split"
+                ? "text-sky-400 font-bold scale-105"
+                : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            <SplitSquareVertical size={20} />
+            <span className="text-[10px] mt-1 font-medium tracking-wide">Split Editor</span>
+          </button>
+
+          <button
+            onClick={() => setActiveView("universal")}
+            className={`flex flex-col items-center justify-center flex-1 h-full py-1 transition-all ${
+              activeView === "universal"
+                ? "text-purple-400 font-bold scale-105"
+                : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            <FileCheck size={20} />
+            <span className="text-[10px] mt-1 font-medium tracking-wide">Worksheets</span>
+          </button>
+
+          <button
+            onClick={() => setActiveView("attendance")}
+            className={`flex flex-col items-center justify-center flex-1 h-full py-1 transition-all ${
+              activeView === "attendance"
+                ? "text-amber-400 font-bold scale-105"
+                : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            <FileSpreadsheet size={20} />
+            <span className="text-[10px] mt-1 font-medium tracking-wide">Register</span>
+          </button>
+        </nav>
+      </div>
     </div>
   );
 }
