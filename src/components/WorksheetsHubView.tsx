@@ -40,6 +40,7 @@ function formatChapterLabel(rawName: string, index: number): string {
 interface MasterWorkbookMeta {
   classLevel: string;
   subjectKeywords: string[];
+  chapterCode?: string; // e.g. "lech202", "lhhs301", "ts-grewal", "keac1"
   workbookPdf: string;
   worksheetPdf?: string;
   teacherPdf?: string;
@@ -52,53 +53,57 @@ interface MasterWorkbookMeta {
 const MASTER_WORKBOOKS: MasterWorkbookMeta[] = [
   {
     classLevel: "Class 12",
-    subjectKeywords: ["chem", "chemistry"],
-    workbookPdf: "https://ncert.nextsem.online/class12_chemistry_ch7_workbook.pdf",
-    worksheetPdf: "https://ncert.nextsem.online/class12_chemistry_ch7_worksheet.pdf",
-    teacherPdf: "https://ncert.nextsem.online/class12_chemistry_ch7_teacher_reference.pdf",
+    subjectKeywords: ["chemistry ii", "chemistry 2"],
+    chapterCode: "lech202",
+    workbookPdf: "https://nextsem-ncert-2403.web.app/class12_chemistry_ch7_workbook.pdf",
+    worksheetPdf: "https://nextsem-ncert-2403.web.app/class12_chemistry_ch7_worksheet.pdf",
+    teacherPdf: "https://nextsem-ncert-2403.web.app/class12_chemistry_ch7_teacher_reference.pdf",
     title: "Unit 7: Alcohols, Phenols and Ethers (Master Interleaved Suite)",
-    pages: 68,
-    badge: "100% Zero-Waste · Hints on Every Q",
-    description: "Full in-situ 68-page workbook facing NCERT textbook. Zero text collision, CBSE board MCQs, blanks, reaction mechanisms, and HOTS with explicit hints."
+    pages: 12,
+    badge: "100% Zero-Waste · Model Entry & DIY",
+    description: "Full in-situ facing workbook facing NCERT lech202.pdf. Model benchmark answers, comprehensive IUPAC & mechanism tables, and 100% ruled student working spaces."
   },
   {
     classLevel: "Class 12",
-    subjectKeywords: ["itihas", "history", "vishay"],
-    workbookPdf: "https://ncert.nextsem.online/class12_history_ch1_part4_workbook.pdf",
-    worksheetPdf: "https://ncert.nextsem.online/class12_history_ch1_part4_worksheet.pdf",
-    teacherPdf: "https://ncert.nextsem.online/class12_history_ch1_part4_teacher_reference.pdf",
-    title: "विषय 10: उपनिवेशवाद और देहात (सरकारी अभिलेखों का अध्ययन)",
-    pages: 62,
-    badge: "HarfBuzz Pure Devanagari",
-    description: "Complete 31-sheet Hindi workbook rendered with Google's native HarfBuzz text shaper. Ruled student lines, Bengal zamindars, Paharias, and Deccan ryots."
+    subjectKeywords: ["itihas", "history", "vishay", "themes in indian history-iii", "12th bharatiya itihas ke kuchh vishay-iii"],
+    chapterCode: "lhhs301",
+    workbookPdf: "https://nextsem-ncert-2403.web.app/class12_history_ch1_part4_workbook.pdf",
+    worksheetPdf: "https://nextsem-ncert-2403.web.app/class12_history_ch1_part4_worksheet.pdf",
+    teacherPdf: "https://nextsem-ncert-2403.web.app/class12_history_ch1_part4_teacher_reference.pdf",
+    title: "विषय 10: देहात में विद्रोह / उपनिवेशवाद और देहात (दक्कन दंगा)",
+    pages: 26,
+    badge: "100% Pure Hindi Facing",
+    description: "Complete 26-page pure Hindi facing workbook: Page 1 Front Theme Cover, Page 2 Dynamic Progress Index, Pages 3-26 Left NCERT Hindi Book + Right 1 Question per page (150 words)."
   },
   {
     classLevel: "Class 11",
-    subjectKeywords: ["acc", "accountancy"],
-    workbookPdf: "https://ncert.nextsem.online/class11_accountancy_ch17_workbook.pdf",
-    worksheetPdf: "https://ncert.nextsem.online/class11_accountancy_ch17_worksheet.pdf",
-    teacherPdf: "https://ncert.nextsem.online/class11_accountancy_ch17_teacher_reference.pdf",
-    title: "Chapter 17: Rectification of Errors (TS Grewal Suite)",
-    pages: 34,
-    badge: "TS Grewal Official Interleaved",
-    description: "Official TS Grewal interleaved format covering Suspense Account, One-Sided Errors, and Two-Sided Errors with complete step-by-step teacher model answers."
+    subjectKeywords: ["acc", "accountancy", "grewal", "financial accounting"],
+    chapterCode: "ch17",
+    workbookPdf: "https://nextsem-ncert-2403.web.app/class11_accountancy_ch17_workbook.pdf",
+    worksheetPdf: "https://nextsem-ncert-2403.web.app/class11_accountancy_ch17_worksheet.pdf",
+    teacherPdf: "https://nextsem-ncert-2403.web.app/class11_accountancy_ch17_teacher_reference.pdf",
+    title: "Chapter 17: Rectification of Errors (TS Grewal 74-Page Master Suite)",
+    pages: 74,
+    badge: "TS Grewal Guided Journal",
+    description: "Official TS Grewal 74-page interleaved format: 36 Book pages + 36 facing worksheets with pre-filled model journal entries and DIY student practice tables."
   },
   {
     classLevel: "Class 11",
     subjectKeywords: ["itihas", "history"],
-    workbookPdf: "https://ncert.nextsem.online/class11_history_ch7_pages1_2_descriptive_interleaved.pdf",
-    worksheetPdf: "https://ncert.nextsem.online/class11_history_ch7_descriptive_worksheet_pages1_2.pdf",
-    title: "थीम 7: आधुनिकीकरण के रास्ते (Paths to Modernization)",
-    pages: 4,
-    badge: "Dense Descriptive & Hints",
-    description: "4-page dense descriptive workbook on Tokugawa Shogunate, Edo urbanization, and Commodore Matthew Perry arrival with zero empty space and explicit hints."
+    chapterCode: "khhs101",
+    workbookPdf: "https://nextsem-ncert-2403.web.app/class11_history_ch1_150words_descriptive_worksheet.pdf",
+    worksheetPdf: "https://nextsem-ncert-2403.web.app/class11_history_ch1_150words_descriptive_worksheet.pdf",
+    title: "अध्याय 1: लेखन कला और शहरी जीवन (मेसोपोटामिया)",
+    pages: 12,
+    badge: "150-Word Single Question Standard",
+    description: "High-contrast laser calibrated 12-page workbook: Page 1 Cover, Page 2 Progress Tracker, Topics 1-5 Left NCERT book + Right 1 Comprehensive Question with Hints & Starter."
   },
   {
     classLevel: "Class 09",
     subjectKeywords: ["math", "mathematics"],
-    workbookPdf: "https://ncert.nextsem.online/class9_maths_ch13_workbook.pdf",
-    worksheetPdf: "https://ncert.nextsem.online/class9_maths_ch13_worksheet.pdf",
-    teacherPdf: "https://ncert.nextsem.online/class9_maths_ch13_teacher_reference.pdf",
+    workbookPdf: "https://nextsem-ncert-2403.web.app/class9_maths_ch13_workbook.pdf",
+    worksheetPdf: "https://nextsem-ncert-2403.web.app/class9_maths_ch13_worksheet.pdf",
+    teacherPdf: "https://nextsem-ncert-2403.web.app/class9_maths_ch13_teacher_reference.pdf",
     title: "Chapter 13: Surface Areas and Volumes (3D Mensuration)",
     pages: 28,
     badge: "3D Geometric Vectors",
@@ -107,9 +112,9 @@ const MASTER_WORKBOOKS: MasterWorkbookMeta[] = [
   {
     classLevel: "Class 07",
     subjectKeywords: ["sci", "science", "curiosity"],
-    workbookPdf: "https://ncert.nextsem.online/class7_science_ch10_workbook.pdf",
-    worksheetPdf: "https://ncert.nextsem.online/class7_science_ch10_worksheet.pdf",
-    teacherPdf: "https://ncert.nextsem.online/class7_science_ch10_teacher_reference.pdf",
+    workbookPdf: "https://nextsem-ncert-2403.web.app/class7_science_ch10_workbook.pdf",
+    worksheetPdf: "https://nextsem-ncert-2403.web.app/class7_science_ch10_worksheet.pdf",
+    teacherPdf: "https://nextsem-ncert-2403.web.app/class7_science_ch10_teacher_reference.pdf",
     title: "Chapter 10: Respiration in Organisms",
     pages: 18,
     badge: "Observation Frames",
@@ -168,12 +173,21 @@ export default function WorksheetsHubView({ onOpenStudio }: { onOpenStudio: () =
   // Matched Master Workbook if available
   const matchedMasterWorkbook = useMemo(() => {
     const subLower = selectedSubject.toLowerCase();
+    const chName = (availableChapters[selectedChapterIndex]?.name || "").toLowerCase();
+
     return MASTER_WORKBOOKS.find((wb) => {
       const matchClass = wb.classLevel === selectedClass || (wb.classLevel === "Class 12" && selectedClass === "Class 12") || (wb.classLevel === "Class 11" && selectedClass === "Class 11") || (wb.classLevel === "Class 09" && selectedClass === "Class 09") || (wb.classLevel === "Class 07" && selectedClass === "Class 07");
       const matchSub = wb.subjectKeywords.some((kw) => subLower.includes(kw));
+
+      // If chapterCode specified, check if active chapter matches (or default to subject match if only 1 workbook)
+      if (wb.chapterCode) {
+        const matchCh = chName.includes(wb.chapterCode.toLowerCase()) || subLower.includes(wb.chapterCode.toLowerCase());
+        return matchClass && matchSub && (matchCh || availableChapters.length <= 1);
+      }
+
       return matchClass && matchSub;
     });
-  }, [selectedClass, selectedSubject]);
+  }, [selectedClass, selectedSubject, selectedChapterIndex, availableChapters]);
 
   return (
     <div className="flex-1 overflow-y-auto bg-gradient-to-b from-[#080d17] via-[#0d1527] to-[#080c14] text-slate-100 p-4 sm:p-6 lg:p-8">
