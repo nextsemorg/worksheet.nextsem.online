@@ -4,232 +4,224 @@ import React, { useState, useMemo } from "react";
 import Image from "next/image";
 import {
   BookOpen,
-  Sparkles,
   Download,
-  Eye,
-  FileText,
-  Search,
   ExternalLink,
-  Award,
+  Key,
   Layers,
-  GraduationCap,
-  ArrowRight,
-  Filter,
+  Sparkles,
+  Search,
   CheckCircle2,
-  Calendar,
-  Users,
-  ChevronDown,
-  FileCheck,
-  FolderOpen,
   BarChart3,
   X,
-  Check,
-  School,
-  Flame,
-  LayoutGrid,
-  Menu,
-  ChevronRight,
-  Settings,
-  UnfoldVertical,
-  FlaskConical,
-  PlusCircle,
-  SplitSquareVertical,
-  CloudCheck
+  FileCheck2,
 } from "lucide-react";
-import driveHierarchy from "@/data/driveFull12ClassesBooks.json";
-import { formatStudentFriendlyBookName } from "./NcertDirectPdfWorksheetEditor";
-import { WORKSHEET_STATUS_DATA } from "@/data/worksheetStatusReportData";
 
-// Helper for chapter names
-function formatChapterLabel(rawName: string, index: number): string {
-  if (!rawName) return `Chapter ${index + 1}`;
-  const clean = rawName.replace(/\.pdf$/i, "");
-  return `Chapter ${index + 1} (${clean})`;
-}
-
-interface MasterWorkbookMeta {
+interface MasterWorkbookItem {
+  id: string;
+  category: "commerce" | "science" | "humanities" | "bca" | "maths";
   classLevel: string;
-  subjectKeywords: string[];
-  chapterCode?: string;
+  subjectTitle: string;
+  pages: number;
   workbookPdf: string;
   worksheetPdf?: string;
-  teacherPdf?: string;
-  title: string;
-  pages: number;
-  badge: string;
-  description: string;
-  category: "commerce" | "science" | "humanities" | "bca";
-  blanksCount: number;
-  deltaLabel: string;
-  deltaValue: string;
+  teacherKeyPdf?: string;
+  gradientId: string;
+  svgIcon: React.ReactNode;
 }
 
-const MASTER_WORKBOOKS: MasterWorkbookMeta[] = [
+const MASTER_WORKBOOKS_DATA: MasterWorkbookItem[] = [
   {
-    classLevel: "Class 11 Commerce",
-    subjectKeywords: ["acc", "accountancy", "grewal", "financial accounting"],
-    chapterCode: "ch17",
-    workbookPdf: "https://nextsem-ncert-2403.web.app/class11_accountancy_ch17_workbook.pdf",
-    worksheetPdf: "https://nextsem-ncert-2403.web.app/class11_accountancy_ch17_worksheet.pdf",
-    teacherPdf: "https://nextsem-ncert-2403.web.app/class11_accountancy_ch17_teacher_reference.pdf",
-    title: "Ch 17: Rectification of Errors",
-    pages: 74,
-    badge: "TS Grewal Guided Journal",
-    description: "Official TS Grewal 74-page interleaved format: 36 Book pages + 36 facing worksheets with pre-filled model journal entries, 3-step analytical table, and DIY practice.",
+    id: "acc11",
     category: "commerce",
-    blanksCount: 42,
-    deltaLabel: "Debit/Credit Balance Delta",
-    deltaValue: "Suspense A/c • Clear (±₹0.00)"
+    classLevel: "Class 11",
+    subjectTitle: "Accountancy",
+    pages: 74,
+    workbookPdf: "https://ncert.nextsem.online/class11_accountancy_ch17_workbook.pdf",
+    worksheetPdf: "https://ncert.nextsem.online/errors_rectification_q1_worksheet.pdf",
+    teacherKeyPdf: "https://ncert.nextsem.online/class11_accountancy_ch17_workbook.pdf",
+    gradientId: "grad_acc",
+    svgIcon: (
+      <svg className="w-14 h-14 filter drop-shadow-[0_8px_16px_rgba(16,185,129,0.35)] transition-transform group-hover:scale-105" fill="none" viewBox="0 0 64 64">
+        <rect fill="url(#grad_acc)" height="64" rx="18" width="64" />
+        <path d="M22 20H42C43.1 20 44 20.9 44 22V42C44 43.1 43.1 44 42 44H22C20.9 44 20 43.1 20 42V22C20 20.9 20.9 20 22 20Z" stroke="#4edea3" strokeLinecap="round" strokeWidth="2.5" />
+        <path d="M28 32H36M32 26V38" stroke="#ffffff" strokeLinecap="round" strokeWidth="2.5" />
+        <circle cx="40" cy="24" fill="#4edea3" r="2" />
+        <defs>
+          <linearGradient id="grad_acc" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#003824" />
+            <stop offset="1" stopColor="#00180e" />
+          </linearGradient>
+        </defs>
+      </svg>
+    ),
   },
   {
-    classLevel: "Class 12 Science",
-    subjectKeywords: ["chemistry", "chem"],
-    workbookPdf: "https://nextsem-ncert-2403.web.app/class12_chemistry_ch7_workbook.pdf",
-    worksheetPdf: "https://nextsem-ncert-2403.web.app/class12_chemistry_ch7_worksheet.pdf",
-    teacherPdf: "https://nextsem-ncert-2403.web.app/class12_chemistry_ch7_teacher_reference.pdf",
-    title: "Unit 7: Alcohols, Phenols & Ethers",
-    pages: 12,
-    badge: "100% Zero-Waste · Model Entry",
-    description: "Full in-situ facing workbook facing NCERT textbook (lech202.pdf). Model benchmark answers, comprehensive IUPAC & mechanism tables, and 100% ruled student working spaces.",
+    id: "chem12",
     category: "science",
-    blanksCount: 54,
-    deltaLabel: "Electrophilic Substitution",
-    deltaValue: "R-OH Cleavage Dynamics (SN2 Path)"
+    classLevel: "Class 12",
+    subjectTitle: "Chemistry",
+    pages: 54,
+    workbookPdf: "https://ncert.nextsem.online/class12_chemistry_ch7_workbook.pdf",
+    worksheetPdf: "https://ncert.nextsem.online/class12_chemistry_ch7_workbook.pdf",
+    teacherKeyPdf: "https://ncert.nextsem.online/class12_chemistry_ch7_workbook.pdf",
+    gradientId: "grad_chem",
+    svgIcon: (
+      <svg className="w-14 h-14 filter drop-shadow-[0_8px_16px_rgba(56,189,248,0.35)] transition-transform group-hover:scale-105" fill="none" viewBox="0 0 64 64">
+        <rect fill="url(#grad_chem)" height="64" rx="18" width="64" />
+        <path d="M30 20V28L22 40C21.2 41.3 22.1 43 23.6 43H40.4C41.9 43 42.8 41.3 42 40L34 28V20" stroke="#7bd0ff" strokeLinecap="round" strokeWidth="2.5" />
+        <path d="M27 20H37" stroke="#7bd0ff" strokeLinecap="round" strokeWidth="2.5" />
+        <circle cx="32" cy="36" fill="#ffffff" r="2.5" />
+        <circle cx="37" cy="33" fill="#7bd0ff" r="1.5" />
+        <defs>
+          <linearGradient id="grad_chem" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#00354a" />
+            <stop offset="1" stopColor="#001824" />
+          </linearGradient>
+        </defs>
+      </svg>
+    ),
   },
   {
-    classLevel: "Class 12 Humanities",
-    subjectKeywords: ["itihas", "history", "vishay", "themes in indian history-iii", "12th bharatiya itihas ke kuchh vishay-iii"],
-    chapterCode: "lhhs301",
-    workbookPdf: "https://nextsem-ncert-2403.web.app/class12_history_ch1_part4_workbook.pdf",
-    worksheetPdf: "https://nextsem-ncert-2403.web.app/class12_history_ch1_part4_worksheet.pdf",
-    teacherPdf: "https://nextsem-ncert-2403.web.app/class12_history_ch1_part4_teacher_reference.pdf",
-    title: "Themes in Indian History Part II (विद्रोह और राज)",
-    pages: 26,
-    badge: "100% Pure Hindi Facing",
-    description: "Complete 26-page pure Hindi facing workbook: Page 1 Front Theme Cover, Page 2 Dynamic Progress Index, Pages 3-26 Left NCERT Hindi Book + Right 1 Question per page (150 words).",
+    id: "hist12",
     category: "humanities",
-    blanksCount: 32,
-    deltaLabel: "Chronology & Agrarian Relations",
-    deltaValue: "16th-17th Century Epoch (Ain-i Akbari)"
+    classLevel: "Class 12",
+    subjectTitle: "History",
+    pages: 26,
+    workbookPdf: "https://ncert.nextsem.online/class12_history_ch1_workbook.pdf",
+    worksheetPdf: "https://ncert.nextsem.online/class12_history_ch1_workbook.pdf",
+    teacherKeyPdf: "https://ncert.nextsem.online/class12_history_ch1_workbook.pdf",
+    gradientId: "grad_hist",
+    svgIcon: (
+      <svg className="w-14 h-14 filter drop-shadow-[0_8px_16px_rgba(245,158,11,0.35)] transition-transform group-hover:scale-105" fill="none" viewBox="0 0 64 64">
+        <rect fill="url(#grad_hist)" height="64" rx="18" width="64" />
+        <path d="M24 22C24 20.8954 24.8954 20 26 20H38C39.1046 20 40 20.8954 40 22V40C40 41.1046 39.1046 42 38 42H26C24.8954 42 24 41.1046 24 40V22Z" stroke="#fbbf24" strokeWidth="2.5" />
+        <path d="M29 27H35M29 33H35M29 37H33" stroke="#ffffff" strokeLinecap="round" strokeWidth="2" />
+        <defs>
+          <linearGradient id="grad_hist" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#4a3000" />
+            <stop offset="1" stopColor="#241700" />
+          </linearGradient>
+        </defs>
+      </svg>
+    ),
   },
   {
-    classLevel: "College BCA",
-    subjectKeywords: ["bca", "database", "sql", "normalization", "cs"],
-    workbookPdf: "https://nextsem-ncert-2403.web.app/class11_accountancy_ch17_workbook.pdf",
-    title: "Unit 3: Normalization & SQL Queries",
-    pages: 20,
-    badge: "BCNF Relational Joins",
-    description: "Boyce-Codd Normal Form, functional dependencies, decomposition losslessness, and complex relational query writing.",
+    id: "math07",
+    category: "maths",
+    classLevel: "Class 07",
+    subjectTitle: "Maths",
+    pages: 42,
+    workbookPdf: "https://ncert.nextsem.online/public/pdf/class07/maths/ch01.pdf",
+    worksheetPdf: "https://ncert.nextsem.online/public/pdf/class07/maths/ch01.pdf",
+    teacherKeyPdf: "https://ncert.nextsem.online/public/pdf/class07/maths/ch01.pdf",
+    gradientId: "grad_math",
+    svgIcon: (
+      <svg className="w-14 h-14 filter drop-shadow-[0_8px_16px_rgba(196,135,255,0.35)] transition-transform group-hover:scale-105" fill="none" viewBox="0 0 64 64">
+        <rect fill="url(#grad_math)" height="64" rx="18" width="64" />
+        <path d="M32 20L44 32L32 44L20 32L32 20Z" stroke="#ddb7ff" strokeLinejoin="round" strokeWidth="2.5" />
+        <path d="M32 26V38M26 32H38" stroke="#ffffff" strokeLinecap="round" strokeWidth="2" />
+        <defs>
+          <linearGradient id="grad_math" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#490080" />
+            <stop offset="1" stopColor="#230040" />
+          </linearGradient>
+        </defs>
+      </svg>
+    ),
+  },
+  {
+    id: "cs12",
     category: "bca",
-    blanksCount: 45,
-    deltaLabel: "Relational Schema Normal Form",
-    deltaValue: "3NF → BCNF Optimization"
-  }
+    classLevel: "Class 12",
+    subjectTitle: "Comp Sci",
+    pages: 45,
+    workbookPdf: "https://ncert.nextsem.online/class12_chemistry_ch7_workbook.pdf",
+    worksheetPdf: "https://ncert.nextsem.online/class12_chemistry_ch7_workbook.pdf",
+    teacherKeyPdf: "https://ncert.nextsem.online/class12_chemistry_ch7_workbook.pdf",
+    gradientId: "grad_cs",
+    svgIcon: (
+      <svg className="w-14 h-14 filter drop-shadow-[0_8px_16px_rgba(0,166,224,0.35)] transition-transform group-hover:scale-105" fill="none" viewBox="0 0 64 64">
+        <rect fill="url(#grad_cs)" height="64" rx="18" width="64" />
+        <rect height="15" rx="3" stroke="#7bd0ff" strokeWidth="2.5" width="22" x="21" y="22" />
+        <path d="M26 42H38M32 37V42" stroke="#ffffff" strokeLinecap="round" strokeWidth="2.5" />
+        <path d="M25 28L28 30L25 32" stroke="#7bd0ff" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
+        <defs>
+          <linearGradient id="grad_cs" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#004c69" />
+            <stop offset="1" stopColor="#002433" />
+          </linearGradient>
+        </defs>
+      </svg>
+    ),
+  },
+  {
+    id: "phys12",
+    category: "science",
+    classLevel: "Class 12",
+    subjectTitle: "Physics",
+    pages: 62,
+    workbookPdf: "https://ncert.nextsem.online/class12_chemistry_ch7_workbook.pdf",
+    worksheetPdf: "https://ncert.nextsem.online/class12_chemistry_ch7_workbook.pdf",
+    teacherKeyPdf: "https://ncert.nextsem.online/class12_chemistry_ch7_workbook.pdf",
+    gradientId: "grad_phys",
+    svgIcon: (
+      <svg className="w-14 h-14 filter drop-shadow-[0_8px_16px_rgba(123,208,255,0.35)] transition-transform group-hover:scale-105" fill="none" viewBox="0 0 64 64">
+        <rect fill="url(#grad_phys)" height="64" rx="18" width="64" />
+        <ellipse cx="32" cy="32" rx="14" ry="6" stroke="#7bd0ff" strokeWidth="2" transform="rotate(-30 32 32)" />
+        <ellipse cx="32" cy="32" rx="14" ry="6" stroke="#ddb7ff" strokeWidth="2" transform="rotate(30 32 32)" />
+        <circle cx="32" cy="32" fill="#ffffff" r="3" />
+        <defs>
+          <linearGradient id="grad_phys" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#192a56" />
+            <stop offset="1" stopColor="#0a1024" />
+          </linearGradient>
+        </defs>
+      </svg>
+    ),
+  },
 ];
 
-export default function WorksheetsHubView({ onOpenStudio }: { onOpenStudio: () => void }) {
+export default function WorksheetsHubView({ onOpenStudio }: { onOpenStudio?: () => void }) {
+  const [selectedCohort, setSelectedCohort] = useState<string>("all");
+  const [activeItem, setActiveItem] = useState<MasterWorkbookItem>(MASTER_WORKBOOKS_DATA[0]);
   const [showStatusModal, setShowStatusModal] = useState<boolean>(false);
-  const [statusReportClassFilter, setStatusReportClassFilter] = useState<string>("All");
-  const [activeCohortFilter, setActiveCohortFilter] = useState<string>("all");
-  const [showClassDropdown, setShowClassDropdown] = useState<boolean>(false);
-  const [showSubjectDropdown, setShowSubjectDropdown] = useState<boolean>(false);
 
-  // Cascading Dropdown States
-  const classList = useMemo(() => {
-    return Object.keys(driveHierarchy);
-  }, []);
-
-  const [selectedClass, setSelectedClass] = useState<string>("Class 12");
-
-  // Available subjects for selected class
-  const availableSubjects = useMemo(() => {
-    const subjectsObj = (driveHierarchy as Record<string, Record<string, any>>)[selectedClass] || {};
-    return Object.keys(subjectsObj);
-  }, [selectedClass]);
-
-  const [selectedSubject, setSelectedSubject] = useState<string>(
-    availableSubjects[4] || availableSubjects[0] || "chemistry II"
-  );
-
-  // Available chapters for selected subject
-  const availableChapters = useMemo(() => {
-    const classObj = (driveHierarchy as Record<string, Record<string, any>>)[selectedClass] || {};
-    const chaptersList = classObj[selectedSubject] || [];
-    return chaptersList;
-  }, [selectedClass, selectedSubject]);
-
-  const [selectedChapterIndex, setSelectedChapterIndex] = useState<number>(0);
-
-  const handleClassChange = (newClass: string) => {
-    setSelectedClass(newClass);
-    const classObj = (driveHierarchy as Record<string, Record<string, any>>)[newClass] || {};
-    const subjects = Object.keys(classObj);
-    if (subjects.length > 0) {
-      setSelectedSubject(subjects[0]);
-    }
-    setSelectedChapterIndex(0);
-    setShowClassDropdown(false);
-  };
-
-  const handleSubjectChange = (newSubject: string) => {
-    setSelectedSubject(newSubject);
-    setSelectedChapterIndex(0);
-    setShowSubjectDropdown(false);
-  };
-
-  const activeChapter = availableChapters[selectedChapterIndex] || availableChapters[0];
-
-  // Matched Master Workbook if available
-  const matchedMasterWorkbook = useMemo(() => {
-    const subLower = selectedSubject.toLowerCase();
-    const chName = (availableChapters[selectedChapterIndex]?.name || "").toLowerCase();
-
-    return MASTER_WORKBOOKS.find((wb) => {
-      const matchClass = wb.classLevel.includes(selectedClass);
-      const matchSub = wb.subjectKeywords.some((kw) => subLower.includes(kw));
-      if (wb.chapterCode) {
-        return matchClass && matchSub && (chName.includes(wb.chapterCode.toLowerCase()) || availableChapters.length <= 1);
-      }
-      return matchClass && matchSub;
+  const filteredItems = useMemo(() => {
+    if (selectedCohort === "all") return MASTER_WORKBOOKS_DATA;
+    return MASTER_WORKBOOKS_DATA.filter((item) => {
+      if (selectedCohort === "class12") return item.classLevel === "Class 12";
+      if (selectedCohort === "class11") return item.classLevel === "Class 11";
+      if (selectedCohort === "class07") return item.classLevel === "Class 07";
+      return item.category === selectedCohort;
     });
-  }, [selectedClass, selectedSubject, selectedChapterIndex, availableChapters]);
-
-  // Filtered Cards based on cohort
-  const filteredWorkbooks = useMemo(() => {
-    if (activeCohortFilter === "all") return MASTER_WORKBOOKS;
-    return MASTER_WORKBOOKS.filter((wb) => wb.category === activeCohortFilter);
-  }, [activeCohortFilter]);
+  }, [selectedCohort]);
 
   return (
-    <div className="flex-1 overflow-y-auto bg-[#0f131c] text-[#dfe2ef] font-sans pb-24 md:pb-8 select-none">
-      
-      {/* 1. TOP APP BAR (Exact Stitch Google Design) */}
+    <div className="flex-1 overflow-y-auto bg-[#0f131c] text-[#dfe2ef] font-sans pb-28 select-none">
+      {/* 1. TOP APP BAR */}
       <header className="sticky top-0 w-full z-40 bg-[#0f131c]/90 backdrop-blur-xl border-b border-[#1c2234] shadow-[0_1px_8px_rgba(0,0,0,0.35)]">
-        <div className="h-16 px-4 md:px-8 max-w-6xl mx-auto flex items-center justify-between gap-3">
-          {/* Logo & Brand */}
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center shrink-0">
-              <Image src="/logo-transparent.png" alt="NextSem Logo" width={20} height={20} className="object-contain" />
+        <div className="h-16 px-6 max-w-5xl mx-auto flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center shrink-0">
+              <Image src="/logo-transparent.png" alt="NextSem Logo" width={22} height={22} className="object-contain" />
             </div>
-            <div className="flex flex-col min-w-0 leading-tight">
-              <div className="flex items-center gap-1.5">
-                <span className="font-extrabold text-base text-white tracking-tight truncate">NextSem</span>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shrink-0">
+            <div className="flex flex-col leading-tight">
+              <div className="flex items-center gap-2">
+                <span className="font-extrabold text-base text-white tracking-tight">NextSem</span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-black uppercase tracking-wider flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                  ONLINE SYNC
+                  SYNCED
                 </span>
               </div>
-              <span className="text-[11px] text-slate-400 font-mono tracking-wider">Studio Hub</span>
+              <span className="text-[11px] text-slate-400 font-mono">Curriculum Hub</span>
             </div>
           </div>
 
-          {/* Right Header Icons */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2.5">
             <button
               onClick={() => setShowStatusModal(true)}
               aria-label="Search Worksheets & Status"
               className="w-10 h-10 rounded-xl bg-[#181b25] hover:bg-[#262a34] flex items-center justify-center text-slate-300 hover:text-white transition-colors cursor-pointer"
-              title="Worksheet Status Inventory"
             >
               <Search size={18} />
             </button>
@@ -240,427 +232,216 @@ export default function WorksheetsHubView({ onOpenStudio }: { onOpenStudio: () =
         </div>
       </header>
 
-      {/* 2. MAIN CONTAINER */}
-      <main className="max-w-6xl mx-auto px-4 md:px-8 pt-4 flex flex-col gap-5">
-        
-        {/* Active Curriculum Session & Stacked Selector Pills */}
-        <section className="flex flex-col gap-2.5">
+      {/* 2. MAIN SPACIOUS CONTAINER */}
+      <main className="max-w-5xl mx-auto px-6 pt-6 flex flex-col gap-6">
+
+        {/* Workspace Subheading */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-2xl bg-[#1c1f29] border border-white/5 flex items-center justify-center text-emerald-400 shadow-sm">
+              <Layers size={20} />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-[10px] font-mono tracking-widest text-[#7bd0ff] uppercase font-bold">WORKSPACE</span>
+              <span className="text-lg font-black text-white tracking-tight">Interactive Workbooks</span>
+            </div>
+          </div>
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-wider">Active</span>
+          </div>
+        </div>
+
+        {/* Cohort Selector Horizontal Carousel */}
+        <div className="flex flex-col gap-2.5">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-black uppercase tracking-wider text-[#7bd0ff] flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#7bd0ff] animate-ping"></span>
-              ACTIVE CURRICULUM SESSION
-            </span>
-            <span className="font-mono text-[11px] text-slate-400 bg-[#1c1f29] px-2 py-0.5 rounded-full border border-white/5">
-              v4.8.2 Live
-            </span>
+            <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400 font-bold">SELECT COHORT</span>
+            <span className="text-[11px] font-mono text-[#7bd0ff]">AY 2024-25</span>
           </div>
-
-          {/* Stacked Dropdown Pills (Exact Stitch Format) */}
-          <div className="flex flex-col gap-2">
-            
-            {/* Selector Pill 1: Target Standard */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => {
-                  setShowClassDropdown(!showClassDropdown);
-                  setShowSubjectDropdown(false);
-                }}
-                className="w-full bg-[#181b25] hover:bg-[#202533] active:scale-[0.99] transition-all rounded-xl p-3 flex items-center justify-between text-left shadow-sm border border-white/5 cursor-pointer"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-8 h-8 rounded-lg bg-[#7bd0ff]/15 flex items-center justify-center text-[#7bd0ff] shrink-0">
-                    <School size={18} />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Target Standard</p>
-                    <p className="font-black text-sm text-white truncate">{selectedClass} • NCERT Curriculum</p>
-                  </div>
-                </div>
-                <ChevronDown size={18} className={`text-slate-400 transition-transform ${showClassDropdown ? "rotate-180" : ""}`} />
-              </button>
-
-              {/* Dropdown Menu for Class */}
-              {showClassDropdown && (
-                <div className="absolute top-full left-0 right-0 mt-1 z-30 bg-[#1c1f29] border border-[#2d3242] rounded-xl shadow-2xl p-2 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                  {classList.map((cl) => (
-                    <button
-                      key={cl}
-                      onClick={() => handleClassChange(cl)}
-                      className={`px-3 py-2 rounded-lg text-xs font-bold text-left transition-all ${
-                        selectedClass === cl ? "bg-emerald-500 text-slate-950 font-black" : "text-slate-200 hover:bg-[#262a34]"
-                      }`}
-                    >
-                      {cl}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Selector Pill 2: Active Syllabus Unit */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => {
-                  setShowSubjectDropdown(!showSubjectDropdown);
-                  setShowClassDropdown(false);
-                }}
-                className="w-full bg-[#181b25] hover:bg-[#202533] active:scale-[0.99] transition-all rounded-xl p-3 flex items-center justify-between text-left shadow-sm border border-white/5 cursor-pointer"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center text-emerald-400 shrink-0">
-                    <BookOpen size={18} />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Active Syllabus Unit</p>
-                    <p className="font-black text-sm text-white truncate">
-                      {formatStudentFriendlyBookName(selectedSubject)} • {formatChapterLabel(activeChapter?.name, selectedChapterIndex)}
-                    </p>
-                  </div>
-                </div>
-                <ChevronDown size={18} className={`text-slate-400 transition-transform ${showSubjectDropdown ? "rotate-180" : ""}`} />
-              </button>
-
-              {/* Dropdown Menu for Subjects */}
-              {showSubjectDropdown && (
-                <div className="absolute top-full left-0 right-0 mt-1 z-30 bg-[#1c1f29] border border-[#2d3242] rounded-xl shadow-2xl p-2 max-h-60 overflow-y-auto space-y-1">
-                  {availableSubjects.map((sub) => (
-                    <button
-                      key={sub}
-                      onClick={() => handleSubjectChange(sub)}
-                      className={`w-full px-3 py-2 rounded-lg text-xs font-bold text-left transition-all flex items-center justify-between ${
-                        selectedSubject === sub ? "bg-emerald-500 text-slate-950 font-black" : "text-slate-200 hover:bg-[#262a34]"
-                      }`}
-                    >
-                      <span className="truncate">{formatStudentFriendlyBookName(sub)}</span>
-                      {selectedSubject === sub && <Check size={14} />}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Quick Sync Chip Toggle */}
-            <div className="flex items-center justify-between bg-[#0a0e17] px-3.5 py-2.5 rounded-xl border border-white/5 shadow-inner">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span className="font-bold text-xs text-white">Curiosity NCERT Live Sync</span>
-              </div>
-              <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-black uppercase font-mono">
-                ACTIVE
-              </span>
-            </div>
-
-          </div>
-        </section>
-
-        {/* 3. HERO BANNER: NEXTSEM TRIAD STUDIO (Exact Stitch Mobile Card) */}
-        <section className="relative overflow-hidden rounded-2xl bg-[#1c1f29] p-5 shadow-2xl border border-white/5">
-          <div className="absolute -right-10 -bottom-10 w-36 h-36 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none" />
-          <div className="absolute -left-10 -top-10 w-32 h-32 rounded-full bg-[#7bd0ff]/10 blur-2xl pointer-events-none" />
-
-          <div className="relative z-10 flex flex-col gap-3.5">
-            <div className="flex items-center justify-between">
-              <span className="bg-emerald-500/15 text-emerald-400 font-black text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                PEDAGOGICAL ENGINE
-              </span>
-              <FlaskConical size={18} className="text-[#7bd0ff]" />
-            </div>
-
-            <div>
-              <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">NextSem Triad Studio</h2>
-              <p className="text-xs text-slate-300 leading-relaxed mt-1">
-                Precision 3-in-1 instructional system orchestrating Master Workbooks, quick-fire blanks, and verified solutions synchronously.
-              </p>
-            </div>
-
-            {/* Triad Visual Micro-Grid */}
-            <div className="grid grid-cols-3 gap-2 text-center pt-1">
-              <div className="bg-[#262a34]/80 rounded-xl p-2 flex flex-col items-center justify-center border border-white/5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 mb-1"></span>
-                <span className="text-[11px] font-black text-emerald-400">Master</span>
-                <span className="text-[9px] text-slate-400 font-mono">Interleaved</span>
-              </div>
-              <div className="bg-[#262a34]/80 rounded-xl p-2 flex flex-col items-center justify-center border border-white/5">
-                <span className="w-2 h-2 rounded-full bg-[#c487ff] mb-1"></span>
-                <span className="text-[11px] font-black text-[#c487ff]">Student</span>
-                <span className="text-[9px] text-slate-400 font-mono">150w Practice</span>
-              </div>
-              <div className="bg-[#262a34]/80 rounded-xl p-2 flex flex-col items-center justify-center border border-white/5">
-                <span className="w-2 h-2 rounded-full bg-[#7bd0ff] mb-1"></span>
-                <span className="text-[11px] font-black text-[#7bd0ff]">Teacher</span>
-                <span className="text-[9px] text-slate-400 font-mono">Direct Keys</span>
-              </div>
-            </div>
-
-            {/* Quick Action CTAs */}
-            <div className="grid grid-cols-2 gap-2.5 pt-1">
-              <button
-                type="button"
-                onClick={onOpenStudio}
-                className="h-11 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20 transition-all cursor-pointer"
-              >
-                <PlusCircle size={16} />
-                <span>+ New Sheet</span>
-              </button>
-              <button
-                type="button"
-                onClick={onOpenStudio}
-                className="h-11 rounded-xl bg-[#7bd0ff]/15 hover:bg-[#7bd0ff]/25 active:scale-[0.98] text-[#7bd0ff] font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer border border-[#7bd0ff]/30"
-              >
-                <SplitSquareVertical size={16} />
-                <span>Split Editor</span>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        {/* 4. DRIVE INTEGRATION DIRECT ALERT BOX */}
-        <section className="rounded-xl bg-[#262a34] p-3.5 flex gap-3 items-start border border-white/5 shadow-sm">
-          <div className="w-8 h-8 rounded-lg bg-[#7bd0ff]/20 text-[#7bd0ff] flex items-center justify-center shrink-0 mt-0.5">
-            <CloudCheck size={18} />
-          </div>
-          <div className="flex flex-col min-w-0">
-            <div className="flex items-center gap-1.5">
-              <span className="text-xs font-black text-[#7bd0ff]">Direct NCERT Drive Injection</span>
-              <span className="text-emerald-400 font-bold text-xs">✓</span>
-            </div>
-            <p className="text-[11px] text-slate-300 mt-0.5 leading-relaxed">
-              Real Google Drive PDF ke upar direct editable blanks synced. Changes propagate immediately to all printed formats.
-            </p>
-          </div>
-        </section>
-
-        {/* 5. CLASS COHORTS FILTER STRIP */}
-        <section className="flex flex-col gap-2">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-black uppercase tracking-wider text-slate-400">Class Cohorts</span>
-            <span className="text-[11px] font-mono text-[#7bd0ff] font-bold">{filteredWorkbooks.length} Modules</span>
-          </div>
-
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 scroll-smooth" style={{ scrollbarWidth: "none" }}>
-            <button
-              onClick={() => setActiveCohortFilter("all")}
-              className={`whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
-                activeCohortFilter === "all" ? "bg-emerald-500 text-slate-950 shadow-md font-black" : "bg-[#181b25] text-slate-300 hover:text-white"
-              }`}
-            >
-              🔥 Trending
-            </button>
-            <button
-              onClick={() => setActiveCohortFilter("commerce")}
-              className={`whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
-                activeCohortFilter === "commerce" ? "bg-emerald-500 text-slate-950 shadow-md font-black" : "bg-[#181b25] text-slate-300 hover:text-white"
-              }`}
-            >
-              Commerce 11/12
-            </button>
-            <button
-              onClick={() => setActiveCohortFilter("science")}
-              className={`whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
-                activeCohortFilter === "science" ? "bg-emerald-500 text-slate-950 shadow-md font-black" : "bg-[#181b25] text-slate-300 hover:text-white"
-              }`}
-            >
-              Science 12
-            </button>
-            <button
-              onClick={() => setActiveCohortFilter("humanities")}
-              className={`whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
-                activeCohortFilter === "humanities" ? "bg-emerald-500 text-slate-950 shadow-md font-black" : "bg-[#181b25] text-slate-300 hover:text-white"
-              }`}
-            >
-              Humanities
-            </button>
-            <button
-              onClick={() => setActiveCohortFilter("bca")}
-              className={`whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
-                activeCohortFilter === "bca" ? "bg-emerald-500 text-slate-950 shadow-md font-black" : "bg-[#181b25] text-slate-300 hover:text-white"
-              }`}
-            >
-              BCA / College
-            </button>
-          </div>
-        </section>
-
-        {/* 6. SUBJECT CARDS LIST (Exact Stitch Touch Cards) */}
-        <section className="flex flex-col gap-3.5">
-          {filteredWorkbooks.map((wb, index) => (
-            <article
-              key={index}
-              className="rounded-xl bg-[#181b25] p-4 flex flex-col gap-3.5 shadow-md border border-white/5 active:bg-[#202533] transition-colors"
-            >
-              {/* Card Header */}
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex flex-col min-w-0">
-                  <span className="text-[11px] font-bold text-[#7bd0ff] truncate">{wb.classLevel}</span>
-                  <h3 className="text-base font-black text-white mt-0.5 truncate">{wb.title}</h3>
-                </div>
-                <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-[#31353f] shrink-0 font-mono text-[11px]">
-                  <BookOpen size={12} className="text-emerald-400" />
-                  <span className="text-white font-bold">{wb.pages} Pgs</span>
-                  <span className="text-slate-500">•</span>
-                  <span className="text-[#7bd0ff] font-bold">{wb.blanksCount} Blanks</span>
-                </div>
-              </div>
-
-              {/* Micro Visual Vector Diagram (Exact Stitch Svg Pattern) */}
-              <div className="h-16 w-full rounded-lg bg-[#0a0e17] px-3 py-2 flex items-center justify-between overflow-hidden relative border border-white/5">
-                <div className="flex flex-col gap-0.5 min-w-0 z-10">
-                  <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">{wb.deltaLabel}</span>
-                  <span className="text-xs font-bold text-emerald-400">{wb.deltaValue}</span>
-                </div>
-                <svg className="h-9 w-28 text-emerald-400 opacity-80 shrink-0" fill="none" viewBox="0 0 112 36">
-                  <path d="M2 30 L22 18 L42 24 L62 8 L82 14 L110 4" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"></path>
-                  <circle cx="110" cy="4" fill="#4edea3" r="3"></circle>
-                </svg>
-              </div>
-
-              {/* Action Triad Flex Pills */}
-              <div className="grid grid-cols-3 gap-2">
-                <a
-                  href={wb.workbookPdf}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="h-9 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-95 text-emerald-400 font-bold text-xs flex items-center justify-center gap-1.5 transition-all border border-emerald-500/30"
+          <div className="flex items-center gap-3 overflow-x-auto pb-1" style={{ scrollbarWidth: "none" }}>
+            {[
+              { id: "all", label: "All Subjects", badge: "ALL" },
+              { id: "class12", label: "Class 12", badge: "12" },
+              { id: "class11", label: "Class 11", badge: "11" },
+              { id: "class07", label: "Class 07", badge: "07" },
+              { id: "bca", label: "College", badge: "UG" },
+            ].map((cohort) => {
+              const active = selectedCohort === cohort.id;
+              return (
+                <button
+                  key={cohort.id}
+                  onClick={() => setSelectedCohort(cohort.id)}
+                  className={`flex-shrink-0 flex items-center gap-3 px-5 py-3 rounded-2xl transition-all cursor-pointer ${
+                    active
+                      ? "bg-[#262a34] text-white shadow-[0_0_16px_rgba(78,222,163,0.18)] border border-emerald-500/30"
+                      : "bg-[#181b25] text-slate-400 hover:text-white hover:bg-[#202533] border border-white/5"
+                  }`}
                 >
-                  <Eye size={13} />
-                  <span>Master</span>
-                </a>
-
-                {wb.worksheetPdf ? (
-                  <a
-                    href={wb.worksheetPdf}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="h-9 rounded-lg bg-[#c487ff]/15 hover:bg-[#c487ff]/25 active:scale-95 text-[#c487ff] font-bold text-xs flex items-center justify-center gap-1.5 transition-all border border-[#c487ff]/30"
+                  <span
+                    className={`w-7 h-7 rounded-xl flex items-center justify-center text-xs font-black font-mono shadow-sm ${
+                      active ? "bg-emerald-500 text-slate-950" : "bg-[#31353f] text-slate-300"
+                    }`}
                   >
-                    <FileText size={13} />
-                    <span>Student</span>
-                  </a>
-                ) : (
-                  <button
-                    onClick={onOpenStudio}
-                    className="h-9 rounded-lg bg-[#c487ff]/15 hover:bg-[#c487ff]/25 active:scale-95 text-[#c487ff] font-bold text-xs flex items-center justify-center gap-1.5 transition-all border border-[#c487ff]/30"
-                  >
-                    <FileText size={13} />
-                    <span>Practice</span>
-                  </button>
-                )}
-
-                {wb.teacherPdf ? (
-                  <a
-                    href={wb.teacherPdf}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="h-9 rounded-lg bg-[#7bd0ff]/15 hover:bg-[#7bd0ff]/25 active:scale-95 text-[#7bd0ff] font-bold text-xs flex items-center justify-center gap-1.5 transition-all border border-[#7bd0ff]/30"
-                  >
-                    <Award size={13} />
-                    <span>Key</span>
-                  </a>
-                ) : (
-                  <button
-                    onClick={() => setShowStatusModal(true)}
-                    className="h-9 rounded-lg bg-[#7bd0ff]/15 hover:bg-[#7bd0ff]/25 active:scale-95 text-[#7bd0ff] font-bold text-xs flex items-center justify-center gap-1.5 transition-all border border-[#7bd0ff]/30"
-                  >
-                    <Award size={13} />
-                    <span>Specs</span>
-                  </button>
-                )}
-              </div>
-            </article>
-          ))}
-        </section>
-
-        {/* 7. QUICK FLOATING STUDIO ASSISTANT MICRO-FOOTER ALERT */}
-        <section className="rounded-xl bg-[#0a0e17] p-3 flex items-center justify-between border border-white/5 shadow-inner">
-          <div className="flex items-center gap-2 min-w-0">
-            <div className="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0"></div>
-            <p className="text-[11px] font-mono text-slate-400 truncate">
-              PDF Canvas ready: <span className="text-white font-bold">A4 Borderless 300 DPI Laser Quality</span>
-            </p>
+                    {cohort.badge}
+                  </span>
+                  <span className={`text-sm font-bold ${active ? "text-emerald-400" : ""}`}>
+                    {cohort.label}
+                  </span>
+                </button>
+              );
+            })}
           </div>
-          <button
-            onClick={() => setShowStatusModal(true)}
-            className="text-xs font-bold text-[#7bd0ff] hover:underline cursor-pointer shrink-0"
-          >
-            Specs →
-          </button>
-        </section>
+        </div>
+
+        {/* Active Selection Hero Quick Actions */}
+        <div className="relative overflow-hidden rounded-3xl bg-[#181b25] p-6 border border-white/5 shadow-xl">
+          <div className="absolute -right-8 -top-8 w-40 h-40 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
+          <div className="absolute -left-8 -bottom-8 w-40 h-40 bg-[#7bd0ff]/10 rounded-full blur-2xl pointer-events-none" />
+
+          <div className="flex items-center justify-between mb-4 relative z-10">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold text-white uppercase tracking-wider">{activeItem.classLevel}</span>
+              <span className="text-slate-500">•</span>
+              <span className="text-xs font-black text-emerald-400">{activeItem.subjectTitle}</span>
+              <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] font-mono font-bold">
+                {activeItem.pages} PGS
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5 text-emerald-400">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span className="text-[10px] font-mono font-bold tracking-wide">READY</span>
+            </div>
+          </div>
+
+          {/* 3 Big Chunky Action Buttons */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 relative z-10">
+            {/* 1: Master Workbook */}
+            <a
+              href={activeItem.workbookPdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col items-center justify-center gap-2.5 p-5 rounded-2xl bg-[#1c1f29] hover:bg-[#262a34] active:scale-[0.98] transition-all border border-emerald-500/20 group text-center cursor-pointer"
+            >
+              <div className="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shadow-[0_0_16px_rgba(78,222,163,0.25)] group-hover:scale-105 transition-transform">
+                <BookOpen size={28} />
+              </div>
+              <span className="text-sm font-black text-white">Workbook</span>
+              <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-wider">Interleaved A4</span>
+            </a>
+
+            {/* 2: Student Worksheet */}
+            <a
+              href={activeItem.worksheetPdf || activeItem.workbookPdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col items-center justify-center gap-2.5 p-5 rounded-2xl bg-[#1c1f29] hover:bg-[#262a34] active:scale-[0.98] transition-all border border-[#7bd0ff]/20 group text-center cursor-pointer"
+            >
+              <div className="w-14 h-14 rounded-2xl bg-[#7bd0ff]/15 text-[#7bd0ff] flex items-center justify-center shadow-[0_0_16px_rgba(123,208,255,0.25)] group-hover:scale-105 transition-transform">
+                <FileCheck2 size={28} />
+              </div>
+              <span className="text-sm font-black text-white">Worksheet</span>
+              <span className="text-[10px] font-mono text-[#7bd0ff] uppercase tracking-wider">150w Student</span>
+            </a>
+
+            {/* 3: Solutions / Teacher Keys */}
+            <a
+              href={activeItem.teacherKeyPdf || activeItem.workbookPdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col items-center justify-center gap-2.5 p-5 rounded-2xl bg-[#1c1f29] hover:bg-[#262a34] active:scale-[0.98] transition-all border border-[#c487ff]/20 group text-center cursor-pointer"
+            >
+              <div className="w-14 h-14 rounded-2xl bg-[#c487ff]/15 text-[#c487ff] flex items-center justify-center shadow-[0_0_16px_rgba(196,135,255,0.25)] group-hover:scale-105 transition-transform">
+                <Key size={28} />
+              </div>
+              <span className="text-sm font-black text-white">Solutions</span>
+              <span className="text-[10px] font-mono text-[#c487ff] uppercase tracking-wider">Teacher Key</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Modules Header */}
+        <div className="flex items-center justify-between pt-1">
+          <div className="flex items-center gap-2.5">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400 font-bold">CORE MODULES</span>
+            <span className="px-2.5 py-0.5 rounded-full bg-[#262a34] text-[#7bd0ff] font-mono text-[11px] font-bold">
+              {filteredItems.length}
+            </span>
+          </div>
+        </div>
+
+        {/* 2-Column Subject Grid with 20px gap and huge icons */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pb-6">
+          {filteredItems.map((item) => {
+            const isSelected = activeItem.id === item.id;
+            return (
+              <div
+                key={item.id}
+                onClick={() => setActiveItem(item)}
+                className={`flex flex-col p-6 rounded-3xl transition-all active:scale-[0.98] shadow-md group cursor-pointer border ${
+                  isSelected
+                    ? "bg-[#1c1f29] border-emerald-500/40 shadow-[0_0_20px_rgba(78,222,163,0.15)]"
+                    : "bg-[#181b25] border-white/5 hover:bg-[#1c1f29] hover:border-white/10"
+                }`}
+              >
+                {/* 64px Glowing Squircle Icon */}
+                <div className="mb-4">
+                  {item.svgIcon}
+                </div>
+
+                <div className="flex items-baseline justify-between">
+                  <span className="text-lg font-black text-white truncate tracking-tight">{item.subjectTitle}</span>
+                  <span className="text-xs font-mono text-slate-400">{item.classLevel}</span>
+                </div>
+
+                <div className="flex items-center justify-between mt-4 pt-3 border-t border-white/5">
+                  <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 font-mono text-xs font-black tracking-wider">
+                    {item.pages} PGS
+                  </span>
+                  <span className="text-xs font-mono font-bold text-[#7bd0ff] group-hover:text-emerald-400 transition-colors flex items-center gap-1">
+                    Select
+                    <span className="text-sm">→</span>
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
 
       </main>
 
-      {/* STATUS REPORT MODAL */}
+      {/* STATUS INVENTORY MODAL */}
       {showStatusModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-          <div className="w-full max-w-4xl max-h-[85vh] bg-[#0c1424] border border-[#1e3458] rounded-2xl flex flex-col overflow-hidden shadow-2xl">
-            <div className="p-4 sm:p-5 border-b border-[#182844] flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <BarChart3 size={18} className="text-emerald-400" />
-                <h3 className="text-base font-extrabold text-white">
-                  NextSem Worksheet Inventory Status Report
-                </h3>
+          <div className="w-full max-w-2xl bg-[#181b25] border border-white/10 rounded-3xl flex flex-col overflow-hidden shadow-2xl p-6">
+            <div className="flex items-center justify-between pb-4 border-b border-white/10">
+              <div className="flex items-center gap-2.5">
+                <BarChart3 size={20} className="text-emerald-400" />
+                <h3 className="text-base font-black text-white">NextSem Curriculum Status</h3>
               </div>
               <button
                 onClick={() => setShowStatusModal(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+                className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
-              <div className="flex items-center gap-2 overflow-x-auto pb-1">
-                {["All", "Class 12", "Class 11", "Class 09", "Class 07"].map((c) => (
-                  <button
-                    key={c}
-                    onClick={() => setStatusReportClassFilter(c)}
-                    className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
-                      statusReportClassFilter === c
-                        ? "bg-emerald-500 text-slate-950 font-black"
-                        : "bg-[#13233e] text-slate-300 hover:text-white"
-                    }`}
-                  >
-                    {c}
-                  </button>
-                ))}
-              </div>
-
-              <div className="space-y-4">
-                {WORKSHEET_STATUS_DATA.filter(
-                  (item) => statusReportClassFilter === "All" || item.classLevel === statusReportClassFilter
-                ).map((classItem, idx) => (
-                  <div key={idx} className="bg-[#09111e] rounded-xl p-3 border border-[#182844] space-y-2">
-                    <div className="flex items-center justify-between pb-2 border-b border-[#182844]">
-                      <span className="font-extrabold text-emerald-400 text-sm">
-                        {classItem.classLevel}
-                      </span>
-                      <span className="text-[11px] font-mono text-slate-400">
-                        Total {classItem.totalWorksheets} Sets
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {classItem.subjects.map((sub, sIdx) => (
-                        <div key={sIdx} className="p-2 rounded-lg bg-[#0e1726] border border-[#1b2b48] flex items-center justify-between text-xs">
-                          <div>
-                            <span className="font-bold text-white block">{sub.subject}</span>
-                            <span className="text-[10px] text-slate-400">{sub.featuredTopic}</span>
-                          </div>
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold border shrink-0 ${sub.statusColor}`}>
-                            {sub.status}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
+            <div className="py-4 space-y-3 max-h-[60vh] overflow-y-auto">
+              {MASTER_WORKBOOKS_DATA.map((item) => (
+                <div key={item.id} className="p-3.5 rounded-2xl bg-[#0f131c] border border-white/5 flex items-center justify-between">
+                  <div>
+                    <span className="font-bold text-white text-sm block">{item.subjectTitle} ({item.classLevel})</span>
+                    <span className="text-xs text-slate-400 font-mono">{item.pages} Pages • Interleaved A4</span>
                   </div>
-                ))}
-              </div>
+                  <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[10px] font-mono font-black">
+                    COMPLETED
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       )}
-
     </div>
   );
 }
