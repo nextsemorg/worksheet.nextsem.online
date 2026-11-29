@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Practical Problem 1 - Complete Solution with Detailed Explanations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: 595.28pt 841.89pt; /* Strict A4 Portrait */
+      margin: 10pt 14pt;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #ffffff;
+      color: #000000;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      width: 567.28pt;
+      height: 821.89pt;
+      margin: 0 auto;
+    }
+
+    .worksheet-page {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Master WS Header */
+    .master-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1.5pt solid #000000;
+      border-radius: 4pt;
+      padding: 3.5pt 7pt;
+      background: #ffffff;
+      margin-bottom: 3.5pt;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 7pt;
+    }
+    .header-logo-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .header-logo-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #07141f;
+      width: 22pt;
+      height: 22pt;
+      border-radius: 4pt;
+      box-shadow: 0 1pt 2pt rgba(0,0,0,0.3);
+    }
+    .logo-w {
+      color: #00d084;
+      font-size: 11pt;
+      font-weight: 900;
+      margin-right: -1pt;
+    }
+    .logo-s {
+      color: #ffffff;
+      font-size: 11pt;
+      font-weight: 900;
+    }
+    .logo-ws-text {
+      font-size: 5.5pt;
+      font-weight: 900;
+      letter-spacing: 0.6pt;
+      color: #000000;
+      margin-top: 1pt;
+    }
+
+    .header-titles {
+      display: flex;
+      flex-direction: column;
+    }
+    .header-main-title {
+      font-size: 9.2pt;
+      font-weight: 900;
+      color: #000000;
+      letter-spacing: 0.1pt;
+    }
+    .header-sub-title {
+      font-size: 7.2pt;
+      font-weight: 700;
+      color: #000000;
+      margin-top: 1pt;
+    }
+
+    .header-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1.5pt;
+    }
+    .header-pill {
+      background: #000000;
+      color: #ffffff;
+      font-size: 6.8pt;
+      font-weight: 800;
+      padding: 1.5pt 6pt;
+      border-radius: 10pt;
+    }
+    .header-meta {
+      font-size: 6.5pt;
+      font-weight: 800;
+      color: #000000;
+    }
+
+    /* Student Metadata Strip */
+    .student-meta-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.2pt;
+      font-weight: 800;
+      color: #000000;
+      border-bottom: 1.5pt solid #000000;
+      padding-bottom: 2pt;
+      margin-bottom: 3.5pt;
+    }
+    .meta-field {
+      display: inline-block;
+      border-bottom: 1pt solid #000000;
+      width: 95pt;
+      margin-left: 3pt;
+    }
+
+    /* Content Area */
+    .content-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5pt;
+    }
+
+    /* Question Container */
+    .q-container {
+      border: 1.5pt solid #000000;
+      border-radius: 4pt;
+      padding: 4pt 6pt;
+      background: #ffffff;
+    }
+    .q-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2pt;
+      padding-bottom: 1.5pt;
+      border-bottom: 1pt solid #000000;
+    }
+    .q-title {
+      font-size: 8.2pt;
+      font-weight: 900;
+      color: #000000;
+    }
+    .q-score {
+      font-size: 6.8pt;
+      font-weight: 900;
+      background: #000000;
+      color: #ffffff;
+      padding: 1pt 4.5pt;
+      border-radius: 2pt;
+    }
+    .tx-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5pt 8pt;
+      background: #f8fafc;
+      border: 1pt solid #cbd5e1;
+      border-radius: 3pt;
+      padding: 3pt 5pt;
+      font-size: 6.8pt;
+      font-weight: 700;
+      color: #000000;
+    }
+    .tx-row {
+      display: flex;
+      gap: 3pt;
+      line-height: 1.2;
+    }
+    .tx-no {
+      font-weight: 900;
+      min-width: 14pt;
+    }
+
+    /* Journal Box */
+    .journal-box {
+      border: 1.5pt solid #000000;
+      border-radius: 4pt;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .box-title-bar {
+      background: #000000;
+      color: #ffffff;
+      font-size: 7.2pt;
+      font-weight: 900;
+      text-align: center;
+      padding: 2pt;
+      letter-spacing: 0.3pt;
+    }
+    .journal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 6.8pt;
+      color: #000000;
+    }
+    .journal-table th {
+      background: #f1f5f9;
+      border: 1pt solid #000000;
+      padding: 2pt 3pt;
+      font-weight: 900;
+      text-align: center;
+    }
+    .journal-table td {
+      border: 1pt solid #000000;
+      padding: 1.5pt 3pt;
+      vertical-align: middle;
+    }
+    .entry-dr {
+      font-weight: 800;
+    }
+    .entry-cr {
+      font-weight: 800;
+      padding-left: 10pt;
+    }
+    .entry-narration {
+      font-size: 6.1pt;
+      font-style: italic;
+      font-weight: 600;
+      color: #1e293b;
+      padding-left: 5pt;
+    }
+    .badge-solved {
+      display: inline-block;
+      background: #10b981;
+      color: #ffffff;
+      font-size: 5.5pt;
+      font-weight: 900;
+      padding: 0.5pt 2.5pt;
+      border-radius: 2pt;
+      margin-right: 2pt;
+    }
+    .row-solved {
+      background: #f8fafc;
+    }
+
+    /* Detailed Explanations Box */
+    .explanation-box {
+      border: 1.5pt solid #000000;
+      border-radius: 4pt;
+      overflow: hidden;
+      background: #ffffff;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .exp-title-bar {
+      background: #0f172a;
+      color: #38bdf8;
+      font-size: 7.2pt;
+      font-weight: 900;
+      text-align: center;
+      padding: 2pt;
+      letter-spacing: 0.4pt;
+    }
+    .exp-content {
+      padding: 4pt 6pt;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5pt;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .exp-item {
+      border-left: 2.5pt solid #2563eb;
+      background: #f0f7ff;
+      border-top: 0.75pt solid #bfdbfe;
+      border-right: 0.75pt solid #bfdbfe;
+      border-bottom: 0.75pt solid #bfdbfe;
+      border-radius: 2.5pt;
+      padding: 2.5pt 5pt;
+      font-size: 6.7pt;
+      color: #000000;
+      line-height: 1.25;
+    }
+    .exp-header {
+      font-weight: 900;
+      color: #1e3a8a;
+      margin-bottom: 1pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .exp-rule-tag {
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 0.5pt 3pt;
+      border-radius: 2pt;
+      font-size: 5.8pt;
+      font-weight: 800;
+    }
+    .exp-body {
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .exp-body strong {
+      color: #000000;
+      font-weight: 800;
+    }
+
+    /* Page Footer */
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1.5pt solid #000000;
+      padding-top: 2pt;
+      font-size: 6.5pt;
+      font-weight: 800;
+      color: #000000;
+      margin-top: 2.5pt;
+    }
+  </style>
+</head>
+<body>
+  <div class="worksheet-page">
+    
+    <!-- Master Header -->
+    <header class="master-header">
+      <div class="header-left">
+        <div class="header-logo-container">
+          <div class="header-logo-badge">
+            <span class="logo-w">W</span>
+            <span class="logo-s">S</span>
+          </div>
+          <span class="logo-ws-text">WORKSHEET</span>
+        </div>
+
+        <div class="header-titles">
+          <div class="header-main-title">NEXTSEM STUDYGUIDE | T.S. GREWAL ACCOUNTANCY (CLASS 11)</div>
+          <div class="header-sub-title">Chapter 17: Rectification of Errors • Practical Problem 1 (Solutions & Concept Explanations)</div>
+        </div>
+      </div>
+
+      <div class="header-badges">
+        <span class="header-pill">COMPLETE SOLUTION & EXPLANATION KEY</span>
+        <span class="header-meta">One-Sided Errors via Suspense A/c | Marks: 10/10</span>
+      </div>
+    </header>
+
+    <!-- Student Metadata -->
+    <div class="student-meta-strip">
+      <span>विद्यार्थी का नाम (Student Name): <span class="meta-field"></span></span>
+      <span>अनुक्रमांक (Roll No): <span class="meta-field" style="width: 55pt;"></span></span>
+      <span>दिनांक (Date): <span class="meta-field" style="width: 55pt;"></span></span>
+      <span>Topic: <strong>Rajiv's Books (Detailed Reasons & Rules)</strong></span>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content-area">
+      
+      <!-- Question Container -->
+      <div class="q-container">
+        <div class="q-head-row">
+          <span class="q-title">Practical Problem 1: Rectification of Errors After Preparation of Trial Balance</span>
+          <span class="q-score">10 Marks | Time: 15 Mins</span>
+        </div>
+        <div class="tx-list">
+          <div class="tx-row"><span class="tx-no">(i)</span> <span>Sales Book of March undercast by ₹ 30,000.</span></div>
+          <div class="tx-row"><span class="tx-no">(iv)</span> <span>Sale to Vijay ₹ 500 posted to wrong side of his account.</span></div>
+          <div class="tx-row"><span class="tx-no">(ii)</span> <span>Purchases Book overcast by ₹ 20,000.</span></div>
+          <div class="tx-row"><span class="tx-no">(v)</span> <span>Sale to Rajesh ₹ 3,300 omitted to be posted to his account.</span></div>
+          <div class="tx-row" style="grid-column: span 2;"><span class="tx-no">(iii)</span> <span>₹ 5,000 depreciation on machinery not debited to Depreciation Account.</span></div>
+        </div>
+      </div>
+
+      <!-- Rectifying Journal Entries Table -->
+      <div class="journal-box">
+        <div class="box-title-bar">RECTIFYING JOURNAL ENTRIES (संशोधन रोज़नामचा प्रविष्टियाँ)</div>
+        <table class="journal-table">
+          <thead>
+            <tr>
+              <th style="width: 24pt;">No.</th>
+              <th>Particulars (Account Titles & Detailed Narration)</th>
+              <th style="width: 20pt;">L.F.</th>
+              <th style="width: 50pt;">Debit (₹)</th>
+              <th style="width: 50pt;">Credit (₹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Entry (i) -->
+            <tr class="row-solved">
+              <td style="text-align: center; font-weight: 800;">(i)<br><span class="badge-solved">ANS</span></td>
+              <td>
+                <div class="entry-dr">Suspense A/c &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ...Dr.</div>
+                <div class="entry-cr">To Sales A/c</div>
+                <div class="entry-narration">(Correction of undercasting of Sales Book for the month of March)</div>
+              </td>
+              <td style="text-align: center; font-weight: 700;">—</td>
+              <td style="text-align: right; font-weight: 800; vertical-align: top; padding-top: 1.5pt;">30,000</td>
+              <td style="text-align: right; font-weight: 800; vertical-align: middle; padding-bottom: 1.5pt;">30,000</td>
+            </tr>
+
+            <!-- Entry (ii) -->
+            <tr class="row-solved">
+              <td style="text-align: center; font-weight: 800;">(ii)<br><span class="badge-solved">ANS</span></td>
+              <td>
+                <div class="entry-dr">Suspense A/c &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ...Dr.</div>
+                <div class="entry-cr">To Purchases A/c</div>
+                <div class="entry-narration">(Correction of overcasting of Purchases Book)</div>
+              </td>
+              <td style="text-align: center; font-weight: 700;">—</td>
+              <td style="text-align: right; font-weight: 800; vertical-align: top; padding-top: 1.5pt;">20,000</td>
+              <td style="text-align: right; font-weight: 800; vertical-align: middle; padding-bottom: 1.5pt;">20,000</td>
+            </tr>
+
+            <!-- Entry (iii) -->
+            <tr class="row-solved">
+              <td style="text-align: center; font-weight: 800;">(iii)<br><span class="badge-solved">ANS</span></td>
+              <td>
+                <div class="entry-dr">Depreciation A/c &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ...Dr.</div>
+                <div class="entry-cr">To Suspense A/c</div>
+                <div class="entry-narration">(₹ 5,000 depreciation omitted to be debited to Depreciation A/c, now rectified)</div>
+              </td>
+              <td style="text-align: center; font-weight: 700;">—</td>
+              <td style="text-align: right; font-weight: 800; vertical-align: top; padding-top: 1.5pt;">5,000</td>
+              <td style="text-align: right; font-weight: 800; vertical-align: middle; padding-bottom: 1.5pt;">5,000</td>
+            </tr>
+
+            <!-- Entry (iv) -->
+            <tr class="row-solved">
+              <td style="text-align: center; font-weight: 800;">(iv)<br><span class="badge-solved">ANS</span></td>
+              <td>
+                <div class="entry-dr">Vijay &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ...Dr.</div>
+                <div class="entry-cr">To Suspense A/c</div>
+                <div class="entry-narration">(Credit sale ₹ 500 wrongly credited to Vijay, now rectified by debiting double ₹ 1,000)</div>
+              </td>
+              <td style="text-align: center; font-weight: 700;">—</td>
+              <td style="text-align: right; font-weight: 800; vertical-align: top; padding-top: 1.5pt;">1,000</td>
+              <td style="text-align: right; font-weight: 800; vertical-align: middle; padding-bottom: 1.5pt;">1,000</td>
+            </tr>
+
+            <!-- Entry (v) -->
+            <tr class="row-solved">
+              <td style="text-align: center; font-weight: 800;">(v)<br><span class="badge-solved">ANS</span></td>
+              <td>
+                <div class="entry-dr">Rajesh &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ...Dr.</div>
+                <div class="entry-cr">To Suspense A/c</div>
+                <div class="entry-narration">(Credit sale to Rajesh ₹ 3,300 omitted to be posted to his account, now rectified)</div>
+              </td>
+              <td style="text-align: center; font-weight: 700;">—</td>
+              <td style="text-align: right; font-weight: 800; vertical-align: top; padding-top: 1.5pt;">3,300</td>
+              <td style="text-align: right; font-weight: 800; vertical-align: middle; padding-bottom: 1.5pt;">3,300</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Detailed Concept Explanations Section -->
+      <div class="explanation-box">
+        <div class="exp-title-bar">💡 विस्तृत व्याख्या एवं नियम (DETAILED EXPLANATION & REASONING BEHIND EACH ENTRY)</div>
+        <div class="exp-content">
+          
+          <!-- Explanation 1 -->
+          <div class="exp-item">
+            <div class="exp-header">
+              <span>(i) Sales Book undercast by ₹ 30,000 (सेल्स बुक का कम जोड़ लगना):</span>
+              <span class="exp-rule-tag">Rule: Undercasting of Credit Account</span>
+            </div>
+            <div class="exp-body">
+              • <strong>कारण (Why):</strong> Sales Account ka normal balance <em>Credit</em> hota hai. Jab Sales Book ₹ 30,000 se kam jodti hai (undercast), to Sales Account me ₹ 30,000 Credit kam ho jata hai.<br>
+              • <strong>सुधार (Rectification):</strong> Sales Account ki kami ko pura karne ke liye use <strong>Credit</strong> kiya jayega ₹ 30,000 se. Chunki Trial Balance ban chuka hai aur yeh ek tarfa (one-sided) error hai, isliye iska balancing effect <strong>Suspense A/c me Debit</strong> kiya jayega.
+            </div>
+          </div>
+
+          <!-- Explanation 2 -->
+          <div class="exp-item">
+            <div class="exp-header">
+              <span>(ii) Purchases Book overcast by ₹ 20,000 (परचेज बुक का अधिक जोड़ लगना):</span>
+              <span class="exp-rule-tag">Rule: Overcasting of Debit Account</span>
+            </div>
+            <div class="exp-body">
+              • <strong>कारण (Why):</strong> Purchases Account ka normal balance <em>Debit</em> hota hai. Purchases Book overcast hone se Purchases Account me ₹ 20,000 ka extra Debit chala gaya.<br>
+              • <strong>सुधार (Rectification):</strong> Excess Debit ko cancel (khatam) karne ke liye Purchases Account ko <strong>Credit</strong> kiya jayega ₹ 20,000 se. Corresponding balance <strong>Suspense A/c me Debit</strong> hoga.
+            </div>
+          </div>
+
+          <!-- Explanation 3 -->
+          <div class="exp-item">
+            <div class="exp-header">
+              <span>(iii) ₹ 5,000 Depreciation not debited to Depreciation Account (डेप्रिसिएशन डेबिट होने से छूटना):</span>
+              <span class="exp-rule-tag">Rule: Partial Omission (Debit Side)</span>
+            </div>
+            <div class="exp-body">
+              • <strong>कारण (Why):</strong> Machinery Account me to ₹ 5,000 sahi credit ho gaya tha, parantu Depreciation Account ke Debit side me posting nahi hui (chhoot gayi).<br>
+              • <strong>सुधार (Rectification):</strong> Omission ko theek karne ke liye Depreciation Account ko ab <strong>Debit</strong> kar denge ₹ 5,000 se, aur balancing effect ke roop me <strong>Suspense A/c ko Credit</strong> karenge.
+            </div>
+          </div>
+
+          <!-- Explanation 4 -->
+          <div class="exp-item">
+            <div class="exp-header">
+              <span>(iv) Sale to Vijay ₹ 500 posted to wrong side of his account (गलत साइड में पोस्टिंग):</span>
+              <span class="exp-rule-tag">Rule: Posting on Wrong Side (Double Amount)</span>
+            </div>
+            <div class="exp-body">
+              • <strong>कारण (Why):</strong> Goods bechne par Vijay ek debtor hai, use ₹ 500 se <em>Debit</em> karna tha. Lekin galti se uske account me ₹ 500 <em>Credit</em> kar diya gaya. Isse uske khate me ₹ 1,000 ka adverse farq (₹ 500 wrong credit + ₹ 500 missed debit) pad gaya!<br>
+              • <strong>सुधार (Rectification):</strong> Galat Credit ko cancel karne ke liye ₹ 500 Debit aur sahi entry ke liye ₹ 500 Debit — yaani <strong>Double Amount (₹ 1,000)</strong> se Vijay ko <strong>Debit</strong> karenge aur <strong>Suspense A/c ko Credit</strong> karenge.
+            </div>
+          </div>
+
+          <!-- Explanation 5 -->
+          <div class="exp-item">
+            <div class="exp-header">
+              <span>(v) Sale to Rajesh ₹ 3,300 omitted to be posted to his account (राजेश के खाते में पोस्टिंग न होना):</span>
+              <span class="exp-rule-tag">Rule: Omission of Posting in Personal Account</span>
+            </div>
+            <div class="exp-body">
+              • <strong>कारण (Why):</strong> Sales Book me to transaction sahi darj thi (Sales A/c credit ho gaya), lekin Rajesh ke personal ledger account me ₹ 3,300 Debit posting nahi hui.<br>
+              • <strong>सुधार (Rectification):</strong> Ab Rajesh ke khate ko <strong>Debit</strong> kar diya jayega ₹ 3,300 se, aur is one-sided entry ko complete karne ke liye <strong>Suspense A/c ko Credit</strong> kiya jayega.
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Page Footer -->
+    <footer class="page-footer">
+      <span>NextSem StudyGuide | worksheet.nextsem.online | T.S. Grewal Chapter 17: Rectification of Errors</span>
+      <span>Laser-Sharp Contrast A4 Solution & Explanation Worksheet | Practical Problem 1 | Total Marks: [ 10 / 10 ]</span>
+    </footer>
+
+  </div>
+</body>
+</html>
