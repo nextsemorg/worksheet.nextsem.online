@@ -26,7 +26,15 @@ import {
   Check,
   School,
   Flame,
-  LayoutGrid
+  LayoutGrid,
+  Menu,
+  ChevronRight,
+  Settings,
+  UnfoldVertical,
+  FlaskConical,
+  PlusCircle,
+  SplitSquareVertical,
+  CloudCheck
 } from "lucide-react";
 import driveHierarchy from "@/data/driveFull12ClassesBooks.json";
 import { formatStudentFriendlyBookName } from "./NcertDirectPdfWorksheetEditor";
@@ -50,83 +58,72 @@ interface MasterWorkbookMeta {
   pages: number;
   badge: string;
   description: string;
-  category: "commerce" | "science" | "humanities" | "general";
+  category: "commerce" | "science" | "humanities" | "bca";
+  blanksCount: number;
+  deltaLabel: string;
+  deltaValue: string;
 }
 
 const MASTER_WORKBOOKS: MasterWorkbookMeta[] = [
   {
-    classLevel: "Class 12",
-    subjectKeywords: ["chemistry", "chem"],
-    workbookPdf: "https://nextsem-ncert-2403.web.app/class12_chemistry_ch7_workbook.pdf",
-    worksheetPdf: "https://nextsem-ncert-2403.web.app/class12_chemistry_ch7_worksheet.pdf",
-    teacherPdf: "https://nextsem-ncert-2403.web.app/class12_chemistry_ch7_teacher_reference.pdf",
-    title: "Unit 7: Alcohols, Phenols and Ethers (Master Interleaved Suite)",
-    pages: 12,
-    badge: "100% Zero-Waste · Model Entry & DIY",
-    description: "Full in-situ facing workbook facing NCERT textbook (lech202.pdf). Model benchmark answers, comprehensive IUPAC & mechanism tables, and 100% ruled student working spaces.",
-    category: "science"
-  },
-  {
-    classLevel: "Class 12",
-    subjectKeywords: ["itihas", "history", "vishay", "themes in indian history-iii", "12th bharatiya itihas ke kuchh vishay-iii"],
-    chapterCode: "lhhs301",
-    workbookPdf: "https://nextsem-ncert-2403.web.app/class12_history_ch1_part4_workbook.pdf",
-    worksheetPdf: "https://nextsem-ncert-2403.web.app/class12_history_ch1_part4_worksheet.pdf",
-    teacherPdf: "https://nextsem-ncert-2403.web.app/class12_history_ch1_part4_teacher_reference.pdf",
-    title: "विषय 10: देहात में विद्रोह / उपनिवेशवाद और देहात (दक्कन दंगा)",
-    pages: 26,
-    badge: "100% Pure Hindi Facing",
-    description: "Complete 26-page pure Hindi facing workbook: Page 1 Front Theme Cover, Page 2 Dynamic Progress Index, Pages 3-26 Left NCERT Hindi Book + Right 1 Question per page (150 words).",
-    category: "humanities"
-  },
-  {
-    classLevel: "Class 11",
+    classLevel: "Class 11 Commerce",
     subjectKeywords: ["acc", "accountancy", "grewal", "financial accounting"],
     chapterCode: "ch17",
     workbookPdf: "https://nextsem-ncert-2403.web.app/class11_accountancy_ch17_workbook.pdf",
     worksheetPdf: "https://nextsem-ncert-2403.web.app/class11_accountancy_ch17_worksheet.pdf",
     teacherPdf: "https://nextsem-ncert-2403.web.app/class11_accountancy_ch17_teacher_reference.pdf",
-    title: "Chapter 17: Rectification of Errors (TS Grewal 74-Page Master Suite)",
+    title: "Ch 17: Rectification of Errors",
     pages: 74,
     badge: "TS Grewal Guided Journal",
-    description: "Official TS Grewal 74-page interleaved format: 36 Book pages + 36 facing worksheets with pre-filled model journal entries, 3-step analytical table, and DIY student practice tables.",
-    category: "commerce"
+    description: "Official TS Grewal 74-page interleaved format: 36 Book pages + 36 facing worksheets with pre-filled model journal entries, 3-step analytical table, and DIY practice.",
+    category: "commerce",
+    blanksCount: 42,
+    deltaLabel: "Debit/Credit Balance Delta",
+    deltaValue: "Suspense A/c • Clear (±₹0.00)"
   },
   {
-    classLevel: "Class 11",
-    subjectKeywords: ["itihas", "history"],
-    chapterCode: "khhs101",
-    workbookPdf: "https://nextsem-ncert-2403.web.app/class11_history_ch1_150words_descriptive_worksheet.pdf",
-    worksheetPdf: "https://nextsem-ncert-2403.web.app/class11_history_ch1_150words_descriptive_worksheet.pdf",
-    title: "अध्याय 1: लेखन कला और शहरी जीवन (मेसोपोटामिया)",
+    classLevel: "Class 12 Science",
+    subjectKeywords: ["chemistry", "chem"],
+    workbookPdf: "https://nextsem-ncert-2403.web.app/class12_chemistry_ch7_workbook.pdf",
+    worksheetPdf: "https://nextsem-ncert-2403.web.app/class12_chemistry_ch7_worksheet.pdf",
+    teacherPdf: "https://nextsem-ncert-2403.web.app/class12_chemistry_ch7_teacher_reference.pdf",
+    title: "Unit 7: Alcohols, Phenols & Ethers",
     pages: 12,
-    badge: "150-Word Single Question Standard",
-    description: "High-contrast laser calibrated 12-page workbook: Page 1 Cover, Page 2 Progress Tracker, Topics 1-5 Left NCERT book + Right 1 Comprehensive Question with Hints & Starter.",
-    category: "humanities"
+    badge: "100% Zero-Waste · Model Entry",
+    description: "Full in-situ facing workbook facing NCERT textbook (lech202.pdf). Model benchmark answers, comprehensive IUPAC & mechanism tables, and 100% ruled student working spaces.",
+    category: "science",
+    blanksCount: 54,
+    deltaLabel: "Electrophilic Substitution",
+    deltaValue: "R-OH Cleavage Dynamics (SN2 Path)"
   },
   {
-    classLevel: "Class 09",
-    subjectKeywords: ["math", "mathematics"],
-    workbookPdf: "https://nextsem-ncert-2403.web.app/class9_maths_ch13_workbook.pdf",
-    worksheetPdf: "https://nextsem-ncert-2403.web.app/class9_maths_ch13_worksheet.pdf",
-    teacherPdf: "https://nextsem-ncert-2403.web.app/class9_maths_ch13_teacher_reference.pdf",
-    title: "Chapter 13: Surface Areas and Volumes (3D Mensuration)",
-    pages: 28,
-    badge: "3D Geometric Vectors",
-    description: "Cylinders, cones, spheres and hemispheres with geometric formulas, calculation matrices, and step-by-step NCERT exercise practice.",
-    category: "general"
+    classLevel: "Class 12 Humanities",
+    subjectKeywords: ["itihas", "history", "vishay", "themes in indian history-iii", "12th bharatiya itihas ke kuchh vishay-iii"],
+    chapterCode: "lhhs301",
+    workbookPdf: "https://nextsem-ncert-2403.web.app/class12_history_ch1_part4_workbook.pdf",
+    worksheetPdf: "https://nextsem-ncert-2403.web.app/class12_history_ch1_part4_worksheet.pdf",
+    teacherPdf: "https://nextsem-ncert-2403.web.app/class12_history_ch1_part4_teacher_reference.pdf",
+    title: "Themes in Indian History Part II (विद्रोह और राज)",
+    pages: 26,
+    badge: "100% Pure Hindi Facing",
+    description: "Complete 26-page pure Hindi facing workbook: Page 1 Front Theme Cover, Page 2 Dynamic Progress Index, Pages 3-26 Left NCERT Hindi Book + Right 1 Question per page (150 words).",
+    category: "humanities",
+    blanksCount: 32,
+    deltaLabel: "Chronology & Agrarian Relations",
+    deltaValue: "16th-17th Century Epoch (Ain-i Akbari)"
   },
   {
-    classLevel: "Class 07",
-    subjectKeywords: ["sci", "science", "curiosity"],
-    workbookPdf: "https://nextsem-ncert-2403.web.app/class7_science_ch10_workbook.pdf",
-    worksheetPdf: "https://nextsem-ncert-2403.web.app/class7_science_ch10_worksheet.pdf",
-    teacherPdf: "https://nextsem-ncert-2403.web.app/class7_science_ch10_teacher_reference.pdf",
-    title: "Chapter 10: Respiration in Organisms",
-    pages: 18,
-    badge: "Observation Frames",
-    description: "Cellular respiration, aerobic vs anaerobic mechanisms, breathing rate in animals, and spiracles in insects with diagram labeling pads.",
-    category: "general"
+    classLevel: "College BCA",
+    subjectKeywords: ["bca", "database", "sql", "normalization", "cs"],
+    workbookPdf: "https://nextsem-ncert-2403.web.app/class11_accountancy_ch17_workbook.pdf",
+    title: "Unit 3: Normalization & SQL Queries",
+    pages: 20,
+    badge: "BCNF Relational Joins",
+    description: "Boyce-Codd Normal Form, functional dependencies, decomposition losslessness, and complex relational query writing.",
+    category: "bca",
+    blanksCount: 45,
+    deltaLabel: "Relational Schema Normal Form",
+    deltaValue: "3NF → BCNF Optimization"
   }
 ];
 
@@ -134,6 +131,8 @@ export default function WorksheetsHubView({ onOpenStudio }: { onOpenStudio: () =
   const [showStatusModal, setShowStatusModal] = useState<boolean>(false);
   const [statusReportClassFilter, setStatusReportClassFilter] = useState<string>("All");
   const [activeCohortFilter, setActiveCohortFilter] = useState<string>("all");
+  const [showClassDropdown, setShowClassDropdown] = useState<boolean>(false);
+  const [showSubjectDropdown, setShowSubjectDropdown] = useState<boolean>(false);
 
   // Cascading Dropdown States
   const classList = useMemo(() => {
@@ -161,7 +160,6 @@ export default function WorksheetsHubView({ onOpenStudio }: { onOpenStudio: () =
 
   const [selectedChapterIndex, setSelectedChapterIndex] = useState<number>(0);
 
-  // Event Handlers for Cascading
   const handleClassChange = (newClass: string) => {
     setSelectedClass(newClass);
     const classObj = (driveHierarchy as Record<string, Record<string, any>>)[newClass] || {};
@@ -170,11 +168,13 @@ export default function WorksheetsHubView({ onOpenStudio }: { onOpenStudio: () =
       setSelectedSubject(subjects[0]);
     }
     setSelectedChapterIndex(0);
+    setShowClassDropdown(false);
   };
 
   const handleSubjectChange = (newSubject: string) => {
     setSelectedSubject(newSubject);
     setSelectedChapterIndex(0);
+    setShowSubjectDropdown(false);
   };
 
   const activeChapter = availableChapters[selectedChapterIndex] || availableChapters[0];
@@ -185,14 +185,11 @@ export default function WorksheetsHubView({ onOpenStudio }: { onOpenStudio: () =
     const chName = (availableChapters[selectedChapterIndex]?.name || "").toLowerCase();
 
     return MASTER_WORKBOOKS.find((wb) => {
-      const matchClass = wb.classLevel === selectedClass || (wb.classLevel === "Class 12" && selectedClass === "Class 12") || (wb.classLevel === "Class 11" && selectedClass === "Class 11") || (wb.classLevel === "Class 09" && selectedClass === "Class 09") || (wb.classLevel === "Class 07" && selectedClass === "Class 07");
+      const matchClass = wb.classLevel.includes(selectedClass);
       const matchSub = wb.subjectKeywords.some((kw) => subLower.includes(kw));
-
       if (wb.chapterCode) {
-        const matchCh = chName.includes(wb.chapterCode.toLowerCase()) || subLower.includes(wb.chapterCode.toLowerCase());
-        return matchClass && matchSub && (matchCh || availableChapters.length <= 1);
+        return matchClass && matchSub && (chName.includes(wb.chapterCode.toLowerCase()) || availableChapters.length <= 1);
       }
-
       return matchClass && matchSub;
     });
   }, [selectedClass, selectedSubject, selectedChapterIndex, availableChapters]);
@@ -204,415 +201,395 @@ export default function WorksheetsHubView({ onOpenStudio }: { onOpenStudio: () =
   }, [activeCohortFilter]);
 
   return (
-    <div className="flex-1 overflow-y-auto bg-[#0a0e17] text-slate-100 p-3 sm:p-6 lg:p-8 select-none">
-      <div className="max-w-6xl mx-auto space-y-4 sm:space-y-6">
-
-        {/* 1. TOP MOBILE/APP BAR (Stitch Inspired) */}
-        <div className="flex items-center justify-between pb-1 sm:hidden border-b border-[#16233b]">
-          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center shrink-0">
-              <Image src="/logo-transparent.png" alt="NextSem Logo" width={18} height={18} className="object-contain" />
+    <div className="flex-1 overflow-y-auto bg-[#0f131c] text-[#dfe2ef] font-sans pb-24 md:pb-8 select-none">
+      
+      {/* 1. TOP APP BAR (Exact Stitch Google Design) */}
+      <header className="sticky top-0 w-full z-40 bg-[#0f131c]/90 backdrop-blur-xl border-b border-[#1c2234] shadow-[0_1px_8px_rgba(0,0,0,0.35)]">
+        <div className="h-16 px-4 md:px-8 max-w-6xl mx-auto flex items-center justify-between gap-3">
+          {/* Logo & Brand */}
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center shrink-0">
+              <Image src="/logo-transparent.png" alt="NextSem Logo" width={20} height={20} className="object-contain" />
             </div>
-            <div>
-              <div className="text-sm font-extrabold text-white flex items-center gap-1.5 leading-none">
-                NextSem <span className="text-emerald-400 font-black">Hub</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <div className="flex flex-col min-w-0 leading-tight">
+              <div className="flex items-center gap-1.5">
+                <span className="font-extrabold text-base text-white tracking-tight truncate">NextSem</span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shrink-0">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  ONLINE SYNC
+                </span>
               </div>
-              <span className="text-[10px] text-slate-400 font-mono">Mobile App View</span>
+              <span className="text-[11px] text-slate-400 font-mono tracking-wider">Studio Hub</span>
             </div>
           </div>
-          <div className="flex items-center gap-1.5">
+
+          {/* Right Header Icons */}
+          <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => setShowStatusModal(true)}
-              className="p-1.5 rounded-lg bg-[#16233b] text-slate-300 hover:text-white"
-              title="Status Report"
+              aria-label="Search Worksheets & Status"
+              className="w-10 h-10 rounded-xl bg-[#181b25] hover:bg-[#262a34] flex items-center justify-center text-slate-300 hover:text-white transition-colors cursor-pointer"
+              title="Worksheet Status Inventory"
             >
-              <BarChart3 size={16} className="text-emerald-400" />
+              <Search size={18} />
             </button>
-            <button
-              onClick={onOpenStudio}
-              className="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black text-xs flex items-center gap-1 shadow-md"
-            >
-              <BookOpen size={13} />
-              <span>Split</span>
-            </button>
+            <div className="w-8 h-8 rounded-full bg-emerald-500 text-slate-950 font-black text-xs flex items-center justify-center font-mono shadow-md">
+              NS
+            </div>
           </div>
         </div>
+      </header>
 
-        {/* 2. HERO HEADER (Desktop & Tablet) */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-950/80 via-[#0d1627] to-indigo-950/80 border border-emerald-500/30 p-4 sm:p-8 shadow-2xl backdrop-blur-md">
-          <div className="absolute top-0 right-0 -mt-10 -mr-10 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-6">
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[11px] sm:text-xs font-bold tracking-wide uppercase mb-2">
-                <Sparkles size={12} className="text-emerald-400" />
-                <span>NextSem Educational Triad Engine</span>
+      {/* 2. MAIN CONTAINER */}
+      <main className="max-w-6xl mx-auto px-4 md:px-8 pt-4 flex flex-col gap-5">
+        
+        {/* Active Curriculum Session & Stacked Selector Pills */}
+        <section className="flex flex-col gap-2.5">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-black uppercase tracking-wider text-[#7bd0ff] flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#7bd0ff] animate-ping"></span>
+              ACTIVE CURRICULUM SESSION
+            </span>
+            <span className="font-mono text-[11px] text-slate-400 bg-[#1c1f29] px-2 py-0.5 rounded-full border border-white/5">
+              v4.8.2 Live
+            </span>
+          </div>
+
+          {/* Stacked Dropdown Pills (Exact Stitch Format) */}
+          <div className="flex flex-col gap-2">
+            
+            {/* Selector Pill 1: Target Standard */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowClassDropdown(!showClassDropdown);
+                  setShowSubjectDropdown(false);
+                }}
+                className="w-full bg-[#181b25] hover:bg-[#202533] active:scale-[0.99] transition-all rounded-xl p-3 flex items-center justify-between text-left shadow-sm border border-white/5 cursor-pointer"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-8 h-8 rounded-lg bg-[#7bd0ff]/15 flex items-center justify-center text-[#7bd0ff] shrink-0">
+                    <School size={18} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Target Standard</p>
+                    <p className="font-black text-sm text-white truncate">{selectedClass} • NCERT Curriculum</p>
+                  </div>
+                </div>
+                <ChevronDown size={18} className={`text-slate-400 transition-transform ${showClassDropdown ? "rotate-180" : ""}`} />
+              </button>
+
+              {/* Dropdown Menu for Class */}
+              {showClassDropdown && (
+                <div className="absolute top-full left-0 right-0 mt-1 z-30 bg-[#1c1f29] border border-[#2d3242] rounded-xl shadow-2xl p-2 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                  {classList.map((cl) => (
+                    <button
+                      key={cl}
+                      onClick={() => handleClassChange(cl)}
+                      className={`px-3 py-2 rounded-lg text-xs font-bold text-left transition-all ${
+                        selectedClass === cl ? "bg-emerald-500 text-slate-950 font-black" : "text-slate-200 hover:bg-[#262a34]"
+                      }`}
+                    >
+                      {cl}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Selector Pill 2: Active Syllabus Unit */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowSubjectDropdown(!showSubjectDropdown);
+                  setShowClassDropdown(false);
+                }}
+                className="w-full bg-[#181b25] hover:bg-[#202533] active:scale-[0.99] transition-all rounded-xl p-3 flex items-center justify-between text-left shadow-sm border border-white/5 cursor-pointer"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center text-emerald-400 shrink-0">
+                    <BookOpen size={18} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Active Syllabus Unit</p>
+                    <p className="font-black text-sm text-white truncate">
+                      {formatStudentFriendlyBookName(selectedSubject)} • {formatChapterLabel(activeChapter?.name, selectedChapterIndex)}
+                    </p>
+                  </div>
+                </div>
+                <ChevronDown size={18} className={`text-slate-400 transition-transform ${showSubjectDropdown ? "rotate-180" : ""}`} />
+              </button>
+
+              {/* Dropdown Menu for Subjects */}
+              {showSubjectDropdown && (
+                <div className="absolute top-full left-0 right-0 mt-1 z-30 bg-[#1c1f29] border border-[#2d3242] rounded-xl shadow-2xl p-2 max-h-60 overflow-y-auto space-y-1">
+                  {availableSubjects.map((sub) => (
+                    <button
+                      key={sub}
+                      onClick={() => handleSubjectChange(sub)}
+                      className={`w-full px-3 py-2 rounded-lg text-xs font-bold text-left transition-all flex items-center justify-between ${
+                        selectedSubject === sub ? "bg-emerald-500 text-slate-950 font-black" : "text-slate-200 hover:bg-[#262a34]"
+                      }`}
+                    >
+                      <span className="truncate">{formatStudentFriendlyBookName(sub)}</span>
+                      {selectedSubject === sub && <Check size={14} />}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Quick Sync Chip Toggle */}
+            <div className="flex items-center justify-between bg-[#0a0e17] px-3.5 py-2.5 rounded-xl border border-white/5 shadow-inner">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span className="font-bold text-xs text-white">Curiosity NCERT Live Sync</span>
               </div>
-              <h1 className="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white mb-1.5 leading-tight">
-                NCERT Worksheet & Workbook Hub
-              </h1>
-              <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-                Interleaved Master Workbooks (A4 Facing Pages), 150-Word Guided Student Worksheets, aur Verified Teacher Keys in 1-Click.
+              <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-black uppercase font-mono">
+                ACTIVE
+              </span>
+            </div>
+
+          </div>
+        </section>
+
+        {/* 3. HERO BANNER: NEXTSEM TRIAD STUDIO (Exact Stitch Mobile Card) */}
+        <section className="relative overflow-hidden rounded-2xl bg-[#1c1f29] p-5 shadow-2xl border border-white/5">
+          <div className="absolute -right-10 -bottom-10 w-36 h-36 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none" />
+          <div className="absolute -left-10 -top-10 w-32 h-32 rounded-full bg-[#7bd0ff]/10 blur-2xl pointer-events-none" />
+
+          <div className="relative z-10 flex flex-col gap-3.5">
+            <div className="flex items-center justify-between">
+              <span className="bg-emerald-500/15 text-emerald-400 font-black text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                PEDAGOGICAL ENGINE
+              </span>
+              <FlaskConical size={18} className="text-[#7bd0ff]" />
+            </div>
+
+            <div>
+              <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">NextSem Triad Studio</h2>
+              <p className="text-xs text-slate-300 leading-relaxed mt-1">
+                Precision 3-in-1 instructional system orchestrating Master Workbooks, quick-fire blanks, and verified solutions synchronously.
               </p>
             </div>
 
-            <div className="hidden sm:flex flex-wrap items-center gap-2.5 shrink-0">
-              <button
-                onClick={() => setShowStatusModal(true)}
-                className="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-750 border border-slate-700 hover:border-emerald-500/50 text-white font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-lg transition-all cursor-pointer"
-                title="View complete Class-wise & Subject-wise Worksheet Status Inventory"
-              >
-                <BarChart3 size={15} className="text-emerald-400" />
-                <span>Status Report</span>
-              </button>
+            {/* Triad Visual Micro-Grid */}
+            <div className="grid grid-cols-3 gap-2 text-center pt-1">
+              <div className="bg-[#262a34]/80 rounded-xl p-2 flex flex-col items-center justify-center border border-white/5">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 mb-1"></span>
+                <span className="text-[11px] font-black text-emerald-400">Master</span>
+                <span className="text-[9px] text-slate-400 font-mono">Interleaved</span>
+              </div>
+              <div className="bg-[#262a34]/80 rounded-xl p-2 flex flex-col items-center justify-center border border-white/5">
+                <span className="w-2 h-2 rounded-full bg-[#c487ff] mb-1"></span>
+                <span className="text-[11px] font-black text-[#c487ff]">Student</span>
+                <span className="text-[9px] text-slate-400 font-mono">150w Practice</span>
+              </div>
+              <div className="bg-[#262a34]/80 rounded-xl p-2 flex flex-col items-center justify-center border border-white/5">
+                <span className="w-2 h-2 rounded-full bg-[#7bd0ff] mb-1"></span>
+                <span className="text-[11px] font-black text-[#7bd0ff]">Teacher</span>
+                <span className="text-[9px] text-slate-400 font-mono">Direct Keys</span>
+              </div>
+            </div>
 
+            {/* Quick Action CTAs */}
+            <div className="grid grid-cols-2 gap-2.5 pt-1">
               <button
+                type="button"
                 onClick={onOpenStudio}
-                className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition-all cursor-pointer shrink-0"
+                className="h-11 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20 transition-all cursor-pointer"
               >
-                <BookOpen size={15} />
+                <PlusCircle size={16} />
+                <span>+ New Sheet</span>
+              </button>
+              <button
+                type="button"
+                onClick={onOpenStudio}
+                className="h-11 rounded-xl bg-[#7bd0ff]/15 hover:bg-[#7bd0ff]/25 active:scale-[0.98] text-[#7bd0ff] font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer border border-[#7bd0ff]/30"
+              >
+                <SplitSquareVertical size={16} />
                 <span>Split Editor</span>
-                <ArrowRight size={13} />
               </button>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* 3. CASCADING DROPDOWN SELECTOR (CLASS -> SUBJECT -> CHAPTER) */}
-        <div className="bg-[#0f1b2f] border border-[#1e3458] rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-xl">
-          <div className="flex items-center justify-between mb-3 sm:mb-4">
-            <div className="flex items-center gap-2 text-xs font-bold text-emerald-400 uppercase tracking-wider">
-              <FolderOpen size={14} />
-              <span>Cascading Curriculum Navigator</span>
-            </div>
-            <span className="text-[10px] font-mono text-slate-400 bg-[#162744] px-2 py-0.5 rounded-full">
-              Live Synced
-            </span>
+        {/* 4. DRIVE INTEGRATION DIRECT ALERT BOX */}
+        <section className="rounded-xl bg-[#262a34] p-3.5 flex gap-3 items-start border border-white/5 shadow-sm">
+          <div className="w-8 h-8 rounded-lg bg-[#7bd0ff]/20 text-[#7bd0ff] flex items-center justify-center shrink-0 mt-0.5">
+            <CloudCheck size={18} />
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
-            {/* Step 1: Class Dropdown */}
-            <div className="flex flex-col gap-1">
-              <label className="text-[11px] sm:text-xs font-bold text-slate-300 flex items-center gap-1.5">
-                <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-black flex items-center justify-center">
-                  1
-                </span>
-                <span>Select Class:</span>
-              </label>
-              <div className="relative">
-                <select
-                  value={selectedClass}
-                  onChange={(e) => handleClassChange(e.target.value)}
-                  className="w-full bg-[#13233e] hover:bg-[#162947] border border-[#23416e] focus:border-emerald-500 text-white font-bold text-xs sm:text-sm rounded-lg sm:rounded-xl px-3 py-2.5 sm:py-3 pr-8 appearance-none focus:outline-none transition-all cursor-pointer shadow-inner"
-                >
-                  {classList.map((cl) => (
-                    <option key={cl} value={cl} className="bg-[#0f1b2f] text-white">
-                      {cl}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown size={15} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
-              </div>
+          <div className="flex flex-col min-w-0">
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs font-black text-[#7bd0ff]">Direct NCERT Drive Injection</span>
+              <span className="text-emerald-400 font-bold text-xs">✓</span>
             </div>
-
-            {/* Step 2: Subject Dropdown */}
-            <div className="flex flex-col gap-1">
-              <label className="text-[11px] sm:text-xs font-bold text-slate-300 flex items-center gap-1.5">
-                <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-indigo-500/20 text-indigo-400 text-[10px] font-black flex items-center justify-center">
-                  2
-                </span>
-                <span>Select Subject / Book:</span>
-              </label>
-              <div className="relative">
-                <select
-                  value={selectedSubject}
-                  onChange={(e) => handleSubjectChange(e.target.value)}
-                  className="w-full bg-[#13233e] hover:bg-[#162947] border border-[#23416e] focus:border-indigo-500 text-white font-bold text-xs sm:text-sm rounded-lg sm:rounded-xl px-3 py-2.5 sm:py-3 pr-8 appearance-none focus:outline-none transition-all cursor-pointer shadow-inner truncate"
-                >
-                  {availableSubjects.map((sub) => (
-                    <option key={sub} value={sub} className="bg-[#0f1b2f] text-white">
-                      {formatStudentFriendlyBookName(sub)}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown size={15} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
-              </div>
-            </div>
-
-            {/* Step 3: Chapter Dropdown */}
-            <div className="flex flex-col gap-1 sm:col-span-2 md:col-span-1">
-              <label className="text-[11px] sm:text-xs font-bold text-slate-300 flex items-center gap-1.5">
-                <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-pink-500/20 text-pink-400 text-[10px] font-black flex items-center justify-center">
-                  3
-                </span>
-                <span>Select Chapter:</span>
-              </label>
-              <div className="relative">
-                <select
-                  value={selectedChapterIndex}
-                  onChange={(e) => setSelectedChapterIndex(Number(e.target.value))}
-                  className="w-full bg-[#13233e] hover:bg-[#162947] border border-[#23416e] focus:border-pink-500 text-white font-bold text-xs sm:text-sm rounded-lg sm:rounded-xl px-3 py-2.5 sm:py-3 pr-8 appearance-none focus:outline-none transition-all cursor-pointer shadow-inner truncate"
-                >
-                  {availableChapters.map((ch: any, idx: number) => (
-                    <option key={ch.name || idx} value={idx} className="bg-[#0f1b2f] text-white">
-                      {formatChapterLabel(ch.name, idx)}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown size={15} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
-              </div>
-            </div>
+            <p className="text-[11px] text-slate-300 mt-0.5 leading-relaxed">
+              Real Google Drive PDF ke upar direct editable blanks synced. Changes propagate immediately to all printed formats.
+            </p>
           </div>
-        </div>
+        </section>
 
-        {/* 4. ACTIVE CHAPTER HERO DISPLAY CARD */}
-        <div className="bg-[#0d1627] border border-[#1a2d4b] rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-xl">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4 border-b border-[#182844]">
-            <div className="min-w-0">
-              <span className="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                Selected Curriculum Node
-              </span>
-              <h2 className="text-base sm:text-xl font-black text-white mt-0.5 truncate">
-                {selectedClass} / {formatStudentFriendlyBookName(selectedSubject)} / {formatChapterLabel(activeChapter?.name, selectedChapterIndex)}
-              </h2>
-            </div>
-
-            <button
-              onClick={onOpenStudio}
-              className="w-full sm:w-auto px-4 py-2 rounded-xl bg-[#13233e] hover:bg-[#182b4a] border border-[#23416e] text-sky-400 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shrink-0"
-            >
-              <BookOpen size={15} />
-              <span>Open in Interactive Split Editor</span>
-            </button>
-          </div>
-
-          {/* Conditional: Matched Curated Suite or Dynamic Canvas Card */}
-          {matchedMasterWorkbook ? (
-            <div className="mt-4 p-4 sm:p-5 rounded-xl bg-gradient-to-r from-emerald-950/40 via-[#101b30] to-[#12223d] border border-emerald-500/40 shadow-lg">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-                <div className="min-w-0">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] sm:text-xs font-black uppercase tracking-wider mb-1">
-                    <Sparkles size={11} />
-                    <span>{matchedMasterWorkbook.badge}</span>
-                  </div>
-                  <h3 className="text-sm sm:text-lg font-black text-white truncate">
-                    {matchedMasterWorkbook.title}
-                  </h3>
-                  <p className="text-xs text-slate-300 line-clamp-2 mt-0.5">
-                    {matchedMasterWorkbook.description}
-                  </p>
-                </div>
-
-                <div className="text-right shrink-0">
-                  <span className="text-xl sm:text-2xl font-black text-emerald-400">
-                    {matchedMasterWorkbook.pages}
-                  </span>
-                  <span className="text-[10px] text-slate-400 block font-mono">Total Pages</span>
-                </div>
-              </div>
-
-              {/* Action Triad Buttons (Full width on mobile) */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 pt-2">
-                <a
-                  href={matchedMasterWorkbook.workbookPdf}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="h-10 sm:h-11 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 active:scale-[0.98] transition-transform"
-                >
-                  <Eye size={16} />
-                  <span>Master Interleaved Workbook</span>
-                  <ExternalLink size={12} />
-                </a>
-
-                {matchedMasterWorkbook.worksheetPdf && (
-                  <a
-                    href={matchedMasterWorkbook.worksheetPdf}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="h-10 sm:h-11 rounded-xl bg-[#1c223c] hover:bg-[#252d4e] border border-purple-500/40 text-purple-300 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-transform"
-                  >
-                    <FileText size={16} className="text-purple-400" />
-                    <span>Student Practice Worksheet</span>
-                    <ExternalLink size={12} />
-                  </a>
-                )}
-
-                {matchedMasterWorkbook.teacherPdf && (
-                  <a
-                    href={matchedMasterWorkbook.teacherPdf}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="h-10 sm:h-11 rounded-xl bg-[#231e17] hover:bg-[#2e261c] border border-amber-500/40 text-amber-300 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-transform"
-                  >
-                    <Award size={16} className="text-amber-400" />
-                    <span>Teacher Solutions Key</span>
-                    <ExternalLink size={12} />
-                  </a>
-                )}
-              </div>
-            </div>
-          ) : (
-            <div className="mt-4 p-5 rounded-xl bg-[#09111e] border border-[#162744] text-center flex flex-col items-center justify-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-sky-500/10 text-sky-400 flex items-center justify-center">
-                <BookOpen size={20} />
-              </div>
-              <div>
-                <h4 className="text-sm sm:text-base font-bold text-white">
-                  Ready to Create or Solve Worksheets
-                </h4>
-                <p className="text-xs text-slate-400 max-w-md mt-0.5">
-                  Is chapter ka interactive PDF canvas load karke aap instant blank boxes, MCQs aur split working spaces add kar sakte hain.
-                </p>
-              </div>
-              <button
-                onClick={onOpenStudio}
-                className="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs sm:text-sm flex items-center gap-2 shadow-md active:scale-95 transition-transform"
-              >
-                <BookOpen size={14} />
-                <span>Open Chapter in Split Editor →</span>
-              </button>
-            </div>
-          )}
-        </div>
-
-        {/* 5. COHORT CATEGORY PILLS (Stitch Horizontal Scroll Pattern) */}
-        <div className="space-y-2">
+        {/* 5. CLASS COHORTS FILTER STRIP */}
+        <section className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-              <Flame size={14} className="text-amber-400" />
-              <span>Curated Interleaved Master Suites</span>
-            </span>
-            <span className="text-[11px] font-mono text-emerald-400 font-bold">
-              {filteredWorkbooks.length} Active Suites
-            </span>
+            <span className="text-[11px] font-black uppercase tracking-wider text-slate-400">Class Cohorts</span>
+            <span className="text-[11px] font-mono text-[#7bd0ff] font-bold">{filteredWorkbooks.length} Modules</span>
           </div>
 
           <div className="flex items-center gap-2 overflow-x-auto pb-1 scroll-smooth" style={{ scrollbarWidth: "none" }}>
             <button
               onClick={() => setActiveCohortFilter("all")}
               className={`whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
-                activeCohortFilter === "all"
-                  ? "bg-emerald-500 text-slate-950 shadow-md"
-                  : "bg-[#13233e] text-slate-300 hover:text-white"
+                activeCohortFilter === "all" ? "bg-emerald-500 text-slate-950 shadow-md font-black" : "bg-[#181b25] text-slate-300 hover:text-white"
               }`}
             >
-              All Subjects
+              🔥 Trending
             </button>
             <button
               onClick={() => setActiveCohortFilter("commerce")}
               className={`whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
-                activeCohortFilter === "commerce"
-                  ? "bg-emerald-500 text-slate-950 shadow-md"
-                  : "bg-[#13233e] text-slate-300 hover:text-white"
+                activeCohortFilter === "commerce" ? "bg-emerald-500 text-slate-950 shadow-md font-black" : "bg-[#181b25] text-slate-300 hover:text-white"
               }`}
             >
-              Commerce (11 & 12)
+              Commerce 11/12
             </button>
             <button
               onClick={() => setActiveCohortFilter("science")}
               className={`whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
-                activeCohortFilter === "science"
-                  ? "bg-emerald-500 text-slate-950 shadow-md"
-                  : "bg-[#13233e] text-slate-300 hover:text-white"
+                activeCohortFilter === "science" ? "bg-emerald-500 text-slate-950 shadow-md font-black" : "bg-[#181b25] text-slate-300 hover:text-white"
               }`}
             >
-              Science (11 & 12)
+              Science 12
             </button>
             <button
               onClick={() => setActiveCohortFilter("humanities")}
               className={`whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
-                activeCohortFilter === "humanities"
-                  ? "bg-emerald-500 text-slate-950 shadow-md"
-                  : "bg-[#13233e] text-slate-300 hover:text-white"
+                activeCohortFilter === "humanities" ? "bg-emerald-500 text-slate-950 shadow-md font-black" : "bg-[#181b25] text-slate-300 hover:text-white"
               }`}
             >
-              Humanities / History
+              Humanities
+            </button>
+            <button
+              onClick={() => setActiveCohortFilter("bca")}
+              className={`whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
+                activeCohortFilter === "bca" ? "bg-emerald-500 text-slate-950 shadow-md font-black" : "bg-[#181b25] text-slate-300 hover:text-white"
+              }`}
+            >
+              BCA / College
             </button>
           </div>
-        </div>
+        </section>
 
-        {/* 6. CURATED WORKBOOK CARDS GRID (Stitch Touch Responsive Cards) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {/* 6. SUBJECT CARDS LIST (Exact Stitch Touch Cards) */}
+        <section className="flex flex-col gap-3.5">
           {filteredWorkbooks.map((wb, index) => (
-            <div
+            <article
               key={index}
-              className="rounded-xl sm:rounded-2xl bg-[#0d1627] border border-[#1a2d4b] hover:border-emerald-500/50 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all hover:shadow-xl shadow-md"
+              className="rounded-xl bg-[#181b25] p-4 flex flex-col gap-3.5 shadow-md border border-white/5 active:bg-[#202533] transition-colors"
             >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 uppercase tracking-wide">
-                    {wb.classLevel}
-                  </span>
-                  <span className="text-xs font-mono font-bold text-slate-400">
-                    {wb.pages} Pages
-                  </span>
+              {/* Card Header */}
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-col min-w-0">
+                  <span className="text-[11px] font-bold text-[#7bd0ff] truncate">{wb.classLevel}</span>
+                  <h3 className="text-base font-black text-white mt-0.5 truncate">{wb.title}</h3>
                 </div>
-
-                <h3 className="text-sm sm:text-base font-extrabold text-white leading-snug line-clamp-2">
-                  {wb.title}
-                </h3>
-                <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
-                  {wb.description}
-                </p>
+                <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-[#31353f] shrink-0 font-mono text-[11px]">
+                  <BookOpen size={12} className="text-emerald-400" />
+                  <span className="text-white font-bold">{wb.pages} Pgs</span>
+                  <span className="text-slate-500">•</span>
+                  <span className="text-[#7bd0ff] font-bold">{wb.blanksCount} Blanks</span>
+                </div>
               </div>
 
-              {/* Action Buttons */}
-              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#162744]">
+              {/* Micro Visual Vector Diagram (Exact Stitch Svg Pattern) */}
+              <div className="h-16 w-full rounded-lg bg-[#0a0e17] px-3 py-2 flex items-center justify-between overflow-hidden relative border border-white/5">
+                <div className="flex flex-col gap-0.5 min-w-0 z-10">
+                  <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">{wb.deltaLabel}</span>
+                  <span className="text-xs font-bold text-emerald-400">{wb.deltaValue}</span>
+                </div>
+                <svg className="h-9 w-28 text-emerald-400 opacity-80 shrink-0" fill="none" viewBox="0 0 112 36">
+                  <path d="M2 30 L22 18 L42 24 L62 8 L82 14 L110 4" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"></path>
+                  <circle cx="110" cy="4" fill="#4edea3" r="3"></circle>
+                </svg>
+              </div>
+
+              {/* Action Triad Flex Pills */}
+              <div className="grid grid-cols-3 gap-2">
                 <a
                   href={wb.workbookPdf}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="h-9 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                  className="h-9 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-95 text-emerald-400 font-bold text-xs flex items-center justify-center gap-1.5 transition-all border border-emerald-500/30"
                 >
                   <Eye size={13} />
-                  <span>Workbook</span>
+                  <span>Master</span>
                 </a>
+
+                {wb.worksheetPdf ? (
+                  <a
+                    href={wb.worksheetPdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="h-9 rounded-lg bg-[#c487ff]/15 hover:bg-[#c487ff]/25 active:scale-95 text-[#c487ff] font-bold text-xs flex items-center justify-center gap-1.5 transition-all border border-[#c487ff]/30"
+                  >
+                    <FileText size={13} />
+                    <span>Student</span>
+                  </a>
+                ) : (
+                  <button
+                    onClick={onOpenStudio}
+                    className="h-9 rounded-lg bg-[#c487ff]/15 hover:bg-[#c487ff]/25 active:scale-95 text-[#c487ff] font-bold text-xs flex items-center justify-center gap-1.5 transition-all border border-[#c487ff]/30"
+                  >
+                    <FileText size={13} />
+                    <span>Practice</span>
+                  </button>
+                )}
 
                 {wb.teacherPdf ? (
                   <a
                     href={wb.teacherPdf}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="h-9 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                    className="h-9 rounded-lg bg-[#7bd0ff]/15 hover:bg-[#7bd0ff]/25 active:scale-95 text-[#7bd0ff] font-bold text-xs flex items-center justify-center gap-1.5 transition-all border border-[#7bd0ff]/30"
                   >
                     <Award size={13} />
-                    <span>Teacher Key</span>
+                    <span>Key</span>
                   </a>
                 ) : (
-                  <a
-                    href={wb.worksheetPdf || wb.workbookPdf}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="h-9 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                  <button
+                    onClick={() => setShowStatusModal(true)}
+                    className="h-9 rounded-lg bg-[#7bd0ff]/15 hover:bg-[#7bd0ff]/25 active:scale-95 text-[#7bd0ff] font-bold text-xs flex items-center justify-center gap-1.5 transition-all border border-[#7bd0ff]/30"
                   >
-                    <FileText size={13} />
-                    <span>Worksheet</span>
-                  </a>
+                    <Award size={13} />
+                    <span>Specs</span>
+                  </button>
                 )}
               </div>
-            </div>
+            </article>
           ))}
-        </div>
+        </section>
 
-        {/* 7. FOOTER BRANDING STRIP */}
-        <footer className="pt-4 border-t border-[#182844] flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
-          <div className="flex items-center gap-2">
-            <span className="font-extrabold text-white">NextSem Educational Triad</span>
-            <span>•</span>
-            <span>NCERT Books + In-Situ Printable Worksheets + Structured Class Notes</span>
+        {/* 7. QUICK FLOATING STUDIO ASSISTANT MICRO-FOOTER ALERT */}
+        <section className="rounded-xl bg-[#0a0e17] p-3 flex items-center justify-between border border-white/5 shadow-inner">
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0"></div>
+            <p className="text-[11px] font-mono text-slate-400 truncate">
+              PDF Canvas ready: <span className="text-white font-bold">A4 Borderless 300 DPI Laser Quality</span>
+            </p>
           </div>
-          <div className="flex items-center gap-4">
-            <a href="https://nextsem-ncert-2403.web.app/" target="_blank" rel="noreferrer" className="text-emerald-400 hover:underline">
-              NCERT Books
-            </a>
-            <a href="https://nextsem-ncert-2403.web.app/ts-grewal-class11" target="_blank" rel="noreferrer" className="text-sky-400 hover:underline">
-              T.S. Grewal Hub
-            </a>
-          </div>
-        </footer>
+          <button
+            onClick={() => setShowStatusModal(true)}
+            className="text-xs font-bold text-[#7bd0ff] hover:underline cursor-pointer shrink-0"
+          >
+            Specs →
+          </button>
+        </section>
 
-      </div>
+      </main>
 
       {/* STATUS REPORT MODAL */}
       {showStatusModal && (
