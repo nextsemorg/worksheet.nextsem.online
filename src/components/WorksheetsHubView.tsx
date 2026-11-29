@@ -53,15 +53,14 @@ interface MasterWorkbookMeta {
 const MASTER_WORKBOOKS: MasterWorkbookMeta[] = [
   {
     classLevel: "Class 12",
-    subjectKeywords: ["chemistry ii", "chemistry 2"],
-    chapterCode: "lech202",
+    subjectKeywords: ["chemistry", "chem"],
     workbookPdf: "https://nextsem-ncert-2403.web.app/class12_chemistry_ch7_workbook.pdf",
     worksheetPdf: "https://nextsem-ncert-2403.web.app/class12_chemistry_ch7_worksheet.pdf",
     teacherPdf: "https://nextsem-ncert-2403.web.app/class12_chemistry_ch7_teacher_reference.pdf",
     title: "Unit 7: Alcohols, Phenols and Ethers (Master Interleaved Suite)",
     pages: 12,
     badge: "100% Zero-Waste · Model Entry & DIY",
-    description: "Full in-situ facing workbook facing NCERT lech202.pdf. Model benchmark answers, comprehensive IUPAC & mechanism tables, and 100% ruled student working spaces."
+    description: "Full in-situ facing workbook facing NCERT textbook (lech202.pdf). Model benchmark answers, comprehensive IUPAC & mechanism tables, and 100% ruled student working spaces."
   },
   {
     classLevel: "Class 12",
