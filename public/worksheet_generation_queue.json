@@ -1,0 +1,16 @@
+[
+  {
+    "id": "req-1796018886186-vla8m",
+    "timestamp": "2026-11-30T06:08:06.186Z",
+    "classGrade": "Class 10 (Secondary)",
+    "subject": "Science (English Medium)",
+    "chapterNumber": "2",
+    "chapterTitle": "Acids, Bases and Salts",
+    "sourcePdf": "jesc102.pdf",
+    "notes": "",
+    "status": "QUEUED",
+    "requestedBy": "Er. Manoj (GUI Studio)",
+    "outputPdf": null,
+    "teacherKeyPdf": null
+  }
+]

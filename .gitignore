@@ -41,3 +41,6 @@ yarn-error.log*
 next-env.d.ts
 
 .vercel
+
+# Rule 9 (GLOBAL.AGENTS.md): Exclude PDFs from Git/Firebase (store in Google Drive)
+*.pdf
