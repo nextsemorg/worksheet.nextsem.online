@@ -1,0 +1,13 @@
+﻿<svg viewBox="0 0 1024 1024" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1024" height="1024" fill="#060C18"/>
+  <!-- Outer rounded badge matching reference style -->
+  <rect x="212" y="190" width="600" height="470" rx="115" ry="115" fill="#0D1921" stroke="#00C875" stroke-width="26"/>
+  <!-- W in emerald green, S in crisp white -->
+  <text x="512" y="518" text-anchor="middle" font-family="'Segoe UI', 'Arial Black', Arial, sans-serif" font-weight="900" font-size="310" letter-spacing="-10">
+    <tspan fill="#00C875">W</tspan><tspan fill="#FFFFFF">S</tspan>
+  </text>
+  <!-- "by NextSem" underneath -->
+  <text x="512" y="772" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="82" letter-spacing="1">
+    <tspan fill="#94A3B8" font-weight="600">by </tspan><tspan fill="#FFFFFF">Next</tspan><tspan fill="#00C875">Sem</tspan>
+  </text>
+</svg>

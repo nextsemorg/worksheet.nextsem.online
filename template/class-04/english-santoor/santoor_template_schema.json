@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "class": "Class 4",
+    "subject": "English (Santoor)",
+    "unit": "Unit 1: My Land",
+    "chapterNumber": "1",
+    "chapterTitle": "Together We Can",
+    "textbookPdf": "c:\\Users\\Manoj\\nextsemorg\\ncert.nextsem.online\\public\\pdf\\Class 04\\English_Santoor\\desa101.pdf",
+    "referenceFormat": "https://nextsem-ncert-2403.web.app/class9_maths_ch13_workbook.pdf"
+  },
+  "sheets": [
+    {
+      "bookPage": "1",
+      "level": "Level: Easy",
+      "section": "Poem Recitation & Comprehension (Stanzas 1–2)",
+      "coreConcept": "Teamwork makes us strong and joyful. Helping each other keeps everyone united, win or lose.",
+      "questions": [
+        {
+          "qNo": "Q1 (True / False • 5 Marks)",
+          "marks": 5,
+          "type": "true_false",
+          "q": "Write [ T ] for True or [ F ] for False:\n(a) Together we stand, strong and tall. [   ]\n(b) Helping each other makes us fall. [   ]\n(c) Teamwork can overcome anything. [   ]\n(d) We should share only when we win. [   ]\n(e) A bond of trust is always there in a team. [   ]",
+          "hint": "Read the first two stanzas of 'Together We Can' carefully.",
+          "spaceLines": 0,
+          "solution": "(a) True  |  (b) False (we never fall)  |  (c) True  |  (d) False (win or lose, we always share)  |  (e) True"
+        },
+        {
+          "qNo": "Q2 (Fill in the Blanks • 5 Marks)",
+          "marks": 5,
+          "type": "fill_blanks",
+          "q": "Fill in the blanks using words from the poem:\n(a) Together we stand, strong and ________.\n(b) ________ aloud, we shout and sing.\n(c) With each hand ________, the goal is near.\n(d) Team ________ fills the air with cheer.\n(e) Together we shine, our ________ as one.",
+          "hint": "Look for rhyming words: tall, cheering, joined, spirit, hearts.",
+          "spaceLines": 1,
+          "solution": "(a) tall  |  (b) Cheering  |  (c) joined  |  (d) spirit  |  (e) hearts"
+        }
+      ]
+    },
+    {
+      "bookPage": "2",
+      "level": "Level: Moderate",
+      "section": "Vocabulary, Rhyming Words & Tick the Correct",
+      "coreConcept": "Identifying rhyming pairs, action words, and the value of Unity in Diversity (Darsana & Bokali).",
+      "questions": [
+        {
+          "qNo": "Q3 (Tick the Correct / MCQs • 4 Marks)",
+          "marks": 4,
+          "type": "mcq",
+          "q": "Tick (✓) the correct option:\n(a) What can overcome anything?  (i) Anger  (ii) Teamwork  (iii) Laziness\n(b) What brings the goal near?  (i) Joining hands  (ii) Fighting  (iii) Sleeping\n(c) Which word rhymes with 'sing'?  (i) share  (ii) anything  (iii) near\n(d) Who says 'We have different traditions, food, festivals, and languages'?  (i) Darsana  (ii) Chacha  (iii) Tara",
+          "hint": "Check the 'Let us Speak' dialogue between Darsana and Bokali.",
+          "spaceLines": 0,
+          "solution": "(a) (ii) Teamwork  |  (b) (i) Joining hands  |  (c) (ii) anything  |  (d) (i) Darsana"
+        },
+        {
+          "qNo": "Q4 (Match the Following • 4 Marks)",
+          "marks": 4,
+          "type": "match",
+          "q": "Match Column A with Column B:\n1. Together we stand        —   (A) we never fall\n2. Helping each other       —   (B) strong and tall\n3. Team spirit              —   (C) fills the air with cheer\n4. Unity in diversity       —   (D) different foods & languages, one heart",
+          "hint": "Pair each poem line or idea with its matching second half.",
+          "spaceLines": 2,
+          "solution": "1 → (B)  |  2 → (A)  |  3 → (C)  |  4 → (D)"
+        },
+        {
+          "qNo": "Q5 (Short Answer • 2 Marks)",
+          "marks": 2,
+          "type": "short_answer",
+          "q": "What happens when you join hands with your team? Why is helping each other important?",
+          "hint": "Think about how teamwork brings the goal closer and keeps everyone strong.",
+          "spaceLines": 3,
+          "solution": "When we join hands, our goal comes near and joy fills the team. Helping each other keeps us strong so we never fall."
+        }
+      ]
+    },
+    {
+      "bookPage": "3–4",
+      "level": "Level: Difficult → Most Difficult",
+      "section": "Creative Writing, HOTS & Draw & Color Activity",
+      "coreConcept": "Applying teamwork values to real-life situations and expressing creativity through drawing and writing.",
+      "questions": [
+        {
+          "qNo": "Q6 (Long Answer / HOTS • 5 Marks)",
+          "marks": 5,
+          "type": "long_answer",
+          "q": "Imagine you are the team leader of a group project, and two of your teammates disagreed with each other. What would you do to unite your team again?",
+          "hint": "Think about listening calmly, respecting both ideas, and reminding everyone of the team goal.",
+          "spaceLines": 5,
+          "solution": "I would listen to both teammates calmly, help them understand each other's point of view, combine their best ideas, and remind them that working together helps the whole team succeed."
+        },
+        {
+          "qNo": "Q7 (Draw & Color + Write • 5 Marks)",
+          "marks": 5,
+          "type": "draw_color",
+          "q": "Draw two friends holding hands under a bright rainbow, colour it neatly, and write 2 lines on 'Teamwork':",
+          "hint": "Use bright colours and write neat, complete sentences.",
+          "spaceLines": 2,
+          "isDrawBox": true,
+          "solution": "[Student draws two friends holding hands under a rainbow] Sample lines: Teamwork makes hard tasks easy and fun. Together we share, care, and win with joy."
+        }
+      ]
+    }
+  ]
+}
