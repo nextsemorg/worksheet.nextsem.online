@@ -82,7 +82,29 @@ const CLASS_OPTIONS: ClassOption[] = [
     badgeLabel: "Class 1",
     subjects: [
       { id: "c1-eng", name: "English (Mridang / मृदंग)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
-      { id: "c1-math", name: "Mathematics (Joyful-Mathematics / आनंदमय गणित)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
+      {
+        id: "c1-math",
+        name: "Mathematics (Joyful-Mathematics / आनंदमय गणित)",
+        subtitle: "Ch 10 Ready • Spiral Cover + A4 Sheets (worksheet.nextsem@gmail.com)",
+        accent: "#04AA6D",
+        available: true,
+        chapters: [
+          {
+            num: "Ch 10",
+            title: "How do I Spend my Day? (Student A4 Workbook)",
+            detail: "7 Pages • Spiral Cover + 6 NCERT A4 Sheets (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/1eoCllmMnRJIzY9I50urBMsZYjfAanvHN/view"
+          },
+          {
+            num: "Ch 10 Key",
+            title: "How do I Spend my Day? (Teacher Answer Key)",
+            detail: "7 Pages • Complete Solutions Key (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/1h9ZkG2TmX7Are6iHpH9wygbuhvKPyQr_/view"
+          }
+        ]
+      },
       { id: "c1-hindi", name: "Hindi (Sarangi / सारंगी)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
       { id: "c1-urdu", name: "Urdu (Shahnai / شہنائی)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] }
     ]
@@ -111,7 +133,29 @@ const CLASS_OPTIONS: ClassOption[] = [
           { num: "Ch 2", title: "Picture Reading", detail: "Worksheet in queue", available: false }
         ]
       },
-      { id: "c2-math", name: "Mathematics (Joyful-Mathematics / आनंदमय गणित)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
+      {
+        id: "c2-math",
+        name: "Mathematics (Joyful-Mathematics / आनंदमय गणित)",
+        subtitle: "Ch 10 Ready • Spiral Cover + A4 Sheets (worksheet.nextsem@gmail.com)",
+        accent: "#0284c7",
+        available: true,
+        chapters: [
+          {
+            num: "Ch 10",
+            title: "Fun at the Fair (Student A4 Workbook)",
+            detail: "11 Pages • Spiral Cover + 10 NCERT A4 Sheets (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/1jr_qzIVac4IXaZTc8e0GQu_GUKxJtjl3/view"
+          },
+          {
+            num: "Ch 10 Key",
+            title: "Fun at the Fair (Teacher Answer Key)",
+            detail: "11 Pages • Complete Solutions Key (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/1-_C79Z3gM7LjWOyRIRX33Ic71mM8HBNc/view"
+          }
+        ]
+      },
       { id: "c2-hindi", name: "Hindi (Sarangi / सारंगी)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
       { id: "c2-urdu", name: "Urdu (Shahnai / شہنائی)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] }
     ]
@@ -122,7 +166,29 @@ const CLASS_OPTIONS: ClassOption[] = [
     mainLabel: "3",
     badgeLabel: "Class 3",
     subjects: [
-      { id: "c3-math", name: "Mathematics (Maths Mela / गणित मेला)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
+      {
+        id: "c3-math",
+        name: "Mathematics (Maths Mela / गणित मेला)",
+        subtitle: "Ch 10 Ready • Spiral Cover + A4 Sheets (worksheet.nextsem@gmail.com)",
+        accent: "#d97706",
+        available: true,
+        chapters: [
+          {
+            num: "Ch 10",
+            title: "Fun at Class Party! (Student A4 Workbook)",
+            detail: "11 Pages • Spiral Cover + 10 NCERT A4 Sheets (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/1dtVvsfv2xfA4ZvvDreqRoy7vQ7FZhiiv/view"
+          },
+          {
+            num: "Ch 10 Key",
+            title: "Fun at Class Party! (Teacher Answer Key)",
+            detail: "11 Pages • Complete Solutions Key (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/1o9CjPNyvooT78fjjDlJ1A25aLJvbruSb/view"
+          }
+        ]
+      },
       { id: "c3-eng", name: "English (Santoor / सन्तूर)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
       { id: "c3-hindi", name: "Hindi (Veena / वीणा)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
       { id: "c3-evs", name: "The World Around Us / Our Wondrous World", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
@@ -174,7 +240,20 @@ const CLASS_OPTIONS: ClassOption[] = [
           { num: "Ch 7", title: "The Cleanest Village", detail: "Google Drive Student & Key A4 PDF", available: true, url: DRIVE_CLASS_04 },
           { num: "Ch 8", title: "Weigh It, Pour It", detail: "Google Drive Student & Key A4 PDF", available: true, url: DRIVE_CLASS_04 },
           { num: "Ch 9", title: "Equal Groups", detail: "Google Drive Student & Key A4 PDF", available: true, url: DRIVE_CLASS_04 },
-          { num: "Ch 10", title: "Elephants, Tigers and Leopards", detail: "Google Drive Student & Key A4 PDF", available: true, url: DRIVE_CLASS_04 },
+          {
+            num: "Ch 10",
+            title: "Elephants, Tigers, and Leopards (Student A4 Workbook)",
+            detail: "13 Pages • Spiral Cover + 12 NCERT A4 Sheets (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/1q-S6nOqAXFmqCpDXDMq30ZKNo3sITAUM/view"
+          },
+          {
+            num: "Ch 10 Key",
+            title: "Elephants, Tigers, and Leopards (Teacher Answer Key)",
+            detail: "13 Pages • Complete Solutions Key (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/1jwbHNcNuD-Qr8sitc3nbIDEbWHl8_85c/view"
+          },
           { num: "Ch 11", title: "Fun with Symmetry", detail: "Google Drive Student & Key A4 PDF", available: true, url: DRIVE_CLASS_04 },
           { num: "Ch 12", title: "Clocks and Calendar", detail: "Google Drive Student & Key A4 PDF", available: true, url: DRIVE_CLASS_04 },
           { num: "Ch 13", title: "Transport Museum", detail: "Google Drive Student & Key A4 PDF", available: true, url: DRIVE_CLASS_04 },
@@ -212,7 +291,29 @@ const CLASS_OPTIONS: ClassOption[] = [
     mainLabel: "5",
     badgeLabel: "Class 5",
     subjects: [
-      { id: "c5-math", name: "Mathematics (Math Mela / गणित मेला)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
+      {
+        id: "c5-math",
+        name: "Mathematics (Math Mela / गणित मेला)",
+        subtitle: "Ch 10 Ready • Spiral Cover + A4 Sheets (worksheet.nextsem@gmail.com)",
+        accent: "#e11d48",
+        available: true,
+        chapters: [
+          {
+            num: "Ch 10",
+            title: "Symmetrical Designs (Student A4 Workbook)",
+            detail: "7 Pages • Spiral Cover + 6 NCERT A4 Sheets (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/1v3ye8ykcPV0OuFmIELHWV4dBtOzRGlQz/view"
+          },
+          {
+            num: "Ch 10 Key",
+            title: "Symmetrical Designs (Teacher Answer Key)",
+            detail: "7 Pages • Complete Solutions Key (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/1rvbjgNUxmEMg0EPTozhCIOY8rnShdmg-/view"
+          }
+        ]
+      },
       { id: "c5-eng", name: "English (Santoor / संतूर)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
       { id: "c5-hindi", name: "Hindi (Veena / वीणा)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
       { id: "c5-evs", name: "The World Around Us / Looking Around", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
