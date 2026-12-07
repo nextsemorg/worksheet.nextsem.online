@@ -580,6 +580,46 @@ const CLASS_OPTIONS: ClassOption[] = [
         ]
       }
     ]
+  },
+  {
+    id: "class-ca",
+    topLabel: "Daily",
+    mainLabel: "CA",
+    badgeLabel: "Current Affairs",
+    subjects: [
+      {
+        id: "ca-ie",
+        name: "The Indian Express — Editorial OneNote Worksheets",
+        subtitle: "1 Edition Ready • OneNote + XP-Pen (nextsem.ca@gmail.com Drive)",
+        accent: "#b91c1c",
+        available: true,
+        chapters: [
+          {
+            num: "07 Dec",
+            title: "IE Delhi 07-12-2026 — Page 8 Editorial OneNote Worksheet",
+            detail: "3-Page XP-Pen Worksheet + Vocab + Mains + Clip (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/10zROCNluXA1hrR4whWKqFU-zoN8kZXuW/view"
+          }
+        ]
+      },
+      {
+        id: "ca-4news",
+        name: "4-Newspaper Combined Editorial Digest",
+        subtitle: "The Hindu, Indian Express, TOI & Hindustan Times",
+        accent: "#04AA6D",
+        available: true,
+        chapters: [
+          {
+            num: "08 Dec",
+            title: "Daily 4-Newspaper OneNote Worksheet (2026-12-08)",
+            detail: "Combined Editorial + Vocab + UPSC Box (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/1V_9exZd__WIjSLILoQX2lcPDnjTfFS9M/view"
+          }
+        ]
+      }
+    ]
   }
 ];
 
@@ -605,8 +645,8 @@ export default function HomeTabsClient() {
       const m = chParam.match(/^c(\d+)-/i);
       const targetClassNum = classParam || (m ? m[1] : "");
       if (targetClassNum) {
-        const clsObj = CLASS_OPTIONS.find((c) => c.id === `class-${targetClassNum}`);
-        if (clsObj && clsObj.subjects.some((s) => s.available)) {
+        const clsObj = CLASS_OPTIONS.find((c) => c.id === `class-${targetClassNum.toLowerCase()}`);
+        if (clsObj) {
           setSelectedClassId(clsObj.id);
           const matchedSubj = clsObj.subjects.find(
             (s) => s.available && chParam.toLowerCase().startsWith(s.id.toLowerCase())
