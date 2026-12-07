@@ -1,0 +1,818 @@
+{
+  "generatedAt": "2026-12-07T12:06:55.228Z",
+  "note": "Worksheets are saved at worksheet.nextsem@gmail.com Google Drive and served via worksheet.nextsem.online",
+  "totalPendingSubjects": 117,
+  "classes": [
+    {
+      "id": "class-1",
+      "classLabel": "Class 1",
+      "readySubjects": 0,
+      "pendingSubjectsCount": 4,
+      "pendingSubjects": [
+        {
+          "id": "c1-eng",
+          "name": "English (Mridang / मृदंग)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c1-math",
+          "name": "Mathematics (Joyful-Mathematics / आनंदमय गणित)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c1-hindi",
+          "name": "Hindi (Sarangi / सारंगी)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c1-urdu",
+          "name": "Urdu (Shahnai / شہنائی)",
+          "status": "Full Subject Pending"
+        }
+      ],
+      "partialSubjects": []
+    },
+    {
+      "id": "class-2",
+      "classLabel": "Class 2",
+      "readySubjects": 1,
+      "pendingSubjectsCount": 3,
+      "pendingSubjects": [
+        {
+          "id": "c2-math",
+          "name": "Mathematics (Joyful-Mathematics / आनंदमय गणित)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c2-hindi",
+          "name": "Hindi (Sarangi / सारंगी)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c2-urdu",
+          "name": "Urdu (Shahnai / شہنائی)",
+          "status": "Full Subject Pending"
+        }
+      ],
+      "partialSubjects": [
+        {
+          "id": "c2-eng",
+          "name": "English (Mridang / मृदंग)",
+          "pendingChapters": [
+            {
+              "num": "Ch 1",
+              "title": "My Bicycle"
+            },
+            {
+              "num": "Ch 2",
+              "title": "Picture Reading"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "class-3",
+      "classLabel": "Class 3",
+      "readySubjects": 0,
+      "pendingSubjectsCount": 7,
+      "pendingSubjects": [
+        {
+          "id": "c3-math",
+          "name": "Mathematics (Maths Mela / गणित मेला)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c3-eng",
+          "name": "English (Santoor / सन्तूर)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c3-hindi",
+          "name": "Hindi (Veena / वीणा)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c3-evs",
+          "name": "The World Around Us / Our Wondrous World",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c3-arts",
+          "name": "Arts",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c3-pe",
+          "name": "Physical Education and Well Being",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c3-urdu",
+          "name": "Urdu",
+          "status": "Full Subject Pending"
+        }
+      ],
+      "partialSubjects": []
+    },
+    {
+      "id": "class-4",
+      "classLabel": "Class 4",
+      "readySubjects": 3,
+      "pendingSubjectsCount": 4,
+      "pendingSubjects": [
+        {
+          "id": "c4-hindi",
+          "name": "Hindi (Veena / वीणा)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c4-arts",
+          "name": "Arts",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c4-pe",
+          "name": "Physical Education and Well Being",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c4-urdu",
+          "name": "Urdu",
+          "status": "Full Subject Pending"
+        }
+      ],
+      "partialSubjects": []
+    },
+    {
+      "id": "class-5",
+      "classLabel": "Class 5",
+      "readySubjects": 0,
+      "pendingSubjectsCount": 7,
+      "pendingSubjects": [
+        {
+          "id": "c5-math",
+          "name": "Mathematics (Math Mela / गणित मेला)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c5-eng",
+          "name": "English (Santoor / संतूर)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c5-hindi",
+          "name": "Hindi (Veena / वीणा)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c5-evs",
+          "name": "The World Around Us / Looking Around",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c5-arts",
+          "name": "Arts",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c5-pe",
+          "name": "Physical Education and Well Being",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c5-urdu",
+          "name": "Urdu",
+          "status": "Full Subject Pending"
+        }
+      ],
+      "partialSubjects": []
+    },
+    {
+      "id": "class-6",
+      "classLabel": "Class 6",
+      "readySubjects": 0,
+      "pendingSubjectsCount": 10,
+      "pendingSubjects": [
+        {
+          "id": "c6-math",
+          "name": "Mathematics (Ganita Prakash / गणित प्रकाश)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c6-sci",
+          "name": "Science (Curiosity / जिज्ञासा)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c6-sst",
+          "name": "Social Science (Exploring Society: India and Beyond)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c6-eng",
+          "name": "English (Poorvi / पूर्वी)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c6-hindi",
+          "name": "Hindi (Malhar / मल्हार)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c6-sanskrit",
+          "name": "Sanskrit",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c6-arts",
+          "name": "Arts",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c6-pe",
+          "name": "Physical Education and Well Being",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c6-voc",
+          "name": "Vocational Education",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c6-urdu",
+          "name": "Urdu",
+          "status": "Full Subject Pending"
+        }
+      ],
+      "partialSubjects": []
+    },
+    {
+      "id": "class-7",
+      "classLabel": "Class 7",
+      "readySubjects": 2,
+      "pendingSubjectsCount": 8,
+      "pendingSubjects": [
+        {
+          "id": "c7-math",
+          "name": "Mathematics (Ganita Prakash Part I & II)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c7-eng",
+          "name": "English (Poorvi / पूर्वी)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c7-hindi",
+          "name": "Hindi (Malhar / मल्हार)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c7-sanskrit",
+          "name": "Sanskrit",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c7-arts",
+          "name": "Arts",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c7-pe",
+          "name": "Physical Education and Well Being",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c7-voc",
+          "name": "Vocational Education",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c7-urdu",
+          "name": "Urdu",
+          "status": "Full Subject Pending"
+        }
+      ],
+      "partialSubjects": [
+        {
+          "id": "c7-sci",
+          "name": "Vigyan / Science (Curiosity / जिज्ञासा)",
+          "pendingChapters": [
+            {
+              "num": "Ch 1",
+              "title": "The Ever-Evolving World of Science"
+            },
+            {
+              "num": "Ch 10",
+              "title": "Respiration in Organisms"
+            }
+          ]
+        },
+        {
+          "id": "c7-sst",
+          "name": "Social Science (समाज का अध्ययन: भारत और उसके आगे)",
+          "pendingChapters": [
+            {
+              "num": "Part 2 Ch 1",
+              "title": "Medieval Society & Kingdoms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "class-8",
+      "classLabel": "Class 8",
+      "readySubjects": 0,
+      "pendingSubjectsCount": 10,
+      "pendingSubjects": [
+        {
+          "id": "c8-math",
+          "name": "Mathematics (Ganita Prakash / गणित प्रकाश)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c8-sci",
+          "name": "Science (Vigyan)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c8-sst",
+          "name": "Social Science (Exploring Society: India and Beyond)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c8-eng",
+          "name": "English (Honeydew & It So Happened)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c8-hindi",
+          "name": "Hindi (Vasant & Bharat Ki Khoj)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c8-sanskrit",
+          "name": "Sanskrit",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c8-arts",
+          "name": "Arts",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c8-pe",
+          "name": "Physical Education and Well Being",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c8-voc",
+          "name": "Vocational Education",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c8-urdu",
+          "name": "Urdu",
+          "status": "Full Subject Pending"
+        }
+      ],
+      "partialSubjects": []
+    },
+    {
+      "id": "class-9",
+      "classLabel": "Class 9",
+      "readySubjects": 2,
+      "pendingSubjectsCount": 9,
+      "pendingSubjects": [
+        {
+          "id": "c9-eng",
+          "name": "English (Kaveri / Beehive & Moments)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c9-hindi",
+          "name": "Hindi (गंगा / Kshitij & Kritika)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c9-sst",
+          "name": "Social Science (Understanding Society)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c9-sanskrit",
+          "name": "Sanskrit",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c9-arts",
+          "name": "Arts",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c9-urdu",
+          "name": "Urdu",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c9-pe",
+          "name": "Physical Education and Well Being",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c9-ict",
+          "name": "ICT",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c9-skill",
+          "name": "Skill Education",
+          "status": "Full Subject Pending"
+        }
+      ],
+      "partialSubjects": [
+        {
+          "id": "c9-math",
+          "name": "Mathematics (Ganita Manjari Part I & II)",
+          "pendingChapters": [
+            {
+              "num": "Ch 2",
+              "title": "Polynomials"
+            }
+          ]
+        },
+        {
+          "id": "c9-sci",
+          "name": "Science (Exploration)",
+          "pendingChapters": [
+            {
+              "num": "Ch 1",
+              "title": "Matter in Our Surroundings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "class-10",
+      "classLabel": "Class 10",
+      "readySubjects": 0,
+      "pendingSubjectsCount": 9,
+      "pendingSubjects": [
+        {
+          "id": "c10-math",
+          "name": "Mathematics",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c10-sci",
+          "name": "Science",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c10-vigyan",
+          "name": "विज्ञान (Vigyan - Hindi)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c10-sst",
+          "name": "Social Science",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c10-eng",
+          "name": "English (First Flight & Footprints)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c10-hindi",
+          "name": "Hindi (क्षितिज एवं कृतिका)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c10-sanskrit",
+          "name": "Sanskrit",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c10-urdu",
+          "name": "Urdu",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c10-hpe",
+          "name": "Health and Physical Education",
+          "status": "Full Subject Pending"
+        }
+      ],
+      "partialSubjects": []
+    },
+    {
+      "id": "class-11",
+      "classLabel": "Class 11",
+      "readySubjects": 2,
+      "pendingSubjectsCount": 23,
+      "pendingSubjects": [
+        {
+          "id": "c11-eco",
+          "name": "Economics (Statistics & Indian Economic Development)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c11-math",
+          "name": "Mathematics",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c11-phy",
+          "name": "Physics",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c11-chem",
+          "name": "Chemistry",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c11-bio",
+          "name": "Biology",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c11-bst",
+          "name": "Business Studies",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c11-cs",
+          "name": "Computer Science",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c11-eng",
+          "name": "English Core (Hornbill & Snapshots)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c11-pol",
+          "name": "Political Science",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c11-geo",
+          "name": "Geography",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c11-sanskrit",
+          "name": "Sanskrit",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c11-psy",
+          "name": "Psychology",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c11-hindi",
+          "name": "Hindi",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c11-soc",
+          "name": "Sociology",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c11-urdu",
+          "name": "Urdu",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c11-home",
+          "name": "Home Science",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c11-cwt",
+          "name": "Creative Writing and Translation",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c11-fine",
+          "name": "Fine Art",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c11-ip",
+          "name": "Informatics Practices",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c11-hpe",
+          "name": "Health and Physical Education",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c11-bio-tech",
+          "name": "Biotechnology",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c11-sangeet",
+          "name": "Sangeet",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c11-ktpi",
+          "name": "Knowledge Traditions Practices of India",
+          "status": "Full Subject Pending"
+        }
+      ],
+      "partialSubjects": [
+        {
+          "id": "c11-acc",
+          "name": "Accountancy (Financial Accounting)",
+          "pendingChapters": [
+            {
+              "num": "Ch 3",
+              "title": "Recording of Transactions - I"
+            },
+            {
+              "num": "Ch 4",
+              "title": "Recording of Transactions - II"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "class-12",
+      "classLabel": "Class 12",
+      "readySubjects": 2,
+      "pendingSubjectsCount": 22,
+      "pendingSubjects": [
+        {
+          "id": "c12-math",
+          "name": "Mathematics",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c12-phy",
+          "name": "Physics",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c12-chem",
+          "name": "Chemistry",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c12-bio",
+          "name": "Biology",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c12-cs",
+          "name": "Computer Science",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c12-eng",
+          "name": "English Core",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c12-acc",
+          "name": "Accountancy",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c12-bst",
+          "name": "Business Studies",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c12-eco",
+          "name": "Economics",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c12-geo",
+          "name": "Geography (भूगोल)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c12-pol",
+          "name": "Political Science (समकालीन विश्व राजनीति)",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c12-sanskrit",
+          "name": "Sanskrit",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c12-hindi",
+          "name": "Hindi",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c12-psy",
+          "name": "Psychology",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c12-soc",
+          "name": "Sociology",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c12-home",
+          "name": "Home Science",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c12-urdu",
+          "name": "Urdu",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c12-cwt",
+          "name": "Creative Writing & Translation",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c12-fine",
+          "name": "Fine Art",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c12-ip",
+          "name": "Informatics Practices",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c12-biotech",
+          "name": "Biotechnology",
+          "status": "Full Subject Pending"
+        },
+        {
+          "id": "c12-sangeet",
+          "name": "Sangeet",
+          "status": "Full Subject Pending"
+        }
+      ],
+      "partialSubjects": [
+        {
+          "id": "c12-hist-en",
+          "name": "History — Themes in Indian History (English Medium)",
+          "pendingChapters": [
+            {
+              "num": "Ch 2",
+              "title": "Kings, Farmers and Towns"
+            },
+            {
+              "num": "Ch 11",
+              "title": "Mahatma Gandhi and the Nationalist Movement"
+            }
+          ]
+        },
+        {
+          "id": "c12-hist-hi",
+          "name": "History — भारतीय इतिहास के कुछ विषय (Hindi Medium)",
+          "pendingChapters": [
+            {
+              "num": "अध्याय 2",
+              "title": "राजा, किसान और नगर"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "college-bca",
+      "classLabel": "IGNOU BCA",
+      "readySubjects": 0,
+      "pendingSubjectsCount": 1,
+      "pendingSubjects": [
+        {
+          "id": "bca-all",
+          "name": "C, C++, Java & DBMS Lab Worksheets",
+          "status": "Full Subject Pending"
+        }
+      ],
+      "partialSubjects": []
+    },
+    {
+      "id": "grammar",
+      "classLabel": "Grammar",
+      "readySubjects": 1,
+      "pendingSubjectsCount": 0,
+      "pendingSubjects": [],
+      "partialSubjects": []
+    }
+  ]
+}
