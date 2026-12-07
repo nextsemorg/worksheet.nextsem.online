@@ -590,7 +590,7 @@ const CLASS_OPTIONS: ClassOption[] = [
       {
         id: "ca-ie",
         name: "The Indian Express — Editorial OneNote Worksheets",
-        subtitle: "1 Edition Ready • OneNote + XP-Pen (nextsem.ca@gmail.com Drive)",
+        subtitle: "1 Edition Ready • OneNote + XP-Pen (worksheet.nextsem@gmail.com Drive)",
         accent: "#b91c1c",
         available: true,
         chapters: [
@@ -599,7 +599,7 @@ const CLASS_OPTIONS: ClassOption[] = [
             title: "IE Delhi 07-12-2026 — Page 8 Editorial OneNote Worksheet",
             detail: "3-Page XP-Pen Worksheet + Vocab + Mains + Clip (Google Drive)",
             available: true,
-            url: "https://drive.google.com/file/d/10zROCNluXA1hrR4whWKqFU-zoN8kZXuW/view"
+            url: "https://drive.google.com/file/d/1wfkNsrCF-jFB6GDOeqafNM_Kzen8nPQ_/view"
           }
         ]
       },
