@@ -602,22 +602,6 @@ const CLASS_OPTIONS: ClassOption[] = [
             url: "https://drive.google.com/file/d/1wfkNsrCF-jFB6GDOeqafNM_Kzen8nPQ_/view"
           }
         ]
-      },
-      {
-        id: "ca-4news",
-        name: "4-Newspaper Combined Editorial Digest",
-        subtitle: "The Hindu, Indian Express, TOI & Hindustan Times",
-        accent: "#04AA6D",
-        available: true,
-        chapters: [
-          {
-            num: "08 Dec",
-            title: "Daily 4-Newspaper OneNote Worksheet (2026-12-08)",
-            detail: "Combined Editorial + Vocab + UPSC Box (Google Drive)",
-            available: true,
-            url: "https://drive.google.com/file/d/1XqrU578OevG-mAgmJfrIMVUBxiiBlpgM/view"
-          }
-        ]
       }
     ]
   }
