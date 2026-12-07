@@ -615,7 +615,7 @@ const CLASS_OPTIONS: ClassOption[] = [
             title: "Daily 4-Newspaper OneNote Worksheet (2026-12-08)",
             detail: "Combined Editorial + Vocab + UPSC Box (Google Drive)",
             available: true,
-            url: "https://drive.google.com/file/d/1V_9exZd__WIjSLILoQX2lcPDnjTfFS9M/view"
+            url: "https://drive.google.com/file/d/1XqrU578OevG-mAgmJfrIMVUBxiiBlpgM/view"
           }
         ]
       }
