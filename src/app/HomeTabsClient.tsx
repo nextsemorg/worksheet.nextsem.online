@@ -697,10 +697,10 @@ const CLASS_OPTIONS: ClassOption[] = [
         chapters: [
           {
             num: "07 Dec",
-            title: "IE Delhi 07-12-2026 — Page 8 Editorial OneNote Worksheet",
-            detail: "3-Page XP-Pen Worksheet + Vocab + Mains + Clip (Google Drive)",
+            title: "IE Delhi 07-12-2026 — Half-A4 Article + 1.5p A4 Notes Worksheet",
+            detail: "16-Page XP-Pen Worksheet (0.5 A4 Article + 1.5 A4 Notes per section)",
             available: true,
-            url: "https://drive.google.com/file/d/1wfkNsrCF-jFB6GDOeqafNM_Kzen8nPQ_/view"
+            url: "https://drive.google.com/file/d/1cx9FI1irEvZK_L2WfALbq7l0CwPWmVDS/view"
           }
         ]
       }
@@ -734,7 +734,7 @@ export default function HomeTabsClient() {
         if (clsObj) {
           setSelectedClassId(clsObj.id);
           const matchedSubj = clsObj.subjects.find(
-            (s) => s.available && chParam.toLowerCase().startsWith(s.id.toLowerCase())
+            (s) => s.available && (chParam ? chParam.toLowerCase().startsWith(s.id.toLowerCase()) : targetClassNum.toLowerCase() === "ca")
           );
           if (matchedSubj) setSelectedSubjectId(matchedSubj.id);
         }
