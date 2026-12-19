@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
+import Link from "next/link";
 import {
   Sparkles,
   Sun,
@@ -14,7 +15,8 @@ import {
   ExternalLink,
   FileText,
   Clock,
-  CheckCircle2
+  CheckCircle2,
+  LayoutTemplate
 } from "lucide-react";
 import WorksheetGeneratorModal from "@/components/WorksheetGeneratorModal";
 
@@ -85,24 +87,49 @@ const CLASS_OPTIONS: ClassOption[] = [
       {
         id: "c1-math",
         name: "Mathematics (Joyful-Mathematics / आनंदमय गणित)",
-        subtitle: "Ch 10 Ready • Spiral Cover + A4 Sheets (worksheet.nextsem@gmail.com)",
+        subtitle: "Ch 1 & Ch 10 Ready • Spiral Cover + Diagram-Rich A4 Sheets (worksheet.nextsem@gmail.com)",
         accent: "#04AA6D",
         available: true,
         chapters: [
           {
-            num: "Ch 10",
+            num: "🐱 Ch 1",
+            title: "Finding the Furry Cat! — Pre-number Concepts (Student A4 Workbook)",
+            detail: "9 Pages • Spiral Cover + 8 Diagram-Rich A4 Sheets (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/drive/folders/1GS-KYYjhqQtvkYSEt2asZz2SxgfTr8sM"
+          },
+          {
+            num: "🐱 Ch 1 Key",
+            title: "Finding the Furry Cat! — Pre-number Concepts (Teacher Answer Key)",
+            detail: "9 Pages • Complete Visual Solutions Key (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/1N9_5i9lWW1TkMS9Y-my9KQwJFymBGQTv/view"
+          },
+          { num: "📏 Ch 2", title: "What is Long? What is Round? (Shapes)", detail: "Worksheet in queue — Coming Soon", available: false },
+          { num: "🥭 Ch 3", title: "Mango Treat (Numbers 1 to 9)", detail: "Worksheet in queue — Coming Soon", available: false },
+          { num: "🔟 Ch 4", title: "Making 10 (Numbers 10 to 20)", detail: "Worksheet in queue — Coming Soon", available: false },
+          { num: "➕ Ch 5", title: "How Many? (Addition & Subtraction of Single Digit Numbers)", detail: "Worksheet in queue — Coming Soon", available: false },
+          { num: "🥕 Ch 6", title: "Vegetable Farm (Addition & Subtraction up to 20)", detail: "Worksheet in queue — Coming Soon", available: false },
+          { num: "👪 Ch 7", title: "Lina’s Family (Measurement)", detail: "Worksheet in queue — Coming Soon", available: false },
+          { num: "🔢 Ch 8", title: "Fun with Numbers (Numbers 21 to 99)", detail: "Worksheet in queue — Coming Soon", available: false },
+          { num: "🎨 Ch 9", title: "Utsav (Patterns)", detail: "Worksheet in queue — Coming Soon", available: false },
+          {
+            num: "☀️ Ch 10",
             title: "How do I Spend my Day? (Student A4 Workbook)",
             detail: "7 Pages • Spiral Cover + 6 NCERT A4 Sheets (Google Drive)",
             available: true,
             url: "https://drive.google.com/file/d/1eoCllmMnRJIzY9I50urBMsZYjfAanvHN/view"
           },
           {
-            num: "Ch 10 Key",
+            num: "☀️ Ch 10 Key",
             title: "How do I Spend my Day? (Teacher Answer Key)",
             detail: "7 Pages • Complete Solutions Key (Google Drive)",
             available: true,
             url: "https://drive.google.com/file/d/1h9ZkG2TmX7Are6iHpH9wygbuhvKPyQr_/view"
-          }
+          },
+          { num: "✖️ Ch 11", title: "How Many Times? (Multiplication)", detail: "Worksheet in queue — Coming Soon", available: false },
+          { num: "🪙 Ch 12", title: "How Much Can We Spend? (Money)", detail: "Worksheet in queue — Coming Soon", available: false },
+          { num: "🧸 Ch 13", title: "So Many Toys (Data Handling)", detail: "Worksheet in queue — Coming Soon", available: false }
         ]
       },
       { id: "c1-hindi", name: "Hindi (Sarangi / सारंगी)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
@@ -418,7 +445,7 @@ const CLASS_OPTIONS: ClassOption[] = [
       {
         id: "c9-math",
         name: "Mathematics (Ganita Manjari Part I & II)",
-        subtitle: "2 Chapters Ready • Google Drive A4 Workbooks",
+        subtitle: "3 Chapters Ready • Google Drive A4 Workbooks",
         accent: "#8b5cf6",
         available: true,
         chapters: [
@@ -436,6 +463,13 @@ const CLASS_OPTIONS: ClassOption[] = [
             detail: "61p Complete A4 Workbook (Google Drive)",
             available: true,
             url: "https://drive.google.com/file/d/1ml8eXZwbURVHwDEFx3sNe6CEve6sdKiu/view"
+          },
+          {
+            num: "Ch 14",
+            title: "Math of Space: Surface Area & Volume (Part II)",
+            detail: "16p Complete A4 Workbook + 75 Qs (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/1JkYJNf43YCjpuNo0O9W4wRLXcZnKRtRq/view"
           }
         ]
       },
@@ -474,7 +508,22 @@ const CLASS_OPTIONS: ClassOption[] = [
     badgeLabel: "Class 10",
     subjects: [
       { id: "c10-math", name: "Mathematics", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
-      { id: "c10-sci", name: "Science", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
+      {
+        id: "c10-sci",
+        name: "Science (Biology Ch 5–8 Diagrams Atlas)",
+        subtitle: "Bilingual A4 Diagrams (English + हिन्दी) • Google Drive PDF",
+        accent: "#10b981",
+        available: true,
+        chapters: [
+          {
+            num: "Ch 5–8",
+            title: "CBSE Biology Diagrams, Labels & Functions (Top: English, Bottom: हिन्दी)",
+            detail: "20-Page A4 Bilingual Atlas • 19 Official NCERT Diagrams (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/1fZoJ1M9uy35wwJdnB_ys6JwjmmhkjKFy/view"
+          }
+        ]
+      },
       { id: "c10-vigyan", name: "विज्ञान (Vigyan - Hindi)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
       { id: "c10-sst", name: "Social Science", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
       { id: "c10-eng", name: "English (First Flight & Footprints)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
@@ -585,8 +634,8 @@ const CLASS_OPTIONS: ClassOption[] = [
     subjects: [
       {
         id: "c12-hist-en",
-        name: "History — Themes in Indian History (English Medium)",
-        subtitle: "2 Chapters Ready • Google Drive A4 Workbooks",
+        name: "History — Themes in Indian History (English & Bilingual)",
+        subtitle: "3 Chapters Ready • Google Drive A4 Workbooks",
         accent: "#f59e0b",
         available: true,
         chapters: [
@@ -605,7 +654,14 @@ const CLASS_OPTIONS: ClassOption[] = [
             available: true,
             url: "https://drive.google.com/file/d/1VjjvLVltgbmV-WD3MQ7jzO6S3H9tx0k3/view"
           },
-          { num: "Ch 11", title: "Mahatma Gandhi and the Nationalist Movement", detail: "Worksheet in queue", available: false }
+          { num: "Ch 11", title: "Mahatma Gandhi and the Nationalist Movement", detail: "Worksheet in queue", available: false },
+          {
+            num: "Part 3 Ch 4",
+            title: "Framing the Constitution / संविधान का निर्माण (Bilingual Qs + Answer Space)",
+            detail: "12p A4 Top-English / Bottom-Hindi Questions Only (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/1P_nYm0qjWBZsRcR7A6jKTYJc8DHNIg2l/view"
+          }
         ]
       },
       {
@@ -818,6 +874,19 @@ export default function HomeTabsClient() {
           </div>
 
           <div className="flex items-center gap-2">
+            <Link
+              href="/templates"
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border text-xs font-bold transition-colors"
+              style={{
+                background: "var(--bg-card)",
+                borderColor: "var(--border-color)",
+                color: "var(--text-primary)"
+              }}
+            >
+              <LayoutTemplate className="w-3.5 h-3.5 text-[#10b981]" />
+              <span className="hidden sm:inline">Templates</span>
+            </Link>
+
             <button
               type="button"
               onClick={() => setGeneratorOpen(true)}
