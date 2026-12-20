@@ -51,7 +51,7 @@ function getOfficialNcertCoverUrl(classId: string, subjectName: string): string 
   return hit ? `https://ncert.nic.in/textbook/pdf/${hit[1]}cc.jpg` : null;
 }
 
-interface ChapterRow {
+export interface ChapterRow {
   num: string;
   title: string;
   detail: string;
@@ -59,7 +59,7 @@ interface ChapterRow {
   url?: string;
 }
 
-interface SubjectRow {
+export interface SubjectRow {
   id: string;
   name: string;
   subtitle: string;
@@ -68,7 +68,7 @@ interface SubjectRow {
   chapters: ChapterRow[];
 }
 
-interface ClassOption {
+export interface ClassOption {
   id: string;
   topLabel: string;
   mainLabel: string;
@@ -76,7 +76,7 @@ interface ClassOption {
   subjects: SubjectRow[];
 }
 
-const CLASS_OPTIONS: ClassOption[] = [
+export const CLASS_OPTIONS: ClassOption[] = [
   {
     id: "class-1",
     topLabel: "Grade",

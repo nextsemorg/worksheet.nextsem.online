@@ -1,15 +1,4 @@
-import Link from "next/link";
-
-interface TemplateCard {
-  id: string;
-  subject: string;
-  classes: string;
-  folder: string;
-  file: string;
-  format: string;
-  specs: string[];
-  previewImg?: string;
-}
+import TemplatesClient, { type TemplateCard } from "./TemplatesClient";
 
 const TEMPLATES: TemplateCard[] = [
   {
@@ -138,81 +127,5 @@ const TEMPLATES: TemplateCard[] = [
 ];
 
 export default function TemplatesPage() {
-  return (
-    <main className="min-h-screen bg-[#080c14] text-slate-100 px-4 py-6 sm:px-8">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4 mb-6">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-emerald-400">
-              NextSem Worksheet Architecture
-            </p>
-            <h1 className="text-2xl sm:text-3xl font-black mt-1">
-              Subject-Wise Worksheet Templates &amp; Formats
-            </h1>
-            <p className="text-sm text-slate-400 mt-1">
-              Har subject ka folder path, page format (2-Up / Full A4), aur visual preview.
-            </p>
-          </div>
-          <Link
-            href="/"
-            className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition-colors"
-          >
-            ← Back to Worksheets
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {TEMPLATES.map((t) => (
-            <section
-              key={t.id}
-              className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 flex flex-col justify-between gap-4"
-            >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                  <span className="text-xs font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                    {t.classes}
-                  </span>
-                </div>
-                <h2 className="text-lg font-black text-white">{t.subject}</h2>
-                <div className="mt-2 space-y-1 text-xs text-slate-300">
-                  <div>
-                    <span className="font-bold text-slate-400">Folder: </span>
-                    <code className="bg-slate-800 px-1.5 py-0.5 rounded text-sky-300 break-all">
-                      {t.folder}
-                    </code>
-                  </div>
-                  <div>
-                    <span className="font-bold text-slate-400">Template File: </span>
-                    <code className="bg-slate-800 px-1.5 py-0.5 rounded text-amber-300 break-all">
-                      {t.file}
-                    </code>
-                  </div>
-                  <div>
-                    <span className="font-bold text-slate-400">Format: </span>
-                    <span className="font-semibold text-emerald-300">{t.format}</span>
-                  </div>
-                </div>
-
-                <ul className="mt-3 space-y-1.5 text-xs text-slate-300 list-disc pl-4">
-                  {t.specs.map((s, idx) => (
-                    <li key={idx}>{s}</li>
-                  ))}
-                </ul>
-              </div>
-
-              {t.previewImg && (
-                <div className="rounded-lg border border-slate-700 bg-white p-2 overflow-hidden">
-                  <img
-                    src={t.previewImg}
-                    alt={`${t.subject} Preview`}
-                    className="w-full h-auto max-h-72 object-contain mx-auto"
-                  />
-                </div>
-              )}
-            </section>
-          ))}
-        </div>
-      </div>
-    </main>
-  );
+  return <TemplatesClient templates={TEMPLATES} />;
 }
