@@ -571,7 +571,36 @@ const CLASS_OPTIONS: ClassOption[] = [
       },
       { id: "c9-eng", name: "English (Kaveri / Beehive & Moments)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
       { id: "c9-hindi", name: "Hindi (गंगा / Kshitij & Kritika)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
-      { id: "c9-sst", name: "Social Science (Understanding Society)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
+      {
+        id: "c9-sst",
+        name: "Social Science (Understanding Society)",
+        subtitle: "History Ch 3 Ready • Interactive + Google Drive PDF",
+        accent: "#f59e0b",
+        available: true,
+        chapters: [
+          {
+            num: "Ch 3 Web",
+            title: "Nazism and the Rise of Hitler (Interactive Notes + Click-to-Get-Answer)",
+            detail: "Bilingual Top-English / Bottom-Hindi + Clickable Answers",
+            available: true,
+            url: "/sst/class-9/ch3"
+          },
+          {
+            num: "Ch 3 PDF",
+            title: "Nazism and the Rise of Hitler (9-Page Bilingual Notes & Worksheet PDF)",
+            detail: "Top: English, Bottom: हिन्दी • Visual Diagrams (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/1w_BUCCZtEpTv8PYJx41p8H8_3mNG-iY6/view"
+          },
+          {
+            num: "Ch 3 Key",
+            title: "Nazism and the Rise of Hitler (9-Page Bilingual Teacher Key PDF)",
+            detail: "Complete Bilingual Answers • Google Drive PDF",
+            available: true,
+            url: "https://drive.google.com/file/d/1RhDrW2FoaA-xqvI5yXihzj4jJJrhz4Mr/view"
+          }
+        ]
+      },
       { id: "c9-sanskrit", name: "Sanskrit", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
       { id: "c9-arts", name: "Arts", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
       { id: "c9-urdu", name: "Urdu", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
