@@ -919,6 +919,22 @@ export const CLASS_OPTIONS: ClassOption[] = [
           }
         ]
       },
+      {
+        id: "bca-begla136",
+        name: "BEGLA-136: English at the Workplace (Duplex PYQ Workbook)",
+        subtitle: "26 Pages • Complete Papers (Jun 26 & Dec 25) + Question Screenshots + 12pt Solutions",
+        accent: "#0ea5e9",
+        available: true,
+        chapters: [
+          {
+            num: "Workbook",
+            title: "BEGLA-136 Complete Duplex PYQ Workbook (26 Pages)",
+            detail: "Cover + Formats + Full Question Papers + 22 Screenshot Solutions (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/11VPgsYrmursd2RCIp1CSS7utztxCStw8/view"
+          }
+        ]
+      },
       { id: "bca-all", name: "C, C++, Java & DBMS Lab Worksheets", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] }
     ]
   },
