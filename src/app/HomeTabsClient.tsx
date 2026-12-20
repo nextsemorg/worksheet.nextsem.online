@@ -650,7 +650,7 @@ const CLASS_OPTIONS: ClassOption[] = [
       {
         id: "c11-acc",
         name: "Accountancy (Financial Accounting)",
-        subtitle: "3 Chapters Ready • Google Drive Spiral A4 Workbooks",
+        subtitle: "4 Chapters Ready • Google Drive Spiral A4 Workbooks",
         accent: "#10b981",
         available: true,
         chapters: [
@@ -670,6 +670,20 @@ const CLASS_OPTIONS: ClassOption[] = [
           },
           { num: "Ch 3", title: "Recording of Transactions - I", detail: "Worksheet in queue", available: false },
           { num: "Ch 4", title: "Recording of Transactions - II", detail: "Worksheet in queue", available: false },
+          {
+            num: "Ch 8 PDF",
+            title: "Journal — Complete 25 Practical Problems (Student Workbook)",
+            detail: "27 Pages Duplex A4 • 1 Question / Full Page (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/1APP9pkbQzC6uSJGf_KELndQF6eJXE4y1/view"
+          },
+          {
+            num: "Ch 8 Key",
+            title: "Journal — Complete 25 Practical Problems (Teacher Key)",
+            detail: "27 Pages Duplex A4 • Exact T.S. Grewal Method (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/1QsQzic3FAr4lYT2EnoaW3-m56b93Duo7/view"
+          },
           {
             num: "Ch 17",
             title: "Rectification of Errors (TS Grewal)",
