@@ -394,7 +394,7 @@ const CLASS_OPTIONS: ClassOption[] = [
       {
         id: "c7-sst",
         name: "Social Science (समाज का अध्ययन: भारत और उसके आगे)",
-        subtitle: "1 Chapter Ready • Google Drive PDF",
+        subtitle: "Part 2 Ch 2 & Ch 3 Ready • Interactive + Google Drive PDF",
         accent: "#f59e0b",
         available: true,
         chapters: [
@@ -405,6 +405,27 @@ const CLASS_OPTIONS: ClassOption[] = [
             detail: "Google Drive PDF (worksheet.nextsem@gmail.com)",
             available: true,
             url: "https://drive.google.com/file/d/1_HnRJwFpfW3TOdP1jpDOmRDqbiY9ZqPH/view"
+          },
+          {
+            num: "Part 2 Ch 3 Web",
+            title: "Empires & Kingdoms (Interactive Notes + Click-to-Get-Answer)",
+            detail: "Bilingual Top-English / Bottom-Hindi + Clickable Answers",
+            available: true,
+            url: "/sst/class-7/part2-ch3"
+          },
+          {
+            num: "Part 2 Ch 3 PDF",
+            title: "Empires & Kingdoms (11-Page Bilingual Notes & Worksheet PDF)",
+            detail: "Top: English, Bottom: हिन्दी • Official NCERT Images (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/1qNlrvEFiAnizC188nd8HLumwXr8PvHk2/view"
+          },
+          {
+            num: "Part 2 Ch 3 Key",
+            title: "Empires & Kingdoms (11-Page Bilingual Teacher Key PDF)",
+            detail: "Complete Bilingual Answers • Google Drive PDF",
+            available: true,
+            url: "https://drive.google.com/file/d/16ywePPsJpnETi47JXyiXXKuaIuMN2fNs/view"
           }
         ]
       },

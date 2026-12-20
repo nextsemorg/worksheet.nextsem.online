@@ -341,7 +341,7 @@ function buildHtml(isTeacher) {
           ${
             isTeacher
               ? `<div class="ans-box"><strong>Ans:</strong> ${q.enAns}</div>`
-              : `<div class="lines-box">${lines}</div>`
+              : `<div class="lines-box">${lines}</div><div class="ans-link"><a href="https://worksheet.nextsem.online/sst/class-7/part2-ch3">Click here to get answer → worksheet.nextsem.online/sst/class-7/part2-ch3</a></div>`
           }
         </div>`;
       })
@@ -358,7 +358,7 @@ function buildHtml(isTeacher) {
           ${
             isTeacher
               ? `<div class="ans-box"><strong>उत्तर:</strong> ${q.hiAns}</div>`
-              : `<div class="lines-box">${lines}</div>`
+              : `<div class="lines-box">${lines}</div><div class="ans-link"><a href="https://worksheet.nextsem.online/sst/class-7/part2-ch3">उत्तर देखने के लिए यहाँ क्लिक करें → worksheet.nextsem.online/sst/class-7/part2-ch3</a></div>`
           }
         </div>`;
       })
@@ -487,6 +487,8 @@ function buildHtml(isTeacher) {
     background: #ecfdf5; border: 1px solid #86efac; border-left: 3px solid #059669;
     border-radius: 1.2mm; padding: 1.5mm 2.5mm; font-size: 8.3pt; line-height: 1.32;
   }
+  .ans-link { margin-top: 1.2mm; font-size: 7.2pt; font-weight: 700; }
+  .ans-link a { color: #0369a1; text-decoration: none; }
   .foot {
     margin-top: 1.8mm; display: flex; justify-content: space-between;
     font-size: 7.2pt; font-weight: 600; color: #64748b;
