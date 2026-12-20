@@ -476,7 +476,36 @@ const CLASS_OPTIONS: ClassOption[] = [
     subjects: [
       { id: "c8-math", name: "Mathematics (Ganita Prakash / गणित प्रकाश)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
       { id: "c8-sci", name: "Science (Vigyan)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
-      { id: "c8-sst", name: "Social Science (Exploring Society: India and Beyond)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
+      {
+        id: "c8-sst",
+        name: "Social Science (Exploring Society: India and Beyond)",
+        subtitle: "Ch 3 Ready • Interactive + Google Drive PDF",
+        accent: "#f59e0b",
+        available: true,
+        chapters: [
+          {
+            num: "Ch 3 Web",
+            title: "The Rise of the Marathas (Interactive Notes + Click-to-Get-Answer)",
+            detail: "Bilingual Top-English / Bottom-Hindi + Clickable Answers",
+            available: true,
+            url: "/sst/class-8/ch3"
+          },
+          {
+            num: "Ch 3 PDF",
+            title: "The Rise of the Marathas (9-Page Bilingual Notes & Worksheet PDF)",
+            detail: "Top: English, Bottom: हिन्दी • Official NCERT Images (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/1Lra16N0E3UjjC1ilcEpg_JUKiDh3mJSW/view"
+          },
+          {
+            num: "Ch 3 Key",
+            title: "The Rise of the Marathas (9-Page Bilingual Teacher Key PDF)",
+            detail: "Complete Bilingual Answers • Google Drive PDF",
+            available: true,
+            url: "https://drive.google.com/file/d/1twiD_luyvmU0c3k4MqYu8asgvaWNjNsK/view"
+          }
+        ]
+      },
       { id: "c8-eng", name: "English (Honeydew & It So Happened)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
       { id: "c8-hindi", name: "Hindi (Vasant & Bharat Ki Khoj)", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
       { id: "c8-sanskrit", name: "Sanskrit", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] },
