@@ -678,13 +678,6 @@ const CLASS_OPTIONS: ClassOption[] = [
             url: "https://drive.google.com/file/d/1APP9pkbQzC6uSJGf_KELndQF6eJXE4y1/view"
           },
           {
-            num: "Ch 8 Key",
-            title: "Journal — Complete 25 Practical Problems (Teacher Key)",
-            detail: "27 Pages Duplex A4 • Exact T.S. Grewal Method (Google Drive)",
-            available: true,
-            url: "https://drive.google.com/file/d/1QsQzic3FAr4lYT2EnoaW3-m56b93Duo7/view"
-          },
-          {
             num: "Ch 17",
             title: "Rectification of Errors (TS Grewal)",
             detail: "Master Student Workbook + Teacher Key (Google Drive)",
