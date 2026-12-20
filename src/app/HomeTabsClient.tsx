@@ -711,6 +711,99 @@ const CLASS_OPTIONS: ClassOption[] = [
     mainLabel: "BCA",
     badgeLabel: "IGNOU BCA",
     subjects: [
+      {
+        id: "bca-bcs054",
+        name: "BCS-054: Numerical Techniques (10 Sessions Duplex PYQs)",
+        subtitle: "Front Cover + Master 189p PDF + 10 Session-Wise Print PDFs • Google Drive",
+        accent: "#10b981",
+        available: true,
+        chapters: [
+          {
+            num: "Cover",
+            title: "BCS-054 Front Cover Page (Spiral & Duplex Ready)",
+            detail: "1-Page A4 Cover with Master Index, QR Code & Student Box (Google Drive)",
+            available: true,
+            url: "https://drive.google.com/file/d/1J8i-Cqgmd0QBYw0xRbD8cV7VWYvz-Bwv/view"
+          },
+          {
+            num: "Master",
+            title: "BCS-054 Complete 10-Session Handwritten PYQ Book (189 Pages)",
+            detail: "June 2026 – Dec 2021 • 187 Complete Questions (1 Question / Full A4 Page)",
+            available: true,
+            url: "https://drive.google.com/file/d/1pP2UwwGbz4x6-5FEzc-2i105qb0Je1b1/view"
+          },
+          {
+            num: "Jun 26",
+            title: "June 2026 TEE — Complete Solved Paper (20 Pages)",
+            detail: "18 Questions (Q1(a)–Q5) • Duplex A4 Print Ready",
+            available: true,
+            url: "https://drive.google.com/file/d/1XLu7NRqs_4aBk5VrOtK0HIh3m73nbdft/view"
+          },
+          {
+            num: "Dec 25",
+            title: "Dec 2025 TEE — Complete Solved Paper (20 Pages)",
+            detail: "18 Questions (Q1(a)–Q5) • Duplex A4 Print Ready",
+            available: true,
+            url: "https://drive.google.com/file/d/1U0RCsf7zwYoJzcLxZSO7MGTuRRwhexql/view"
+          },
+          {
+            num: "Jun 25",
+            title: "June 2025 TEE — Complete Solved Paper (19 Pages)",
+            detail: "17 Questions (Q1(a)–Q5) • Duplex A4 Print Ready",
+            available: true,
+            url: "https://drive.google.com/file/d/1MZkHetwy0RrCRTJGOz2ENFYmOP0n7YuX/view"
+          },
+          {
+            num: "Dec 24",
+            title: "Dec 2024 TEE — Complete Solved Paper (23 Pages)",
+            detail: "21 Questions (Q1(a)–Q5) • Duplex A4 Print Ready",
+            available: true,
+            url: "https://drive.google.com/file/d/1HIPFnr8CzQqRQ-bazWmaVI0qgH-G_vii/view"
+          },
+          {
+            num: "Jun 24",
+            title: "June 2024 TEE — Complete Solved Paper (22 Pages)",
+            detail: "20 Questions (Q1(a)–Q5) • Duplex A4 Print Ready",
+            available: true,
+            url: "https://drive.google.com/file/d/1_Mh1ZxxvXmbmTtXkz5lVqoTYle4us59L/view"
+          },
+          {
+            num: "Dec 23",
+            title: "Dec 2023 TEE — Complete Solved Paper (20 Pages)",
+            detail: "18 Questions (Q1(a)–Q5) • Duplex A4 Print Ready",
+            available: true,
+            url: "https://drive.google.com/file/d/1zB20fw3Qt_sFQ5Vb-H8Gyr46D8jfXKIx/view"
+          },
+          {
+            num: "Jun 23",
+            title: "June 2023 TEE — Complete Solved Paper (20 Pages)",
+            detail: "18 Questions (Q1(a)–Q5) • Duplex A4 Print Ready",
+            available: true,
+            url: "https://drive.google.com/file/d/1ZmSBmo1P_-iQm7mJ7bHrwwOM1H97TMhV/view"
+          },
+          {
+            num: "Dec 22",
+            title: "Dec 2022 TEE — Complete Solved Paper (20 Pages)",
+            detail: "18 Questions (Q1(a)–Q5) • Duplex A4 Print Ready",
+            available: true,
+            url: "https://drive.google.com/file/d/1mlYyepDxHnPjY8cHieZvXe20b8PhpqxL/view"
+          },
+          {
+            num: "Jun 22",
+            title: "June 2022 TEE — Complete Solved Paper (20 Pages)",
+            detail: "18 Questions (Q1(a)–Q5) • Duplex A4 Print Ready",
+            available: true,
+            url: "https://drive.google.com/file/d/1wAFgI3_dqWFOmys0S8F_d6gupe2n7_NL/view"
+          },
+          {
+            num: "Dec 21",
+            title: "Dec 2021 TEE — Complete Solved Paper (23 Pages)",
+            detail: "21 Questions (Q1(a)–Q5) • Duplex A4 Print Ready",
+            available: true,
+            url: "https://drive.google.com/file/d/1EfI1qJBcSYTipKrPRiKXG-OYdR9vSfgI/view"
+          }
+        ]
+      },
       { id: "bca-all", name: "C, C++, Java & DBMS Lab Worksheets", subtitle: "Worksheets in queue — Coming Soon", accent: "#64748b", available: false, chapters: [] }
     ]
   },
