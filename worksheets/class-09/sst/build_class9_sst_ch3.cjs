@@ -1,6 +1,6 @@
 /**
- * Class 9 Social Science (History — India and the Contemporary World I)
- * Chapter 3: Nazism and the Rise of Hitler (नात्सीवाद और हिटलर का उदय)
+ * Class 9 Social Science (NCF-SE 2023 — Understanding Society: India and Beyond, Part 2)
+ * Chapter 3: Resistance and Resilience (1000–1700 CE) / प्रतिरोध और लचीलापन (1000–1700 ईस्वी)
  * Bilingual Top-English / Bottom-Hindi Notes + Worksheet + Teacher Key (A4 Portrait)
  */
 
@@ -25,208 +25,206 @@ const TEACHER_HTML = path.join(OUT_DIR, "class9_sst_ch3_teacher.html");
 const PAGES = [
   {
     type: "notes",
-    badge: "PAGE 1 · WEIMAR & VERSAILLES",
+    badge: "PAGE 1 · RESISTANCE & RESILIENCE",
     img: "fig1_weimar_versailles.png",
-    enCap: "Weimar Republic & Versailles (1918–19)",
-    hiCap: "वाइमर गणराज्य एवं वर्साय संधि (1918–19)",
-    enTitle: "Ch 3: Nazism and the Rise of Hitler — Weimar Republic",
-    hiTitle: "अध्याय 3: नात्सीवाद और हिटलर का उदय — वाइमर गणराज्य",
+    enCap: "Resistance & Resilience (1000–1700 CE)",
+    hiCap: "प्रतिरोध और लचीलापन (1000–1700 ई.)",
+    enTitle: "Part-2 Ch 3: Resistance and Resilience (1000–1700 CE)",
+    hiTitle: "भाग-2 अध्याय 3: प्रतिरोध और लचीलापन (1000–1700 ईस्वी)",
     enBody: `
       <ul>
-        <li><strong>Birth of Weimar Republic (1918):</strong> After Germany's defeat in WWI (1914–18), Kaiser Wilhelm II abdicated and a democratic parliament (<em>Reichstag</em>) was formed at Weimar with universal adult suffrage.</li>
-        <li><strong>Treaty of Versailles (1919):</strong> Harsh peace imposed by Allies — Germany lost overseas colonies, 13% territory, 75% iron, 26% coal, was demilitarised, and forced to pay <strong>£6 billion</strong> under the War Guilt Clause.</li>
-        <li><strong>Internal Crises:</strong> Socialists, Catholics &amp; Democrats ('November Criminals') were attacked by conservatives; <strong>Spartacist League</strong> uprising was crushed; proportional representation &amp; <strong>Article 48</strong> caused political instability.</li>
+        <li><strong>Resistance vs Resilience:</strong> <strong>Resistance</strong> is actively defending territory, sovereignty, and culture against invasions; <strong>Resilience</strong> is the capacity of society to adapt, rebuild, and preserve its traditions during political turmoil.</li>
+        <li><strong>Early Invasions (1000–1200 CE):</strong> Ghaznavid and Ghurid raids faced strong Rajput confederacies and regional defence across northern and western India.</li>
+        <li><strong>Changing Polity:</strong> Establishment of the Delhi Sultanate (1206 CE) and later the Mughal Empire (1526 CE) reshaped governance while regional kingdoms remained vibrant.</li>
       </ul>`,
     hiBody: `
       <ul>
-        <li><strong>वाइमर गणराज्य का जन्म (1918):</strong> प्रथम विश्व युद्ध (1914–18) में हार के बाद सम्राट कैसर ने पद त्यागा और वाइमर में सार्वभौमिक मताधिकार के साथ लोकतांत्रिक संसद (<em>राइख़्स्टाग</em>) बनी।</li>
-        <li><strong>वर्साय की संधि (1919):</strong> मित्र राष्ट्रों की कठोर संधि — जर्मनी ने उपनिवेश, 13% भूभाग, 75% लौह, 26% कोयला खोया, सेना सीमित हुई और <strong>6 अरब पाउंड</strong> का हर्जाना लगा।</li>
-        <li><strong>आंतरिक संकट:</strong> रूढ़िवादियों ने लोकतंत्र समर्थकों को 'नवंबर के अपराधी' कहा; <strong>स्पार्टकिस्ट विद्रोह</strong> कुचला गया; आनुपातिक प्रतिनिधित्व व <strong>अनुच्छेद 48</strong> से अस्थिरता बढ़ी।</li>
+        <li><strong>प्रतिरोध बनाम लचीलापन:</strong> <strong>प्रतिरोध (Resistance)</strong> का अर्थ आक्रमणों के विरुद्ध भूमि, संप्रभुता व संस्कृति की सक्रिय रक्षा है; <strong>लचीलापन (Resilience)</strong> संकट के समय समाज द्वारा परंपराओं को बचाए रखने व पुनर्निर्माण की क्षमता है।</li>
+        <li><strong>प्रारंभिक आक्रमण (1000–1200 ई.):</strong> गजनवी व गोरी आक्रमणों का राजपूत संघों और क्षेत्रीय शासकों ने कड़ा मुकाबला किया।</li>
+        <li><strong>राजनीतिक बदलाव:</strong> दिल्ली सल्तनत (1206 ई.) व मुगल साम्राज्य (1526 ई.) की स्थापना के साथ-साथ क्षेत्रीय शक्तियाँ भी सक्रिय रहीं।</li>
       </ul>`,
   },
   {
     type: "notes",
-    badge: "PAGE 2 · ECONOMIC CRISES",
+    badge: "PAGE 2 · SULTANATE & MUGHAL GOVERNANCE",
     img: "fig2_depression_1929.png",
-    enCap: "1923 Hyperinflation & 1929 Depression",
-    hiCap: "1923 अतिमुद्रास्फीति एवं 1929 महामंदी",
-    enTitle: "1923 Hyperinflation, Dawes Plan & 1929 Great Depression",
-    hiTitle: "1923 की अतिमुद्रास्फीति, डॉज योजना और 1929 की महामंदी",
+    enCap: "Iqta & Mansabdari Frameworks",
+    hiCap: "इक्ता व मनसबदारी व्यवस्था",
+    enTitle: "Administrative Frameworks: Iqta, Mansabdari & Sulh-i-Kul",
+    hiTitle: "प्रशासनिक ढाँचा: इक्ता, मनसबदारी और सुलह-ए-कुल",
     enBody: `
       <ul>
-        <li><strong>1923 Hyperinflation:</strong> When Germany refused war reparations, France occupied industrial <strong>Ruhr</strong>. Germany printed reckless paper currency — the Mark crashed (cartloads of notes for a loaf of bread).</li>
-        <li><strong>1924–28 Short Stability:</strong> US intervened via the <strong>Dawes Plan</strong> to ease reparation terms with short-term American loans.</li>
-        <li><strong>1929 Great Depression:</strong> Wall Street Exchange crashed (Oct 1929); US withdrew loans. Industrial output fell 40%, <strong>6 million unemployed</strong>, middle class feared <em>proletarianisation</em>.</li>
+        <li><strong>Iqta System (Delhi Sultanate):</strong> Territory was divided into <em>iqtas</em> assigned to military commanders (<em>muqtis/iqtadars</em>) to collect revenue and maintain troops.</li>
+        <li><strong>Mansabdari System (Mughals):</strong> Unified civil-military ranking using two numbers — <strong>Zat</strong> (personal rank &amp; salary) and <strong>Sawar</strong> (cavalrymen to maintain).</li>
+        <li><strong>Rajput-Mughal Relations &amp; Sulh-i-Kul:</strong> While Mewar (Rana Pratap) resisted, alliances and Akbar's policy of <strong>Sulh-i-Kul</strong> ('peace with all') sought administrative stability.</li>
       </ul>`,
     hiBody: `
       <ul>
-        <li><strong>1923 अतिमुद्रास्फीति:</strong> हर्जाना न चुकाने पर फ्रांस ने औद्योगिक क्षेत्र <strong>रूर</strong> पर कब्जा किया। जर्मनी ने अत्यधिक नोट छापे — मार्क की कीमत गिर गई (ब्रेड के लिए ठेला भर नोट)।</li>
-        <li><strong>1924–28 अस्थायी स्थिरता:</strong> अमेरिका ने <strong>डॉज योजना</strong> द्वारा हर्जाने की शर्तें नरम कर अल्पकालिक ऋण दिए।</li>
-        <li><strong>1929 की महामंदी:</strong> वॉल स्ट्रीट शेयर बाजार धराशायी होने पर अमेरिकी कर्ज रुक गया। उत्पादन 40% गिरा, <strong>60 लाख बेरोजगार</strong> हुए और मध्य वर्ग में <em>सर्वहाराकरण</em> का भय फैला।</li>
+        <li><strong>इक्ता प्रणाली (दिल्ली सल्तनत):</strong> साम्राज्य को <em>इक्ता</em> क्षेत्रों में बाँटकर सैन्य अधिकारियों (<em>मुक्ति/इक्तादार</em>) को राजस्व वसूली व सेना रखने का दायित्व दिया गया।</li>
+        <li><strong>मनसबदारी प्रणाली (मुगल):</strong> दो अंकों पर आधारित पद व्यवस्था — <strong>ज़ात</strong> (व्यक्तिगत पद व वेतन) और <strong>सवार</strong> (घुड़सवार सैनिकों की संख्या)।</li>
+        <li><strong>राजपूत-मुगल संबंध व सुलह-ए-कुल:</strong> मेवाड़ (महाराणा प्रताप) के प्रतिरोध के साथ-साथ अकबर ने <strong>सुलह-ए-कुल</strong> ('सबके साथ शांति') की नीति अपनाई।</li>
       </ul>`,
   },
   {
     type: "notes",
-    badge: "PAGE 3 · HITLER'S RISE (1933)",
+    badge: "PAGE 3 · REGIONAL RESISTANCE",
     img: "fig3_hitler_1933.png",
-    enCap: "Destruction of Democracy (1933)",
-    hiCap: "लोकतंत्र का ध्वंस (1933)",
-    enTitle: "Hitler's Rise, Fire Decree & Enabling Act (1933)",
-    hiTitle: "हिटलर का उदय, अग्नि अध्यादेश और विशेषाधिकार अधिनियम (1933)",
+    enCap: "Regional Resistance Movements",
+    hiCap: "क्षेत्रीय प्रतिरोध आंदोलन",
+    enTitle: "Ahoms, Vijayanagara, Marathas, Sikhs & Jats",
+    hiTitle: "अहोम, विजयनगर, मराठा, सिख और जाट प्रतिरोध",
     enBody: `
       <ul>
-        <li><strong>Nazi Rise:</strong> Born 1889 (Austria), Hitler joined the German Workers' Party (later <strong>Nazi Party</strong>). Vote share jumped from 2.6% (1928) to <strong>37% (1932)</strong> via rallies &amp; promises of jobs and dignity.</li>
-        <li><strong>1933 Dictatorship:</strong> Appointed Chancellor (30 Jan 1933); used the <strong>Fire Decree</strong> (28 Feb) to suspend civic rights and the <strong>Enabling Act</strong> (3 Mar) to rule by decree and ban all other parties.</li>
-        <li><strong>Police State &amp; WWII:</strong> Controlled society via <strong>Gestapo</strong>, SS, SD &amp; concentration camps. Invaded Poland (Sept 1939), attacked USSR (1941), defeated by Allies (May 1945).</li>
+        <li><strong>Ahoms (Assam):</strong> Maintained independence in the Brahmaputra valley for centuries, defeating Mughal forces decisively (e.g., Battle of Saraighat under <strong>Lachit Borphukan</strong>).</li>
+        <li><strong>Vijayanagara Empire:</strong> Flourished in South India (peak under <strong>Krishnadevaraya</strong>), protecting southern temples, literature, and maritime trade.</li>
+        <li><strong>Marathas, Sikhs &amp; Jats:</strong> Marathas used guerrilla warfare for <em>Swarājya</em>; Sikhs organised the <em>Khalsa</em> against persecution; Jats led agrarian resistance in North India.</li>
       </ul>`,
     hiBody: `
       <ul>
-        <li><strong>नात्सी उदय:</strong> 1889 (ऑस्ट्रिया) में जन्मे हिटलर ने <strong>नात्सी पार्टी</strong> का नेतृत्व किया। 1928 में 2.6% वोट से बढ़कर <strong>1932 में 37%</strong> के साथ सबसे बड़ी पार्टी बनी।</li>
-        <li><strong>1933 तानाशाही:</strong> 30 जन. 1933 को चांसलर बने; <strong>अग्नि अध्यादेश</strong> (28 फर.) से नागरिक अधिकार निलंबित किए और <strong>विशेषाधिकार अधिनियम</strong> (3 मार्च) से तानाशाही स्थापित की।</li>
-        <li><strong>पुलिस राज्य व द्वितीय विश्व युद्ध:</strong> <strong>गेस्तापो</strong>, SS व यातना शिविरों से नियंत्रण। 1939 में पोलैंड पर हमला, 1941 में सोवियत संघ पर हमला, मई 1945 में हार।</li>
+        <li><strong>अहोम (असम):</strong> ब्रह्मपुत्र घाटी में सदियों तक स्वतंत्रता बनाए रखी और सरायघाट युद्ध (<strong>लचित बोरफुकन</strong>) में मुगल सेना को हराया।</li>
+        <li><strong>विजयनगर साम्राज्य:</strong> दक्षिण भारत में (<strong>कृष्णदेवराय</strong> के काल में चरम) मंदिरों, साहित्य व समुद्री व्यापार का संरक्षण किया।</li>
+        <li><strong>मराठा, सिख व जाट:</strong> मराठों ने <em>स्वराज्य</em> हेतु गुरिल्ला युद्ध किया; सिखों ने <em>खालसा</em> पंथ से अन्याय का प्रतिरोध किया; जाटों ने उत्तर भारत में कृषक प्रतिरोध किया।</li>
       </ul>`,
   },
   {
     type: "notes",
-    badge: "PAGE 4 · RACIAL WORLDVIEW",
+    badge: "PAGE 4 · BHAKTI & SUFI INTEGRATION",
     img: "fig4_racial_worldview.png",
-    enCap: "Nazi Racial Hierarchy & Holocaust",
-    hiCap: "नात्सी नस्लीय श्रेणीक्रम एवं महाध्वंस",
-    enTitle: "Nazi Racial State, Lebensraum & The Holocaust",
-    hiTitle: "नात्सी नस्लवादी राज्य, लेबेन्सराउम और महाध्वंस (Holocaust)",
+    enCap: "Bhakti & Sufi Traditions",
+    hiCap: "भक्ति एवं सूफी परंपराएँ",
     enBody: `
       <ul>
-        <li><strong>Racial Hierarchy:</strong> Misusing Darwin &amp; Spencer, Hitler placed blond, blue-eyed <strong>Nordic German Aryans</strong> at the top and <strong>Jews</strong> at the bottom as 'racial enemies'.</li>
-        <li><strong>Lebensraum ('Living Space'):</strong> Geopolitical goal to conquer Eastern Europe (Poland, USSR) to resettle Germans and extract resources.</li>
-        <li><strong>Steps to Death (The Holocaust):</strong> (1) <em>Exclusion</em> (1933–38, Nuremberg Laws 1935), (2) <em>Ghettoisation</em> (1939–41, yellow Star of David), (3) <em>Annihilation</em> (1941–45, Auschwitz gas chambers).</li>
+        <li><strong>Bhakti Tradition:</strong> Saints like <strong>Kabir, Guru Nanak, Mirabai, Tulsidas, and Tukaram</strong> preached direct devotion to God, equality, and social inclusion in regional languages.</li>
+        <li><strong>Sufism:</strong> Mystic orders (Chishti, Suhrawardi) emphasised love, service, and community kitchens (<em>langar</em>) at <em>khanqahs</em>, bridging cultural divides.</li>
+        <li><strong>Cultural Resilience:</strong> Vernacular poetry, music, and shared ethics kept Indian society cohesive even during political upheaval.</li>
       </ul>`,
     hiBody: `
       <ul>
-        <li><strong>नस्लीय श्रेणीक्रम:</strong> डार्विन व स्पेंसर के विचारों को तोड़-मरोड़कर <strong>नॉर्डिक जर्मन आर्यों</strong> को शीर्ष और <strong>यहूदियों</strong> को 'नस्लीय शत्रु' मानकर सबसे नीचे रखा।</li>
-        <li><strong>लेबेन्सराउम ('जीवन परिधि'):</strong> जर्मनों को बसाने व संसाधनों के लिए पूर्वी यूरोप (पोलैंड, रूस) पर कब्जा करने की नीति।</li>
-        <li><strong>मौत के तीन चरण (महाध्वंस):</strong> (1) <em>बहिष्कार</em> (1933–38, न्यूरेंबर्ग कानून 1935), (2) <em>दड़बाबंदी/घेटो</em> (1939–41), (3) <em>सर्वनाश</em> (1941–45, ऑशविट्ज़ गैस चैंबर)।</li>
+        <li><strong>भक्ति परंपरा:</strong> <strong>कबीर, गुरु नानक, मीराबाई, तुलसीदास और तुकाराम</strong> जैसे संतों ने क्षेत्रीय भाषाओं में ईश्वर-भक्ति, समानता व सामाजिक समरसता का संदेश दिया।</li>
+        <li><strong>सूफीवाद:</strong> चिश्ती व सुहरावर्दी संतों ने <em>खानकाहों</em> में प्रेम, सेवा और <em>लंगर</em> के माध्यम से सांस्कृतिक एकता को मजबूत किया।</li>
+        <li><strong>सांस्कृतिक लचीलापन:</strong> लोकभाषाओं के साहित्य, संगीत और साझा मूल्यों ने राजनीतिक उथल-पुथल में भी समाज को जोड़े रखा।</li>
       </ul>`,
   },
   {
     type: "notes",
-    badge: "PAGE 5 · YOUTH & WOMEN",
+    badge: "PAGE 5 · ROLE OF TEMPLES",
     img: "fig5_youth_women.png",
-    enCap: "Youth Indoctrination & Motherhood",
-    hiCap: "युवा शिक्षा एवं मातृत्व नीति",
-    enTitle: "Youth in Nazi Germany & The Cult of Motherhood",
-    hiTitle: "नात्सी जर्मनी में युवा और मातृत्व की सोच",
+    enCap: "Temples as Social Anchors",
+    hiCap: "सामाजिक केंद्र के रूप में मंदिर",
+    enTitle: "Role of Temples, Destruction & Community Restoration",
+    hiTitle: "मंदिरों की बहुआयामी भूमिका और सामुदायिक पुनर्निर्माण",
     enBody: `
       <ul>
-        <li><strong>Nazi Schools:</strong> 'Cleansed' of Jewish/politically unreliable teachers; textbooks rewritten to teach 'racial science' and worship Hitler; boxing taught to make boys iron-hearted.</li>
-        <li><strong>Youth Organisations:</strong> Age 10 → <strong>Jungvolk</strong>; Age 14 → <strong>Hitler Youth</strong> (glorifying war, aggression &amp; hating Jews/communists); Age 18 → Labour Service &amp; Armed Forces.</li>
-        <li><strong>Nazi Cult of Motherhood:</strong> Girls taught to be 'pure-blooded Aryan mothers' and stay away from Jews. Women bearing racially desirable children won <strong>Honour Crosses</strong> (Bronze 4, Silver 6, Gold 8+); others were publicly shamed.</li>
+        <li><strong>Multi-Dimensional Anchors:</strong> Temples were not merely places of worship — they served as centres of education, arts, charitable feeding, water tanks, and local banking.</li>
+        <li><strong>Destruction &amp; Resilience:</strong> Several major temples suffered destruction during wars and invasions, yet local rulers and communities repeatedly restored them.</li>
+        <li><strong>Iconic Examples:</strong> <strong>Jagat Shiromani Temple</strong> (Amer), <strong>Jagdish Temple</strong> (Udaipur), and <strong>Kashi Vishwanath</strong> dynamics reflect unbroken cultural continuity.</li>
       </ul>`,
     hiBody: `
       <ul>
-        <li><strong>नात्सी स्कूल:</strong> यहूदी/विरोधी शिक्षक हटाए गए; 'नस्ल विज्ञान' पढ़ाया गया और लड़कों को फौलादी बनाने हेतु मुक्केबाजी सिखाई गई।</li>
-        <li><strong>युवा संगठन:</strong> 10 वर्ष → <strong>जुंगवोक</strong>; 14 वर्ष → <strong>हिटलर यूथ</strong> (युद्ध की प्रशंसा व यहूदियों से घृणा); 18 वर्ष → श्रम सेवा व सेना।</li>
-        <li><strong>मातृत्व नीति:</strong> लड़कियों को शुद्ध आर्य माता बनने की शिक्षा दी गई। अधिक आर्य बच्चे पैदा करने पर <strong>ऑनर क्रॉस</strong> (कांस्य 4, रजत 6, स्वर्ण 8+) मिलते थे।</li>
+        <li><strong>बहुआयामी केंद्र:</strong> मंदिर केवल पूजा स्थल नहीं थे, बल्कि शिक्षा, कला, अन्नदान, जल-संरक्षण व स्थानीय बैंकिंग के प्रमुख केंद्र थे।</li>
+        <li><strong>विध्वंस व पुनर्निर्माण:</strong> युद्धों व आक्रमणों में कई मंदिरों को क्षति पहुँची, किंतु समाज व क्षेत्रीय शासकों ने उनका बार-बार पुनर्निर्माण कर अपनी जीवंतता सिद्ध की।</li>
+        <li><strong>प्रमुख उदाहरण:</strong> आमेर का <strong>जगत शिरोमणि मंदिर</strong>, उदयपुर का <strong>जगदीश मंदिर</strong> और <strong>काशी विश्वनाथ</strong> की पुनर्स्थापना।</li>
       </ul>`,
   },
   {
     type: "notes",
-    badge: "PAGE 6 · PROPAGANDA & TRIALS",
+    badge: "PAGE 6 · ECONOMY, HUNDIS & TRADE",
     img: "fig6_propaganda.png",
-    enCap: "Nazi Propaganda & Nuremberg Trials",
-    hiCap: "नात्सी प्रचार एवं न्यूरेंबर्ग मुकदमे",
-    enTitle: "Art of Propaganda, Ordinary People & Knowledge of Holocaust",
-    hiTitle: "प्रचार की कला, आम जनता और महाध्वंस की जानकारी",
+    enCap: "Agriculture, Hundis & Maritime Trade",
+    hiCap: "कृषि, हुंडी और समुद्री व्यापार",
+    enTitle: "Agriculture, Persian Wheel, Hundis & Indian Ocean Trade",
+    hiTitle: "कृषि, रहट सिंचाई, हुंडी प्रणाली और हिंद महासागर व्यापार",
     enBody: `
       <ul>
-        <li><strong>Deceptive Language:</strong> Never used 'kill' or 'murder' in official records — used euphemisms like <em>special treatment</em>, <em>final solution</em>, <em>euthanasia</em>, and <em>evacuation</em>; gas chambers were called 'disinfection areas'.</li>
-        <li><strong>Media &amp; Films:</strong> Posters, radio, rallies, and films like <em>The Eternal Jew</em> stereotyped Jews as vermin to win public support.</li>
-        <li><strong>Ordinary People &amp; Resistance:</strong> Many believed Nazism brought prosperity, others stayed passive out of fear (Pastor Niemöller's poem). After WWII, the <strong>Nuremberg Tribunal</strong> prosecuted Nazis for <strong>Crimes against Humanity</strong>.</li>
+        <li><strong>Agriculture &amp; Irrigation:</strong> Land revenue supported states; irrigation expanded through canals and the <strong>Persian wheel (rahat)</strong>, boosting cash crops (cotton, sugarcane, spices).</li>
+        <li><strong>Hundis &amp; Banking:</strong> Merchant-bankers (<strong>Sarrafs</strong>) and agents (<strong>Gumashthas</strong>) used <strong>Hundis</strong> (written credit bills) to transfer money safely across distant cities without carrying coins.</li>
+        <li><strong>Indian Ocean Trade:</strong> Ports like Calicut, Surat, and Vijayanagara's harbours exported textiles and spices globally in exchange for bullion and horses.</li>
       </ul>`,
     hiBody: `
       <ul>
-        <li><strong>भ्रामक शब्दावली:</strong> सरकारी दस्तावेजों में 'हत्या' की जगह <em>विशेष व्यवहार</em>, <em>अंतिम समाधान</em>, <em>यूथेनेसिया</em> व <em>निष्कासन</em> जैसे शब्द; गैस चैंबर को 'संक्रमण-मुक्ति क्षेत्र' कहा गया।</li>
-        <li><strong>मीडिया व फिल्में:</strong> पोस्टर, रेडियो, रैलियों और <em>द इटरनल ज्यू</em> जैसी फिल्मों से यहूदियों के विरुद्ध घृणा फैलाई गई।</li>
-        <li><strong>आम जनता व न्याय:</strong> कई लोग भय से चुप रहे (पादरी नीमोलर की कविता)। युद्ध के बाद <strong>न्यूरेंबर्ग न्यायाधिकरण</strong> ने <strong>मानवता के विरुद्ध अपराधों</strong> पर मुकदमा चलाया।</li>
+        <li><strong>कृषि व सिंचाई:</strong> भू-राजस्व राज्य की आय का आधार था; नहरों व <strong>रहट (Persian wheel)</strong> से सिंचाई बढ़ी और कपास, गन्ना व मसालों की खेती फली-फूली।</li>
+        <li><strong>हुंडी व बैंकिंग:</strong> व्यापारी-बैंकर (<strong>सर्राफ</strong>) और एजेंट (<strong>गुमाश्ता</strong>) सिक्कों के बिना दूर के शहरों में धन भेजने हेतु <strong>हुंडी</strong> (साख-पत्र) का उपयोग करते थे।</li>
+        <li><strong>हिंद महासागर व्यापार:</strong> कालीकट, सूरत व विजयनगर के बंदरगाहों से वस्त्र व मसालों का वैश्विक निर्यात होता था।</li>
       </ul>`,
   },
   // WORKSHEET PAGES (Pages 7-9)
   {
     type: "worksheet",
-    badge: "WORKSHEET · PART A (NCERT Q1 & Q2)",
+    badge: "WORKSHEET · PART A (NCF-SE Q1 & Q2)",
     img: "fig1_weimar_versailles.png",
-    enCap: "Weimar & Versailles",
-    hiCap: "वाइमर व वर्साय",
-    enTitle: "Worksheet — Weimar Republic & Popularity of Nazism",
-    hiTitle: "कार्यपत्रक — वाइमर गणराज्य एवं नात्सीवाद की लोकप्रियता",
+    enCap: "Resistance & Resilience",
+    hiCap: "प्रतिरोध व लचीलापन",
+    enTitle: "Worksheet — Core Concepts & Administrative Systems",
+    hiTitle: "कार्यपत्रक — मुख्य अवधारणाएँ एवं प्रशासनिक प्रणालियाँ",
     questions: [
       {
         num: "Q1",
-        en: "Describe the problems faced by the Weimar Republic.",
-        hi: "वाइमर गणराज्य के सामने क्या समस्याएँ थीं? वर्णन कीजिए।",
-        enAns: "1. Humiliating Treaty of Versailles (loss of territory, resources, £6B reparations, War Guilt Clause) made the republic unpopular ('November Criminals'). 2. Economic crises: 1923 hyperinflation and 1929 Great Depression (6 million unemployed). 3. Political instability from proportional representation (coalition governments) and misuse of Article 48.",
-        hiAns: "1. वर्साय की अपमानजनक संधि (भूभाग, संसाधन हानि, 6 अरब पाउंड हर्जाना) जिससे गणराज्य अलोकप्रिय हुआ। 2. आर्थिक संकट: 1923 की अतिमुद्रास्फीति और 1929 की महामंदी (60 लाख बेरोजगार)। 3. राजनीतिक अस्थिरता: आनुपातिक प्रतिनिधित्व व अनुच्छेद 48 का दुरुपयोग।",
+        en: "Differentiate between 'Resistance' and 'Resilience' in the context of Indian history (1000–1700 CE) with one example of each.",
+        hi: "भारतीय इतिहास (1000–1700 ई.) के संदर्भ में 'प्रतिरोध (Resistance)' और 'लचीलापन (Resilience)' में अंतर स्पष्ट कीजिए और प्रत्येक का एक उदाहरण दीजिए।",
+        enAns: "Resistance is active military/political opposition to threats against sovereignty or culture (e.g., Ahoms defeating Mughals at Saraighat or Maratha guerrilla warfare). Resilience is the society's ability to survive, adapt, and rebuild its traditions despite upheaval (e.g., restoration of temples and continuity of Bhakti-Sufi traditions).",
+        hiAns: "प्रतिरोध का अर्थ संप्रभुता या संस्कृति के विरुद्ध खतरे का सक्रिय सैन्य/राजनीतिक विरोध है (जैसे अहोमों द्वारा सरायघाट में मुगलों को हराना या मराठा गुरिल्ला युद्ध)। लचीलापन संकट के बावजूद परंपराओं को जीवित रखने व पुनर्निर्माण की क्षमता है (जैसे मंदिरों का पुनर्निर्माण व भक्ति-सूफी परंपरा)।",
         lines: 4,
       },
       {
         num: "Q2",
-        en: "Discuss why Nazism became popular in Germany by 1930.",
-        hi: "1930 तक जर्मनी में नात्सीवाद क्यों लोकप्रिय हो गया? चर्चा कीजिए।",
-        enAns: "1. The 1929 Great Depression collapsed banks, shut businesses, and left 6 million unemployed, creating despair. 2. Weimar coalition governments failed to solve the crisis. 3. Hitler's powerful speeches promised jobs, restoring German pride against Versailles, and building a strong nation, backed by massive rallies and propaganda.",
-        hiAns: "1. 1929 की महामंदी से बैंक बंद हुए और 60 लाख लोग बेरोजगार हो गए। 2. वाइमर की गठबंधन सरकारें संकट हल करने में विफल रहीं। 3. हिटलर के प्रभावशाली भाषणों, रोजगार के वादों, वर्साय संधि के विरोध और विशाल रैलियों ने जनता को आकर्षित किया।",
+        en: "Compare the Iqta system of the Delhi Sultanate with the Mansabdari system (Zat & Sawar) of the Mughals.",
+        hi: "दिल्ली सल्तनत की 'इक्ता प्रणाली' की तुलना मुगलों की 'मनसबदारी प्रणाली' (ज़ात और सवार) से कीजिए।",
+        enAns: "In the Iqta system, commanders (muqtis) were assigned specific territories (iqtas) to collect revenue and maintain soldiers. In the Mughal Mansabdari system, officers (mansabdars) held dual numerical ranks — Zat (personal status & salary) and Sawar (number of cavalrymen to maintain) — making the bureaucracy more centralised and transferable.",
+        hiAns: "इक्ता प्रणाली में अधिकारियों (मुक्ति) को राजस्व वसूली व सेना रखने हेतु निश्चित भू-क्षेत्र (इक्ता) दिए जाते थे। मुगल मनसबदारी में अधिकारियों (मनसबदार) को दो रैंक मिलते थे — ज़ात (व्यक्तिगत पद व वेतन) और सवार (घुड़सवार सैनिकों की संख्या), जिससे प्रशासन अधिक केंद्रीकृत हुआ।",
         lines: 4,
       },
     ],
   },
   {
     type: "worksheet",
-    badge: "WORKSHEET · PART B (NCERT Q3 & Q4)",
-    img: "fig4_racial_worldview.png",
-    enCap: "Nazi Worldview",
-    hiCap: "नात्सी दृष्टिकोण",
-    enTitle: "Worksheet — Nazi Thinking & Propaganda on Women",
-    hiTitle: "कार्यपत्रक — नात्सी सोच एवं महिलाओं पर प्रचार का प्रभाव",
+    badge: "WORKSHEET · PART B (NCF-SE Q3 & Q4)",
+    img: "fig3_hitler_1933.png",
+    enCap: "Regional Resistance",
+    hiCap: "क्षेत्रीय प्रतिरोध",
+    enTitle: "Worksheet — Regional Powers & Bhakti-Sufi Integration",
+    hiTitle: "कार्यपत्रक — क्षेत्रीय शक्तियाँ एवं भक्ति-सूफी एकता",
     questions: [
       {
         num: "Q3",
-        en: "What are the peculiar features of Nazi thinking?",
-        hi: "नात्सी सोच के खास पहलू कौन-से थे?",
-        enAns: "1. No equality between people, only a racial hierarchy with Nordic German Aryans at the top and Jews as arch-enemies. 2. Pseudo-scientific misuse of Darwin's 'survival of the fittest'. 3. Lebensraum (acquiring Eastern European 'living space' by war). 4. Total glorification of war, dictatorship, and obedience to the leader (Führer).",
-        hiAns: "1. मनुष्यों में समानता के बजाय नस्लीय श्रेणीक्रम (नॉर्डिक आर्य शीर्ष पर व यहूदी मुख्य शत्रु)। 2. डार्विन के सिद्धांत का गलत उपयोग। 3. लेबेन्सराउम (युद्ध द्वारा पूर्वी यूरोप में 'जीवन परिधि' विस्तार)। 4. युद्ध, तानाशाही और नेता के प्रति पूर्ण समर्पण का महिमामंडन।",
+        en: "How did regional powers like the Ahoms, Vijayanagara, Marathas, and Sikhs demonstrate resistance between 1000 and 1700 CE?",
+        hi: "1000 से 1700 ई. के बीच अहोम, विजयनगर, मराठा और सिख जैसी क्षेत्रीय शक्तियों ने किस प्रकार प्रतिरोध प्रदर्शित किया?",
+        enAns: "Ahoms used riverine/terrain strategy under Lachit Borphukan to defeat Mughal forces in Assam; Vijayanagara (Krishnadevaraya) protected South Indian polity & maritime trade; Marathas fought guerrilla warfare for Swarājya; and Sikhs formed the Khalsa to resist oppression.",
+        hiAns: "अहोमों ने असम में लचित बोरफुकन के नेतृत्व में नदी-भूगोल का उपयोग कर मुगलों को हराया; विजयनगर ने दक्षिण में स्वशासन व व्यापार की रक्षा की; मराठों ने स्वराज्य हेतु गुरिल्ला युद्ध किया; तथा सिखों ने खालसा पंथ द्वारा अन्याय का प्रतिरोध किया।",
         lines: 4,
       },
       {
         num: "Q4",
-        en: "Explain why Nazi propaganda was effective in creating a hatred for Jews.",
-        hi: "नात्सी प्रचार यहूदियों के प्रति घृणा पैदा करने में इतना असरदार क्यों रहा? स्पष्ट कीजिए।",
-        enAns: "Nazis exploited centuries-old Christian prejudices against Jews and blamed them for Germany's WWI defeat and economic misery. They controlled all schools (rewriting textbooks), newspapers, radio, posters, and films (like The Eternal Jew), using deceptive language and stereotyping Jews as vermin so hatred seeped into everyday life.",
-        hiAns: "नात्सियों ने सदियों पुराने धार्मिक पूर्वाग्रहों का फायदा उठाकर प्रथम विश्व युद्ध की हार व आर्थिक संकट का दोष यहूदियों पर मढ़ा। उन्होंने स्कूल, किताबें, रेडियो, पोस्टर और फिल्मों (जैसे द इटरनल ज्यू) पर पूरा नियंत्रण कर यहूदियों के प्रति गहरी घृणा फैला दी।",
+        en: "Explain how Bhakti saints and Sufi orders strengthened social solidarity and cultural resilience across India.",
+        hi: "स्पष्ट कीजिए कि भक्ति संतों और सूफी सिलसिलों ने पूरे भारत में सामाजिक एकता और सांस्कृतिक लचीलेपन को कैसे मजबूत किया।",
+        enAns: "Bhakti saints (Kabir, Guru Nanak, Mirabai, Tukaram) and Sufi mystics rejected rigid caste discrimination, composed devotional poetry in everyday regional languages, and created shared spaces like Sufi khanqahs and langars, uniting diverse communities around ethical living and compassion.",
+        hiAns: "भक्ति संतों (कबीर, गुरु नानक, मीराबाई, तुकाराम) व सूफी संतों ने जातिगत भेदभाव का विरोध किया, आम जनभाषाओं में भक्ति साहित्य रचा और खानकाहों व लंगर जैसी साझा परंपराओं से समाज में सद्भाव व एकता बनाए रखी।",
         lines: 4,
       },
     ],
   },
   {
     type: "worksheet",
-    badge: "WORKSHEET · PART C (NCERT Q5 & Q6)",
-    img: "fig5_youth_women.png",
-    enCap: "Youth & Motherhood",
-    hiCap: "युवा एवं मातृत्व",
-    enTitle: "Worksheet — Role of Women & Total Control Over Society",
-    hiTitle: "कार्यपत्रक — नात्सी समाज में औरतों की भूमिका एवं पूर्ण नियंत्रण",
+    badge: "WORKSHEET · PART C (NCF-SE Q5 & Q6)",
+    img: "fig6_propaganda.png",
+    enCap: "Hundis & Trade",
+    hiCap: "हुंडी एवं व्यापार",
+    enTitle: "Worksheet — Temples, Hundis & Indian Ocean Trade",
+    hiTitle: "कार्यपत्रक — मंदिर, हुंडी प्रणाली एवं हिंद महासागर व्यापार",
     questions: [
       {
         num: "Q5",
-        en: "Explain what role women had in Nazi society. Return to Chapter 1 on the French Revolution and compare the two.",
-        hi: "नात्सी समाज में औरतों की क्या भूमिका थी? फ्रांसीसी क्रांति (अध्याय 1) से इसकी तुलना कीजिए।",
-        enAns: "In Nazi Germany, women were not equal to men; they were told their duty was homemaking, maintaining racial purity, and bearing 'pure Aryan' children (rewarded with Honour Crosses, punished if they mixed with Jews). In contrast, during the French Revolution, women formed political clubs, demanded equal voting/political rights, and won schooling and marriage reforms.",
-        hiAns: "नात्सी जर्मनी में महिलाओं को पुरुषों के बराबर नहीं माना गया; उनका मुख्य कर्तव्य घर संभालना, नस्लीय शुद्धता रखना और 'शुद्ध आर्य' बच्चे पैदा करना था (ऑनर क्रॉस से सम्मान)। इसके विपरीत फ्रांसीसी क्रांति में महिलाओं ने राजनीतिक क्लब बनाए और समान अधिकारों व शिक्षा की माँग की।",
+        en: "Why are temples described as 'multi-dimensional anchors' in this chapter? Give two examples of temple resilience.",
+        hi: "इस अध्याय में मंदिरों को 'बहुआयामी आधार स्तंभ' क्यों कहा गया है? मंदिरों के पुनर्निर्माण के दो उदाहरण दीजिए।",
+        enAns: "Temples functioned not only as sacred worship spaces but also as centres of education, performing arts, community granaries/charity, and local credit. Despite wartime destruction, communities and rulers restored temples — seen in the Jagat Shiromani Temple (Amer), Jagdish Temple (Udaipur), and Kashi Vishwanath.",
+        hiAns: "मंदिर केवल पूजा स्थल नहीं थे, बल्कि शिक्षा, कला, अन्नदान और स्थानीय आर्थिक गतिविधियों के केंद्र थे। युद्धों में क्षति के बाद भी समाज व शासकों ने उन्हें पुनः बनाया — जैसे आमेर का जगत शिरोमणि मंदिर, उदयपुर का जगदीश मंदिर और काशी विश्वनाथ।",
         lines: 4,
       },
       {
         num: "Q6",
-        en: "In what ways did the Nazi state seek to establish total control over its people?",
-        hi: "नात्सी राज्य ने अपनी जनता पर पूर्ण नियंत्रण हासिल करने के लिए कौन-कौन से तरीके अपनाए?",
-        enAns: "1. Enabling Act (1933) banned all opposition parties and trade unions. 2. Special surveillance forces (Gestapo, SS, SD) arrested anyone without trial into concentration camps. 3. Total state control over schools, youth groups (Jungvolk, Hitler Youth), media, and art to brainwash citizens from childhood.",
-        hiAns: "1. विशेषाधिकार अधिनियम (1933) द्वारा सभी विपक्षी दल व ट्रेड यूनियन प्रतिबंधित किए। 2. गेस्तापो व SS जैसी गुप्तचर पुलिस ने बिना मुकदमे यातना शिविरों में भेजा। 3. स्कूल, युवा संगठनों (हिटलर यूथ), मीडिया व कला पर पूर्ण सरकारी नियंत्रण स्थापित किया।",
+        en: "What were 'Hundis', and who were 'Sarrafs' and 'Gumashthas' in India's trade network?",
+        hi: "भारत के व्यापारिक नेटवर्क में 'हुंडी' क्या थी, तथा 'सर्राफ' और 'गुमाश्ता' कौन थे?",
+        enAns: "A Hundi was an indigenous written bill of exchange/credit note allowing merchants to transfer money safely across cities without physically carrying heavy coins. Sarrafs were indigenous bankers who issued and cashed Hundis (and tested coin purity), while Gumashthas were their commercial agents operating across trade centres.",
+        hiAns: "हुंडी एक स्वदेशी साख-पत्र (विनिमय पत्र) थी, जिससे व्यापारी सिक्के साथ ले जाए बिना एक शहर से दूसरे शहर सुरक्षित धन भेज सकते थे। सर्राफ वे देशी बैंकर थे जो हुंडी जारी करते व सिक्कों की शुद्धता परखते थे, और गुमाश्ता विभिन्न व्यापार केंद्रों में उनके एजेंट होते थे।",
         lines: 4,
       },
     ],
@@ -244,7 +242,7 @@ function buildHtml(isTeacher) {
         <div class="half top-half">
           <div class="half-head">
             <span class="badge-en">${p.badge} · ENGLISH</span>
-            <span class="meta">Class 9 SST · History Ch 3</span>
+            <span class="meta">Class 9 SST (NCF-SE 2023) · Part-2 Ch 3</span>
           </div>
           <h2>${p.enTitle}</h2>
           <div class="split-content">
@@ -256,7 +254,7 @@ function buildHtml(isTeacher) {
         <div class="half bottom-half">
           <div class="half-head">
             <span class="badge-hi">${p.badge} · हिन्दी</span>
-            <span class="meta">कक्षा 9 सामाजिक विज्ञान · इतिहास अध्याय 3</span>
+            <span class="meta">कक्षा 9 सामाजिक विज्ञान (NCF-SE 2023) · भाग-2 अध्याय 3</span>
           </div>
           <h2>${p.hiTitle}</h2>
           <div class="split-content">
@@ -341,7 +339,7 @@ function buildHtml(isTeacher) {
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Class 9 SST Ch-3 Bilingual Notes & Worksheet</title>
+<title>Class 9 SST Part-2 Ch-3 (NCF-SE 2023) Bilingual Notes & Worksheet</title>
 <style>
   @page { size: A4 portrait; margin: 0; }
   * { box-sizing: border-box; }
